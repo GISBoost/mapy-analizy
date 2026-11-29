@@ -177,9 +177,13 @@
     map.on("click", (e) => onMapPoint(e, true));
   }
 
+  function dropSegments() {
+    segLayers.forEach((l) => { l.remove(); (l._over || []).forEach((o) => o.remove()); });
+    segLayers = []; grid = null;
+  }
   function buildSegments() {
     const d = cur();
-    segLayers.forEach((l) => l.remove());
+    dropSegments();
     const renderer = L.canvas({ padding: 0.3 });
     const bounds = L.latLngBounds([]);
     grid = new Map();
@@ -196,7 +200,7 @@
         }
       }
       const pl = L.polyline(ll, { renderer, interactive: false, weight: 2.5, lineCap: "butt" });
-      pl._seg = s; pl._ll = ll;
+      pl._seg = s; pl._ll = ll; pl._over = [];
       return pl.addTo(map);
     });
     grid.CELL = CELL;
@@ -204,22 +208,27 @@
     styleMap();
   }
 
-  function segColor(s, d, ink, dark) {
-    if (S.lines.size) {
-      const i = s[0].find((j) => S.lines.has(d.lines[j].id));
-      return i === undefined ? null : lineColor(d.lines[i], dark);
-    }
-    if (S.mode === "bus") return (dark ? Rose.DIR_DARK : Rose.DIR_LIGHT)[Rose.dirBand(s[1])];
-    if (s[0].length > 1) return ink;
-    return lineColor(d.lines[s[0][0]], dark);
+  // colours of the lines drawn on a segment; [] = outside the filter
+  function segColors(s, d, dark) {
+    if (S.lines.size) return s[0].filter((j) => S.lines.has(d.lines[j].id)).map((j) => lineColor(d.lines[j], dark));
+    if (S.mode === "bus") return [(dark ? Rose.DIR_DARK : Rose.DIR_LIGHT)[Rose.dirBand(s[1])]];
+    return s[0].map((j) => lineColor(d.lines[j], dark));
   }
+  const DASH = 7;  // px per line stripe on shared segments
   function styleMap() {
     if (!map || !cur()) return;
-    const d = cur(), ink = css("--ink"), dim = css("--ink-4"), dark = isDark(), a = active();
+    const d = cur(), dim = css("--ink-4"), dark = isDark(), a = active();
     for (const pl of segLayers) {
-      const s = pl._seg, col = segColor(s, d, ink, dark);
-      const inFilter = col !== null, onBin = a < 0 || s[1] === a;
-      pl.setStyle({ color: col || dim, opacity: !inFilter ? 0.25 : onBin ? 1 : 0.3, weight: a >= 0 && onBin && inFilter ? 4 : 2.5 });
+      const s = pl._seg, cols = segColors(s, d, dark), n = cols.length;
+      const inFilter = n > 0, onBin = a < 0 || s[1] === a;
+      const opacity = !inFilter ? 0.25 : onBin ? 1 : 0.3, weight = a >= 0 && onBin && inFilter ? 4 : 2.5;
+      pl.setStyle({ color: cols[0] || dim, opacity, weight });
+      // shared segment: line i>0 draws its stripe in slot i of a repeating pattern over the base colour
+      for (let i = 1; i < n; i++) {
+        if (!pl._over[i - 1]) pl._over[i - 1] = L.polyline(pl._ll, { renderer: pl.options.renderer, interactive: false, lineCap: "butt" }).addTo(map);
+        pl._over[i - 1].setStyle({ color: cols[i], opacity, weight, dashArray: `0 ${i * DASH} ${DASH} ${(n - 1 - i) * DASH}` });
+      }
+      for (let i = Math.max(0, n - 1); i < pl._over.length; i++) pl._over[i].setStyle({ opacity: 0 });
     }
   }
 
@@ -391,7 +400,7 @@
     const d = cur();
     S.lines = new Set([...S.lines].filter((id) => id in d.index));
     // old segments index the previous file's lines; drop them before render() styles the map
-    if (rebuildMap) { segLayers.forEach((l) => l.remove()); segLayers = []; grid = null; }
+    if (rebuildMap) dropSegments();
     render();
     if (rebuildMap) buildSegments();
   }

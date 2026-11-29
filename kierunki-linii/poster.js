@@ -178,8 +178,12 @@
     for (const ring of f.boundary) svg += `<path d="M${ring.map((p) => P(p[0], p[1])).join("L")}Z" fill="#E5DCC7" stroke="${INK}" stroke-width="2"/>`;
     for (const sg of f.segments) {
       const ll = Rose.decode(sg[3]);
-      const col = sg[0].length === 1 ? f.lines[sg[0][0]].color_light : INK;
-      svg += `<polyline points="${ll.map(([la, lo]) => P(lo, la)).join(" ")}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+      const pts = ll.map(([la, lo]) => P(lo, la)).join(" "), n = sg[0].length;
+      // shared segment: stripes in the colours of all its lines
+      sg[0].forEach((j, i) => {
+        const dash = i ? ` stroke-dasharray="0 ${i * 8} 8 ${(n - 1 - i) * 8}" stroke-linecap="butt"` : ' stroke-linecap="round"';
+        svg += `<polyline points="${pts}" fill="none" stroke="${f.lines[j].color_light}" stroke-width="2.6"${dash}/>`;
+      });
     }
     return svg + "</svg>";
   }
