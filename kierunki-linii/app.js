@@ -486,8 +486,14 @@
   window.__exportPNG = exportPNG;
   window.__kl = { S, segs: () => segLayers, map: () => map };
 
-  // ---------- licences (filled from README, kept short) ----------
-  const SOURCES = { pl: "", en: "" };
+  // ---------- sources (publishers from feed_info / attributions.txt; licence terms in README) ----------
+  const FEEDS = "ZDiT Łódź · ZTM Warszawa (GTFS: Mikołaj Kuranowski, mkuran.pl) · ZTP Kraków · ZTM Poznań · ZTM w Gdańsku · ZDiTM Szczecin · ZTM GZM";
+  const SOURCES = {
+    pl: `<p>Rozkłady: statyczne GTFS operatorów, zarchiwizowane bez zmian w <a href="https://github.com/GISBoost/easy-GTFS-RT">easy-GTFS-RT</a>. Wydawcy: ${FEEDS}. Warunki korzystania należą do operatorów; szczegóły w <a href="https://github.com/GISBoost/mapy-analizy/tree/main/kierunki-linii#dane-i-licencje">README</a>.</p>` +
+      `<p>Granice: obrys siatki heksagonów z analizy izochron, przybliżenie granic miast. Podkład mapy: © OpenStreetMap contributors. Fonty Hanken Grotesk i Archivo Narrow: SIL OFL 1.1.</p>`,
+    en: `<p>Timetables: the operators’ static GTFS, archived unchanged in <a href="https://github.com/GISBoost/easy-GTFS-RT">easy-GTFS-RT</a>. Publishers: ${FEEDS}. Terms of use belong to the operators; details in the <a href="https://github.com/GISBoost/mapy-analizy/tree/main/kierunki-linii#dane-i-licencje">README</a>.</p>` +
+      `<p>Boundaries: outline of the hexagon grid from the isochrone analysis, an approximation of city borders. Basemap: © OpenStreetMap contributors. Fonts Hanken Grotesk and Archivo Narrow: SIL OFL 1.1.</p>`,
+  };
 
   // ---------- boot ----------
   async function boot() {
