@@ -68,6 +68,10 @@ const STRINGS = {
     card11Desc:
       "Najedź na heks 250 m, a zaświecą się prawdziwe odcinki tramwajów i autobusów osiągalne w 30 minut. " +
       "Przypnij punkt i suwakiem 0–60 min wydłuż zasięg. Wtorek 6.10.2026, rano 7–9 i popołudnie 14–18, mediana R5.",
+    card12Title: "W którą stronę jedzie tramwaj?",
+    card12Desc:
+      "Róże kierunków tramwajów i autobusów w 7 sieciach: słupek połączony z mapą, filtr linii, pora dnia. Grafiki do pobrania.",
+    tag7networks: "7 sieci",
     tagTool: "narzędzie",
     tagWoj: "Województwo łódzkie",
     eyebrowReport: "Z tych danych",
@@ -156,6 +160,10 @@ const STRINGS = {
     card11Desc:
       "Hover a 250 m hex and the real tram and bus segments reachable in 30 minutes light up. " +
       "Pin a point and stretch the reach from 0 to 60 minutes. Tuesday 6 Oct 2026, morning 7–9 and afternoon 14–18, R5 median.",
+    card12Title: "Which way does the tram run?",
+    card12Desc:
+      "Orientation roses of trams and buses in 7 networks: each bar linked to the map, line filter, time of day. Graphics to download.",
+    tag7networks: "7 networks",
     tagTool: "tool",
     tagWoj: "Łódzkie voivodeship",
     eyebrowReport: "From this data",

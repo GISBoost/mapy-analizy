@@ -23,3 +23,7 @@ moodboard-remonty/
 
 # Remonty Lodz: local marketing materials (social media graphics, captions, drafts)
 remonty-lodz/_marketing/
+
+# Kierunki linii: GTFS cache and local marketing drafts
+kierunki-linii/pipeline/cache/
+kierunki-linii/_marketing/

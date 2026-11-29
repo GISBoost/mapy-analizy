@@ -1,0 +1,35 @@
+/* Tokens copied from GISBoost/transit-index design/tokens (commit 9863f5d): colours, type, spacing.
+   Night theme selector remapped to data-theme="dark"; no Google Fonts import, no speed scale. */
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Narrow";font-weight:400;font-display:swap;src:url(fonts/archivo-narrow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo Narrow";font-weight:400;font-display:swap;src:url(fonts/archivo-narrow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Narrow";font-weight:700;font-display:swap;src:url(fonts/archivo-narrow-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo Narrow";font-weight:700;font-display:swap;src:url(fonts/archivo-narrow-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+--paper:#EFE8D8;--paper-2:#E5DCC7;--paper-3:#D3C6AA;--white:#FBF8F1;
+--ink:#1E1D26;--ink-2:#34333F;--ink-3:#5F5C68;--ink-4:#9A96A0;
+--poster-red:#D2382F;--poster-red-dark:#AE2A23;--poster-petrol:#2E5E6F;
+--line-blue:#1F5BB5;
+--font-sans:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+--font-condensed:"Archivo Narrow","Helvetica Neue",Helvetica,Arial,sans-serif;
+--fs-xs:12px;--fs-sm:14px;--fs-base:16px;--fs-lg:22px;--fs-xl:28px;--fs-3xl:48px;--fs-5xl:88px;
+--tracking-display:-0.04em;--tracking-caps:0.08em;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+--border-w:2px;--rule-w:8px;
+--focus-ring:var(--line-blue);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .15 .16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--paper:#121827;--paper-2:#1A2133;--paper-3:#2A3247;--white:#1B2236;
+--ink:#EFE8D8;--ink-2:#D8D1BF;--ink-3:#A7A594;--ink-4:#6F7285;
+--poster-red:#E24A3A;--poster-red-dark:#C73A2C;--poster-petrol:#3F7D93;--line-blue:#5B8FE8;
+--grain:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+--paper:#121827;--paper-2:#1A2133;--paper-3:#2A3247;--white:#1B2236;
+--ink:#EFE8D8;--ink-2:#D8D1BF;--ink-3:#A7A594;--ink-4:#6F7285;
+--poster-red:#E24A3A;--poster-red-dark:#C73A2C;--poster-petrol:#3F7D93;--line-blue:#5B8FE8;
+--grain:none;color-scheme:dark}

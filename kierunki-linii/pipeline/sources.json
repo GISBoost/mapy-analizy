@@ -1,0 +1,44 @@
+{
+ "warszawa": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/warszawa-realized-2026-11-25-phone/warszawa_static_gtfs_2026-11-25.zip",
+  "sha256": "1edade5e779ba41890f8c552a1d8f82b665614642b3b3d46eb75a3b79a389010",
+  "date": "2026-11-25",
+  "boundary_sha256": "574eacc9363c7552ebc5f5d21928e707e2ca5aef1c242e3cb1bc12bc6d01686a"
+ },
+ "krakow": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/krakow-realized-2026-11-25-phone/krakow_static_gtfs_2026-11-25.zip",
+  "sha256": "9c291fb13410c6e6792357faf04dff7e576ff996222bf3ef1e3ffcbb4b34abf3",
+  "date": "2026-11-25",
+  "boundary_sha256": "fee4e7cfdc5c22125f1c5f75c3f209314e5d4885a7b05bc50f503c0e0f7e3dfb"
+ },
+ "lodz": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/lodz-realized-2026-11/lodz_static_gtfs_2026-11-25.zip",
+  "sha256": "154ff4694541f86e22bbc73be9e062e5ac123647049af13b1899e566d30e0b87",
+  "date": "2026-11-25",
+  "boundary_sha256": "2c92dfe2320400599093ad14ccfc3ae607e0d12522ac8790c7883cc396f01c99"
+ },
+ "poznan": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/poznan-realized-2026-11-25-phone/poznan_static_gtfs_2026-11-25.zip",
+  "sha256": "2914536ca1745409a1f2c1b81adff698cf3bb16abb3c15384e8fb64df6b12575",
+  "date": "2026-11-25",
+  "boundary_sha256": "68e1022ac1a5ca2392a997a6a70f464d315735928547de173a030013133d4bf1"
+ },
+ "gdansk": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/gdansk-realized-2026-11-25-phone/gdansk_static_gtfs_2026-11-25.zip",
+  "sha256": "341008c019d67f3fd4b0854daec3eb2e2b1566de0610ec1e0a1c002f43a2eede",
+  "date": "2026-11-25",
+  "boundary_sha256": "2e957e221dc7ff45644e795ce900188fe77a973eb86c509743b4620d6b74354c"
+ },
+ "szczecin": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/szczecin-realized-2026-11-25-phone/szczecin_static_gtfs_2026-11-25.zip",
+  "sha256": "bd2c49af2c46ab924e0f3bc8a749c11a15bb6f319872005d4d2d7d66a60fdfa3",
+  "date": "2026-11-25",
+  "boundary_sha256": "81a1a162e6fcdea4ecf8e69922cfcefeef5d5baf75e3eb881b9626a5faa0fe53"
+ },
+ "gzm": {
+  "url": "https://github.com/GISBoost/easy-GTFS-RT/releases/download/gzm-realized-2026-11-25-phone/gzm_static_gtfs_2026-11-25.zip",
+  "sha256": "a97b4ee16861ad6d60483fe9413676c351a8f0355c616afb6ff979a643a47f53",
+  "date": "2026-11-25",
+  "boundary_sha256": "7da6071b8c1df365c4be44a85485fde54bdc819de58676243c40599a13a9f363"
+ }
+}
