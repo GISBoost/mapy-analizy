@@ -75,8 +75,11 @@ def for_dark(h, target=3.0):
     return c
 
 
-# base, darker, lighter for each family; families interleaved so neighbours in the list differ
+# base, darker, lighter for each family; families interleaved so neighbours in the list differ.
+# Darker black merges with the ink of shared segments and lighter yellow vanishes on paper:
+# both replaced by poster petrol and mustard (author's decision U12).
 PALETTE = [shift_l(b, d) for d in (0.0, -0.12, 0.14) for b in BASE]
+PALETTE[15], PALETTE[18] = "#2E5E6F", "#EAB141"
 
 
 def assign(names, km, neighbours):
