@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Prędkość rozkładowa i zrealizowana MPK Łódź — GISBoost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jak szybko naprawdę jeżdżą tramwaje i autobusy MPK Łódź? Prędkość na odcinkach między przystankami: z rozkładu i z nagrań GTFS-RT z 34 dni roboczych (od 5.10.2026), na mapie z łukami (3D i 2D). GISBoost.">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GISBoost">
+<meta property="og:title" content="Prędkość rozkładowa i zrealizowana MPK Łódź — GISBoost">
+<meta property="og:description" content="Gdzie tramwaje i autobusy w Łodzi naprawdę jeżdżą wolno: rozkład a nagrania GTFS-RT, odcinek po odcinku.">
+<meta property="og:url" content="https://gisboost.github.io/mapy-analizy/predkosc-rozklad-lodz/">
+<meta property="og:image" content="https://gisboost.github.io/assets/icon_gisboost.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prędkość rozkładowa i zrealizowana MPK Łódź — GISBoost">
+<meta name="twitter:description" content="Rozkład a rzeczywistość: prędkość tramwajów i autobusów w Łodzi na odcinkach między przystankami.">
+<meta name="twitter:image" content="https://gisboost.github.io/assets/icon_gisboost.png">
+<style>:root{--paper:#fff;--ink:#16241c;--line:#d7e2dc}</style>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk=" crossorigin="">
+<script>try{const v=localStorage.getItem('mapyAnalizyTheme'); document.documentElement.setAttribute('data-theme', v==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="stylesheet" href="https://gisboost.github.io/assets/gisboost-1.css">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://gisboostgithub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand"><a class="mark" href="https://gisboost.github.io/">GISBoost</a> <a class="sub" href="https://gisboost.github.io/mapy-analizy/">/ analizy mapowe</a></span>
+  <nav class="topnav">
+    <a class="topnav-link" href="../" data-i18n="topnavAnalyses">Analizy</a>
+    <a class="topnav-link" href="./" aria-current="page" data-i18n="topnavThis">Prędkość MPK</a>
+    <button class="topnav-link lang" id="themeToggleBtn" type="button" data-i18n="themeToggle" data-i18n-aria-label="themeToggleAriaLabel" aria-label="Przełącz motyw jasny/ciemny">Motyw</button>
+    <button class="topnav-link lang" id="langToggleBtn" type="button" data-i18n-aria-label="langToggleAriaLabel" aria-label="Przełącz język">EN</button>
+  </nav>
+</div>
+
+<div id="stage">
+  <div id="map" aria-label="Mapa prędkości tramwajów i autobusów w Łodzi"></div>
+
+  <button id="panelToggle" class="glass fab" type="button" aria-expanded="true" data-i18n-aria-label="panelToggleAria" aria-label="Pokaż lub ukryj ustawienia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+  </button>
+
+  <div id="sheet">
+    <button id="grab" type="button" aria-expanded="false" data-i18n-aria-label="sheetAria" aria-label="Rozwiń lub zwiń menu"><i></i></button>
+
+    <section id="panel" class="glass">
+      <div class="hd more">
+        <h1 data-i18n="h1">Prędkość MPK Łódź</h1>
+        <button id="panelHide" class="ib" type="button" data-i18n-aria-label="hidePanelAria" aria-label="Zwiń panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <p class="lead more" data-i18n-html="leadHtml">Jak szybko naprawdę jeżdżą tramwaje i autobusy.</p>
+
+      <div class="sec">
+        <p class="eyebrow" data-i18n="eyebrowMetric">Co pokazać</p>
+        <div class="seg" id="metricSeg" role="group"></div>
+      </div>
+
+      <div class="sec">
+        <p class="eyebrow" data-i18n="eyebrowBand">Pasmo (odjazd)</p>
+        <div class="seg" id="bandSeg" role="group"></div>
+      </div>
+
+      <div class="sec more">
+        <p class="eyebrow" data-i18n="eyebrowMode">Rodzaj</p>
+        <div class="seg" id="modeSeg" role="group"></div>
+        <label class="selrow"><span data-i18n="line">Linia</span>
+          <select id="lineSel"></select>
+        </label>
+      </div>
+
+      <div class="sec more">
+        <p class="eyebrow" id="legendTitle"></p>
+        <div class="legend" id="legend"></div>
+        <p class="note" id="legendNote"></p>
+      </div>
+
+      <div class="sec more">
+        <details id="method">
+          <summary data-i18n="methodTitle">Źródła i metoda</summary>
+          <div id="methodBody" class="note"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div id="pill" class="glass" role="status" aria-live="off">
+    <span id="pillMetric"></span>
+    <span class="dot"></span>
+    <span id="pillBand"></span>
+    <span class="dot"></span>
+    <span id="pillStat"></span>
+  </div>
+
+  <div id="mapTools" class="glass-group">
+    <div class="glass zoomcap">
+      <button id="zoomIn" type="button" data-i18n-aria-label="zoomInAria" aria-label="Przybliż"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <hr>
+      <button id="zoomOut" type="button" data-i18n-aria-label="zoomOutAria" aria-label="Oddal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+    <button id="btn3d" class="glass fab txt" type="button" aria-pressed="true" data-i18n-aria-label="btn3dAria" aria-label="Przełącz widok 3D i 2D">3D</button>
+  </div>
+
+  <aside id="detail" class="glass" hidden aria-live="polite">
+    <button id="detailClose" class="ib" type="button" data-i18n-aria-label="detailCloseAria" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="detailBody"></div>
+  </aside>
+
+  <div id="tip" class="hex-tip" hidden></div>
+  <div id="toast" class="glass" role="status" hidden></div>
+  <div class="map-loading" id="mapLoading" role="status">
+    <div class="ld"><p class="ld-msg" id="loadMsg">Ładujemy mapę…</p><div class="ld-bar"><i id="loadBar"></i></div><span class="ld-pct" id="loadPct">0%</span></div>
+  </div>
+  <span id="attrib" class="attrib">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <span data-i18n="sourceShort">ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl</span></span>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE=" crossorigin=""></script>
+<script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js" integrity="sha384-9Qz9Vg68oxSJ8alpsDVG3eFNLSZ8P16UxKNQyVheKTcnTlbnueGTD7D0MRd6Na0z" crossorigin=""></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

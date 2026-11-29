@@ -1,0 +1,195 @@
+"use strict";
+
+// PL/EN i18n, same pattern as the other mapy-analizy pages (flat dicts, {placeholder} substitution,
+// shared localStorage key so the language toggle stays in sync across pages). Tone: descriptive, no blame (decision K9).
+
+const LANG_STORAGE_KEY = "mapyAnalizyLang";
+
+const STRINGS = {
+  pl: {
+    langToggleAriaLabel: "Przełącz język",
+    themeToggle: "Motyw",
+    themeToggleAriaLabel: "Przełącz motyw jasny/ciemny",
+    title: "Prędkość rozkładowa i zrealizowana MPK Łódź — GISBoost",
+    topnavAnalyses: "Analizy",
+    topnavThis: "Prędkość MPK",
+    h1: "Prędkość MPK Łódź",
+    leadHtml: "Jak szybko jeżdżą tramwaje i autobusy między przystankami: <b>z rozkładu</b> i <b>z nagrań</b> pozycji pojazdów z 34 dni roboczych.",
+    eyebrowMetric: "Co pokazać",
+    eyebrowBand: "Pasmo (odjazd z przystanku)",
+    eyebrowMode: "Rodzaj i linia",
+    line: "Linia",
+    lineAll: "Wszystkie linie",
+    mode: { all: "Wszystkie", tram: "Tramwaje", bus: "Autobusy" },
+    metric: { real: "Realizacja", sched: "Rozkład", diff: "Różnica", ratio: "Stosunek" },
+    metricLong: {
+      real: "Prędkość zrealizowana (mediana)", sched: "Prędkość rozkładowa (mediana)",
+      diff: "Zrealizowana minus rozkładowa", ratio: "Zrealizowana / rozkładowa",
+    },
+    band: { morning: "07–10", day: "10–16", evening: "16–20", all: "Dzień 06–22" },
+    bandLong: { morning: "07–10", day: "10–16", evening: "16–20", all: "cały dzień 06–22" },
+    legendSpeed: "Prędkość, km/h",
+    legendDiff: "Różnica prędkości, km/h",
+    legendRatio: "Stosunek prędkości",
+    classSpeed: ["poniżej 10", "10–15", "15–25", "powyżej 25"],
+    classDiff: ["wolniej o ponad 4", "wolniej o 1,5–4", "zgodnie (±1,5)", "szybciej o 1,5–4", "szybciej o ponad 4"],
+    classRatio: ["poniżej 0,7", "0,7–0,9", "0,9–1,1 (zgodnie)", "1,1–1,3", "powyżej 1,3"],
+    legendGrey: "za mało danych, koniec trasy lub brak ciągu",
+    noteSpeed: "Progi 10/15/25 km/h jak na mapie z Mediolanu (skala miejska, nie ocena). Wysokość łuku rośnie z czasem przejazdu kilometra. Brak odcinka = w tym paśmie nic tam nie jeździ.",
+    noteDiff: "Różnica jest liczona na ciągu 3 kolejnych odcinków z tych samych obserwacji, bo rozkład w pełnych minutach jest zbyt zgrubny dla pojedynczej pary. Wysokość łuku: czas przejazdu kilometra według realizacji.",
+    pillStatSpeed: "średnio {v} km/h, {n} odc.",
+    pillStatRatio: "mediana {v}, {n} odc.",
+    pillNoData: "brak danych",
+    tipSeg: "{a} → {b}",
+    tipValue: "{m}: {v}",
+    tipNoData: "za mało danych",
+    detailCloseAria: "Zamknij szczegóły",
+    zoomInAria: "Przybliż", zoomOutAria: "Oddal", btn3dAria: "Przełącz widok 3D i 2D",
+    hidePanelAria: "Zwiń panel", sheetAria: "Rozwiń lub zwiń menu", panelToggleAria: "Pokaż lub ukryj ustawienia",
+    detail: {
+      length: "długość {m} m", dir: "kierunek {d}", sched: "Rozkład", real: "Realizacja", obs: "obs. (dni)",
+      cur: "Teraz: {m}, {b}", chainTitle: "Na ciągu 3 par", chainSched: "rozkład", chainReal: "realizacja", chainRatio: "stosunek",
+      chainNone: { first: "Brak ciągu: pierwsza para trasy.", last: "Brak ciągu: ostatnia para trasy.", insufficient: "Ciąg ma za mało obserwacji (próg: 10 z 5 dni).", none: "Brak ciągu 3 par z obserwacjami w tym paśmie.", nosched: "W paśmie nie ma kursu w rozkładzie." },
+      p85: "W gorszy dzień (85. percentyl czasu odcinka, nie całej podróży): {v} km/h.",
+      pct: "Wolniej niż {p}% widocznych odcinków z danymi.",
+      noReal: "Realizacja: za mało obserwacji (próg: 10 z 5 dni).",
+      noRealNone: "W tym paśmie w rozkładzie nie ma tu kursów.",
+      noSched: "Brak kursów w rozkładzie w tym paśmie.",
+      noObs: "Rozkład jest, nagrań brak (np. pojazdy bez pozycji w feedzie).",
+      ids: "Identyfikatory", from: "z", to: "do",
+      notes: [
+        "Rozkład podaje czas w pełnych minutach, więc prędkość rozkładowa krótkiego odcinka jest przybliżona.",
+        "Realizacja to typowa prędkość zrekonstruowana z pozycji pojazdów co ok. 60 s, nie zapis jednego kursu.",
+      ],
+    },
+    methodTitle: "Źródła i metoda",
+    sourceShort: "Źródło: ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl",
+    method: {
+      source: "<b>Źródło:</b> ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl (rozkład GTFS). Realizacja z nagrań GTFS-RT VehiclePositions: <a href=\"https://github.com/GISBoost/easy-GTFS-RT\">easy-GTFS-RT</a>. Mapa: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>.",
+      window: "<b>Okno danych:</b> {n} dni roboczych od {a} do {b} (rozkład obowiązujący od 5.10.2026; dni sprzed zmiany nie są użyte). Pominięte dni z niepełnym nagraniem: {x}. Geometria i nazwy: rozkład z {ref}.",
+      method: "<b>Metoda:</b> odcinek to para kolejnych przystanków jednej linii i kierunku. Rozkład: mediana (przyjazd na następnym minus odjazd z poprzedniego), prędkość = długość / mediana czasu. Realizacja: mediana czasu odcinka z różnic kolejnych obserwacji, tylko odcinki z co najmniej 10 obserwacjami z 5 dni. Pasmo wg rozkładowego odjazdu z przystanku początkowego. Z mapy usunięto kursy techniczne, zjazdy do zajezdni i przewozy pracowników.",
+      coverage: "<b>Pokrycie</b> (km odcinków, które w paśmie mają kursy w rozkładzie): realizacja spełnia próg na {v}% w paśmie {b}; ciągi 3 par na {c}%.",
+      limits: "<b>Ograniczenia:</b> rozkład w pełnych minutach (krótki odcinek jest zgrubny, stąd różnica na ciągach); realizacja to typowa prędkość z pozycji co ok. 60 s, nie punktualność ani ocena przewoźnika; „P85” to wolniejszy koniec rozkładu czasów odcinka; wysokość łuku to grafika (maks. 12 min/km). Niektóre linie (np. 6. i 61 do Zgierza) nie występują w nagraniach. Mapa nie dowodzi winy operatora.",
+      avg: "<b>Średnia na pasku</b> to prędkość ważona długością odcinków (każdy odcinek liczy się raz), nie liczbą kursów, więc różni się od średniej po przejazdach.",
+      files: "<b>Dane:</b> <a href=\"data/manifest.json\">manifest.json</a> (sumy kontrolne wejść i plików, wykluczenia), wersja metody {mv}.",
+    },
+    toastFallback: "Telefon ma trudności z 3D, więc przełączyłem na widok 2D. Przycisk 3D włączy łuki z powrotem.",
+    loadError: "Nie udało się wczytać danych.",
+    loadMsgs: ["Ładujemy mapę…", "Rozkładamy łuki nad ulicami…", "Liczymy prędkości odcinków…", "Jeszcze tylko chwilka…"],
+    segmentsShort: "odc.",
+  },
+  en: {
+    langToggleAriaLabel: "Switch language",
+    themeToggle: "Theme",
+    themeToggleAriaLabel: "Switch light/dark theme",
+    title: "Scheduled and realised speed of Lodz public transport: GISBoost",
+    topnavAnalyses: "Analyses",
+    topnavThis: "Transit speed",
+    h1: "Lodz transit speed",
+    leadHtml: "How fast trams and buses run between stops: <b>from the timetable</b> and <b>from recorded</b> vehicle positions over 34 working days.",
+    eyebrowMetric: "Show",
+    eyebrowBand: "Band (departure from the stop)",
+    eyebrowMode: "Mode and line",
+    line: "Line",
+    lineAll: "All lines",
+    mode: { all: "All", tram: "Trams", bus: "Buses" },
+    metric: { real: "Realised", sched: "Timetable", diff: "Difference", ratio: "Ratio" },
+    metricLong: {
+      real: "Realised speed (median)", sched: "Timetable speed (median)",
+      diff: "Realised minus timetable", ratio: "Realised / timetable",
+    },
+    band: { morning: "07–10", day: "10–16", evening: "16–20", all: "Day 06–22" },
+    bandLong: { morning: "07–10", day: "10–16", evening: "16–20", all: "whole day 06–22" },
+    legendSpeed: "Speed, km/h",
+    legendDiff: "Speed difference, km/h",
+    legendRatio: "Speed ratio",
+    classSpeed: ["below 10", "10–15", "15–25", "above 25"],
+    classDiff: ["slower by over 4", "slower by 1.5–4", "as scheduled (±1.5)", "faster by 1.5–4", "faster by over 4"],
+    classRatio: ["below 0.7", "0.7–0.9", "0.9–1.1 (as scheduled)", "1.1–1.3", "above 1.3"],
+    legendGrey: "too little data, route end or no chain",
+    noteSpeed: "Thresholds 10/15/25 km/h follow the Milan map (an urban scale, not a rating). Arc height grows with the time to travel one kilometre. A missing segment means nothing runs there in this band.",
+    noteDiff: "The difference is computed on a chain of 3 consecutive segments from the same observations, because a timetable in whole minutes is too coarse for a single pair. Arc height: realised time per kilometre.",
+    pillStatSpeed: "avg {v} km/h, {n} seg.",
+    pillStatRatio: "median {v}, {n} seg.",
+    pillNoData: "no data",
+    tipSeg: "{a} → {b}",
+    tipValue: "{m}: {v}",
+    tipNoData: "too little data",
+    detailCloseAria: "Close details",
+    zoomInAria: "Zoom in", zoomOutAria: "Zoom out", btn3dAria: "Switch between 3D and 2D",
+    hidePanelAria: "Collapse panel", sheetAria: "Expand or collapse the menu", panelToggleAria: "Show or hide the settings",
+    detail: {
+      length: "length {m} m", dir: "direction {d}", sched: "Timetable", real: "Realised", obs: "obs. (days)",
+      cur: "Now: {m}, {b}", chainTitle: "On a chain of 3 pairs", chainSched: "timetable", chainReal: "realised", chainRatio: "ratio",
+      chainNone: { first: "No chain: first pair of the route.", last: "No chain: last pair of the route.", insufficient: "The chain has too few observations (threshold: 10 from 5 days).", none: "No 3-pair chain with observations in this band.", nosched: "No scheduled trip in this band." },
+      p85: "On a slower day (85th percentile of the segment time, not of the whole trip): {v} km/h.",
+      pct: "Slower than {p}% of the visible segments with data.",
+      noReal: "Realised: too few observations (threshold: 10 from 5 days).",
+      noRealNone: "The timetable has no trips here in this band.",
+      noSched: "No scheduled trips in this band.",
+      noObs: "Scheduled, but no recordings (e.g. vehicles without positions in the feed).",
+      ids: "Identifiers", from: "from", to: "to",
+      notes: [
+        "The timetable gives times in whole minutes, so the scheduled speed of a short segment is approximate.",
+        "Realised is a typical speed reconstructed from vehicle positions every ~60 s, not a record of one trip.",
+      ],
+    },
+    methodTitle: "Sources and method",
+    sourceShort: "Source: ZDiT / Lodz City Hall, otwarte.miasto.lodz.pl",
+    method: {
+      source: "<b>Source:</b> ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl (GTFS timetable). Realised from recorded GTFS-RT VehiclePositions: <a href=\"https://github.com/GISBoost/easy-GTFS-RT\">easy-GTFS-RT</a>. Map: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>.",
+      window: "<b>Data window:</b> {n} working days from {a} to {b} (timetable valid from 5 Oct 2026; days before the change are not used). Days with incomplete recordings are skipped: {x}. Geometry and names: timetable of {ref}.",
+      method: "<b>Method:</b> a segment is a pair of consecutive stops of one line and direction. Timetable: median of (arrival at the next stop minus departure from the previous), speed = length / median time. Realised: median segment time from differences of consecutive observations, only segments with at least 10 observations from 5 days. Band by the scheduled departure from the first stop. Technical runs, depot runs and staff transport are removed.",
+      coverage: "<b>Coverage</b> (km of segments with scheduled trips in the band): realised meets the threshold on {v}% in the {b} band; 3-pair chains on {c}%.",
+      limits: "<b>Limitations:</b> timetable in whole minutes (a short segment is coarse, hence the difference is computed on chains); realised is a typical speed from positions every ~60 s, not punctuality and not a rating of the operator; “P85” is the slower end of the segment-time distribution; arc height is a graphic (max 12 min/km). Some lines (e.g. 6. and 61 to Zgierz) do not appear in the recordings. The map does not prove fault of the operator.",
+      avg: "<b>The average in the bar</b> is a speed weighted by segment length (each segment counts once), not by number of trips, so it differs from an average over journeys.",
+      files: "<b>Data:</b> <a href=\"data/manifest.json\">manifest.json</a> (checksums of inputs and files, exclusions), method version {mv}.",
+    },
+    toastFallback: "This device struggles with 3D, so I switched to the 2D view. The 3D button brings the arcs back.",
+    loadError: "Could not load the data.",
+    loadMsgs: ["Loading the map…", "Raising arcs over the streets…", "Computing segment speeds…", "Just a moment more…"],
+    segmentsShort: "seg.",
+  },
+};
+
+function getLang() {
+  try { return localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "pl"; } catch (e) { return "pl"; }
+}
+
+// t("a.b") walks nested dicts; {placeholder} substitution
+function t(key, vars) {
+  let str = key.split(".").reduce((o, k) => (o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined), STRINGS[getLang()]);
+  if (str === undefined) return key;
+  if (vars && typeof str === "string") Object.keys(vars).forEach((k) => { str = str.split(`{${k}}`).join(vars[k]); });
+  return str;
+}
+
+let onLangChange = null;
+function setLangChangeHandler(fn) { onLangChange = fn; }
+
+function applyStaticI18n() {
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAriaLabel)); });
+}
+function updateLangToggleButton() {
+  const btn = document.getElementById("langToggleBtn");
+  if (btn) btn.textContent = getLang() === "pl" ? "EN" : "PL";
+}
+function setLang(lang) {
+  const next = lang === "en" ? "en" : "pl";
+  try { localStorage.setItem(LANG_STORAGE_KEY, next); } catch (e) { /* private mode */ }
+  document.documentElement.lang = next;
+  applyStaticI18n();
+  updateLangToggleButton();
+  if (onLangChange) onLangChange();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.lang = getLang();
+  applyStaticI18n();
+  updateLangToggleButton();
+  const btn = document.getElementById("langToggleBtn");
+  if (btn) btn.addEventListener("click", () => setLang(getLang() === "pl" ? "en" : "pl"));
+});

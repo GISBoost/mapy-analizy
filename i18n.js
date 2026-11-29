@@ -72,6 +72,10 @@ const STRINGS = {
     card12Desc:
       "Róże kierunków tramwajów i autobusów w 7 sieciach: słupek połączony z mapą, filtr linii, pora dnia. Grafiki do pobrania.",
     tag7networks: "7 sieci",
+    card13Title: "Prędkość MPK: rozkład a rzeczywistość",
+    card13Desc:
+      "Jak szybko naprawdę jeżdżą tramwaje i autobusy między przystankami: prędkość z rozkładu i z nagrań GTFS-RT z 34 dni roboczych " +
+      "od 5.10.2026, na mapie z łukami (3D i 2D), z podziałem na pasma dnia.",
     tagTool: "narzędzie",
     tagWoj: "Województwo łódzkie",
     eyebrowReport: "Z tych danych",
@@ -164,6 +168,10 @@ const STRINGS = {
     card12Desc:
       "Orientation roses of trams and buses in 7 networks: each bar linked to the map, line filter, time of day. Graphics to download.",
     tag7networks: "7 networks",
+    card13Title: "Transit speed: timetable vs reality",
+    card13Desc:
+      "How fast trams and buses really run between stops: speed from the timetable and from GTFS-RT recordings over 34 working days " +
+      "from 5 Oct 2026, on an arc map (3D and 2D), by time-of-day band.",
     tagTool: "tool",
     tagWoj: "Łódzkie voivodeship",
     eyebrowReport: "From this data",

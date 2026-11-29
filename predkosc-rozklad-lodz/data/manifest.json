@@ -1,0 +1,253 @@
+{
+ "method_version": "lodz-dvns-rt-1.0",
+ "built_at": "2026-11-29T19:03:36Z",
+ "attribution": "Źródło: ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl",
+ "sources": {
+  "timetable": "ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl (GTFS)",
+  "realised": "easy-GTFS-RT (GTFS-RT VehiclePositions z nagrań, tabele tidy)"
+ },
+ "window": {
+  "start": "2026-10-05",
+  "end": "2026-11-27",
+  "days": [
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-13",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27"
+  ],
+  "day_count": 34,
+  "excluded_dates": [
+   "2026-10-12",
+   "2026-10-14",
+   "2026-11-11",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20"
+  ],
+  "weekdays_only": true
+ },
+ "reference": {
+  "date": "2026-11-27",
+  "static_zip": "lodz_static_gtfs_2026-11-27.zip",
+  "static_sha256": "31c3e49a97ecdef15cb685a4ddbaa965beba07519c4f6a6acd1ab8c4f97dbc5c"
+ },
+ "inputs": {
+  "tidy_sha256": {
+   "2026-10-05": "47e8709ae77aa287dbcb87f8af4609bb9f23e230a2f25bbed8dd1130f3d450b1",
+   "2026-10-06": "1245546767d684e3b2baa5fa56ea7349d3d4c8666bbc112fbe8dc448224b94bb",
+   "2026-10-07": "9041d66a4d4dde8551dce60effca2f3d57b64618b6522dbdbf2c687fa0ae1f99",
+   "2026-10-08": "4e997d927692a1f2e9507acf36df980366129642c1c59af28de5591f6ede5bb0",
+   "2026-10-09": "ab45b74cbfd2f8f535b24c21ac817207550a834d7fcf8177da4d0ef7889b91f9",
+   "2026-10-13": "43cf59dbac8f9be72db4483d92ba2b883ac2106a59b2c835a892178055ad8f85",
+   "2026-10-15": "063892c76de76dc8dda57ccf57988342dfbbe6770162112137e859971510da59",
+   "2026-10-16": "8eaabcd05a093240e8ea625905f693af367bd0e464cf8de54818abd8cb7e329e",
+   "2026-10-19": "e4176c38522c4a60b67cd0f4b682f83372a63a52de723135130a1ca5f79085d5",
+   "2026-10-20": "4b5d5df77a0380dac8833dd758907c02f4a878397e1430dd18ff15125619c6be",
+   "2026-10-21": "779e354831a2e05a36b6889cf923fe5aec1213c598911e6783a227f2c2fce296",
+   "2026-10-22": "e15cdfb634d37e3d09b51a2914d19e74f52da1ad9593a72089075df1c91c764e",
+   "2026-10-23": "a9cd4d99b4ec270850dee15a41e3c2fd9f59d2684ab00316985431f83a599c12",
+   "2026-10-26": "b3c74e31005a81001d69ba16b5ffb3e5f2e58df8a5826ef98b6559b1ba27d14f",
+   "2026-10-27": "cd7a4d79f7d8610b8a8eb362047615f3505c600c9262e46dd5be9c416abf2e32",
+   "2026-10-28": "39e33e450d6b99cf28b09906177b689c3c77e68e2964f05e073d7e50e9150496",
+   "2026-10-29": "1816c1fdf5ec51382e82d090bb94a65c78535c35256af668bb9a303a4a975ffb",
+   "2026-10-30": "fb9483d85577cdfb616f256bce116e8ce364cf39cc2656c748e82780431f636a",
+   "2026-11-02": "a618e599de4cfcfe548ebb73099408c5e8cdb96dd72247b9e7d83d971d5d5576",
+   "2026-11-03": "ba95a9e4eae5d24bde91143af5a87d461883a8451a3003cf23a544f833c14653",
+   "2026-11-04": "a46c167d31636ea57de465596e4279cb5da0e47d2ea63927ae1967275b8a9109",
+   "2026-11-05": "c6407d01785b6ef58d1607766752c3165f13631bf56c119e5ff667448c8bfd14",
+   "2026-11-06": "c39354d5ec346afc9f2c6dcff1750938fb1603d778c3d8897eee8e9d336faab9",
+   "2026-11-09": "ab8d4b179340d287d5b2e50e7a7a3e4295ee67c276eab72a873e0fd189690a59",
+   "2026-11-10": "39733c3f8dfc243e30e59c27f619b4a63e49076933a7610e7eb761a8471e89ba",
+   "2026-11-12": "8461c0fe4bbc759573ad5cae17ce9607628edfc4e40e2847c2c855fb96db414d",
+   "2026-11-13": "66cb969f36cdb41e83a803ed863dee5aa62d18a167b8fbcc203b670a0d5f5db9",
+   "2026-11-16": "5d6080cfe9df59f0dccd9acdd6b33b4c7c8bbe09ec461ad6af008a1767d18ee4",
+   "2026-11-17": "d025b0a43b4a66630a160723881c2fd8b22b73c8155eeb4a2b2b629c70a0cd15",
+   "2026-11-23": "19e5f2da8f7fdc11667dcf39c98163762ba5176d62bb9ca89eb5fa8f0eda14b2",
+   "2026-11-24": "d62c680265e8e1c98f1097600131919bc2d1cc2428a38159e019adc6d0e0b19f",
+   "2026-11-25": "b4da7def96765528660c2f9d1e4c90bbba82b938a660b358f09f2a40b3cfcebb",
+   "2026-11-26": "80a5c2373cd998c201002627beb680f93aa16b328798591fbec25161b9982ee1",
+   "2026-11-27": "b3c28df9ab5857ca2873e54c1d8e4571cf84ad4ab3dbc40386ec83416f97c746"
+  }
+ },
+ "files": {
+  "segments.geojson.gz": {
+   "bytes_gz": 1140584,
+   "bytes_raw": 9457708,
+   "sha256": "42196f69567cb1f755905a2a7869de7d61c267fe089ab68ea405172df6eed2fc"
+  },
+  "stops.geojson.gz": {
+   "bytes_gz": 47538,
+   "bytes_raw": 414388,
+   "sha256": "60b18b25a0e3b15a38a0b52564554b307b42f1edb12f792fc902ab253fa5eac2"
+  }
+ },
+ "counts": {
+  "segments": 6642,
+  "keys": 6638,
+  "route_count": 110,
+  "km": 3526.8,
+  "keys_retired_before_reference": 306
+ },
+ "bands": {
+  "morning": {
+   "from_hour": 7,
+   "to_hour": 10
+  },
+  "day": {
+   "from_hour": 10,
+   "to_hour": 16
+  },
+  "evening": {
+   "from_hour": 16,
+   "to_hour": 20
+  },
+  "all": {
+   "from_hour": 6,
+   "to_hour": 22
+  }
+ },
+ "thresholds": {
+  "min_samples_ok": 10,
+  "min_days_ok": 5,
+  "chain_pairs": 3,
+  "max_stop_offset_m": 100,
+  "min_segment_length_m": 25,
+  "max_speed_kmh": 150,
+  "geometry_match": {
+   "max_length_diff_pct": 5,
+   "max_hausdorff_m": 25
+  }
+ },
+ "cleaning": {
+  "non_public_headsign": [
+   "PRZEJAZD TECHN",
+   "PRZEW[ÓO]Z PRACOWNIK",
+   "ZJAZD DO ",
+   "DO ZAJEZDNI"
+  ]
+ },
+ "q_values": {
+  "ok": "co najmniej 10 obserwacji z co najmniej 5 dni (dla ciągu liczonego osobno)",
+  "insufficient": "są obserwacje, ale za mało",
+  "sched_only": "jest rozkład, brak obserwacji",
+  "none": "w paśmie nie ma kursu w rozkładzie (nie jest to brak danych)"
+ },
+ "definitions": {
+  "sched_kmh": "mediana czasów rozkładowych odcinka w paśmie: metry / mediana s × 3,6 (rozkład w pełnych minutach, krótkie odcinki są przybliżone)",
+  "real_kmh_p50": "metry / mediana czasu odcinka z obserwacji × 3,6",
+  "real_kmh_p85": "prędkość odpowiadająca 85. percentylowi CZASU odcinka, czyli wolniejszy koniec rozkładu (nie 85. percentyl prędkości)",
+  "chain": "trzy kolejne pary jednego kursu wyśrodkowane na odcinku; pasmo wg rozkładowego odjazdu z początku ciągu",
+  "diff_kmh, ratio, diff_sec": "zrealizowany minus rozkładowy (km/h i s) oraz stosunek prędkości, na ciągu, z tych samych obserwacji",
+  "end": "first/last: pierwsza lub ostatnia para wariantu trasy, bez pełnego ciągu (szare w trybach Różnica i Stosunek)",
+  "coverage": "*_of_served liczone względem km z kursem w paśmie; pozostałe względem całej sieci"
+ },
+ "coverage": {
+  "morning": {
+   "km_served_share": 0.8038,
+   "km_q_ok_share": 0.7285,
+   "km_qchain_ok_share": 0.6566,
+   "km_q_ok_of_served": 0.9063,
+   "km_q_insufficient_of_served": 0.0241,
+   "km_q_sched_only_of_served": 0.0696,
+   "km_qchain_ok_of_served": 0.8164,
+   "segments_q_ok_share": 0.7416,
+   "segments_q_ok_of_served": 0.8996
+  },
+  "day": {
+   "km_served_share": 0.9045,
+   "km_q_ok_share": 0.8224,
+   "km_qchain_ok_share": 0.7439,
+   "km_q_ok_of_served": 0.9092,
+   "km_q_insufficient_of_served": 0.0231,
+   "km_q_sched_only_of_served": 0.0676,
+   "km_qchain_ok_of_served": 0.8221,
+   "segments_q_ok_share": 0.8327,
+   "segments_q_ok_of_served": 0.9057
+  },
+  "evening": {
+   "km_served_share": 0.8038,
+   "km_q_ok_share": 0.731,
+   "km_qchain_ok_share": 0.6652,
+   "km_q_ok_of_served": 0.9095,
+   "km_q_insufficient_of_served": 0.0237,
+   "km_q_sched_only_of_served": 0.0668,
+   "km_qchain_ok_of_served": 0.8271,
+   "segments_q_ok_share": 0.745,
+   "segments_q_ok_of_served": 0.9046
+  },
+  "all": {
+   "km_served_share": 1.0,
+   "km_q_ok_share": 0.9086,
+   "km_qchain_ok_share": 0.8098,
+   "km_q_ok_of_served": 0.9086,
+   "km_q_insufficient_of_served": 0.0221,
+   "km_q_sched_only_of_served": 0.0694,
+   "km_qchain_ok_of_served": 0.8098,
+   "segments_q_ok_share": 0.907,
+   "segments_q_ok_of_served": 0.907
+  }
+ },
+ "exclusions": {
+  "static_reference_day": {
+   "active_trips": 10228,
+   "trip_not_tram_or_bus": 0,
+   "non_public_trip": 754,
+   "frequency_trip": 0,
+   "candidate_pairs": 263906,
+   "duplicated_stop_sequence": 0,
+   "missing_time": 0,
+   "nonpositive_time": 1317,
+   "missing_shape": 1,
+   "stop_shape_offset_above_100_m": 4349,
+   "unlocated_or_nonprogressing_pair": 399,
+   "short_geometry_pair": 444,
+   "implausible_speed_above_150_kmh": 0,
+   "accepted_pairs": 257396,
+   "outside_all_band_not_published": 41908
+  },
+  "realised_observations_total": {
+   "chain_without_scheduled_time": 37,
+   "implausible_speed_above_150_kmh": 0,
+   "length_mismatch": 89817,
+   "matched_obs": 5602307,
+   "non_public_trip": 134994,
+   "nonpositive_time": 0,
+   "other_service_date_or_not_weekday": 857,
+   "outside_all_band": 7248,
+   "rows": 7329757,
+   "short_distance": 2639,
+   "status_not_ok": 1357466,
+   "unmatched_key": 134429
+  }
+ }
+}
