@@ -27,3 +27,6 @@ remonty-lodz/_marketing/
 # Kierunki linii: GTFS cache and local marketing drafts
 kierunki-linii/pipeline/cache/
 kierunki-linii/_marketing/
+
+# Predkosc Lodz: local working package (DVNS reference screenshots are AGPL, prompts, sample data)
+arc-linii/
