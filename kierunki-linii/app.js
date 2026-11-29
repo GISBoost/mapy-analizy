@@ -147,6 +147,12 @@
     });
     box.addEventListener("focusin", (e) => { const g = e.target.closest(".bin"); if (g) setHover(+g.dataset.bin); });
     box.addEventListener("focusout", () => setHover(-1));
+    // a click anywhere outside the rose bins and the map clears the pinned direction
+    document.addEventListener("click", (e) => {
+      if ((S.pin < 0 && S.hover < 0) || e.target.closest(".bin, #map")) return;
+      if (document.activeElement && document.activeElement.closest(".bin")) document.activeElement.blur();
+      S.pin = -1; S.hover = -1; applyHighlight();
+    });
     box.addEventListener("pointermove", (e) => {
       const p = e.target.closest("path[data-i]");
       if (!p || !lastView) return hideTip();
