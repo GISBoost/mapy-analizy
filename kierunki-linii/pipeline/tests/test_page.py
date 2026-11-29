@@ -109,6 +109,15 @@ def run(base):
         pg.locator(".chip").first.click()
         check("bus filter", "lines=" in pg.url)
 
+        # switching bus -> tram -> bus in place rebuilds the map without errors
+        errors.clear()
+        for mode in ("tram", "bus", "tram"):
+            pg.click(f'#modeSeg button[data-k="{mode}"]')
+            pg.wait_for_function(f"__kl.S.mode === '{mode}' && location.search.includes('mode={mode}')")
+            pg.wait_for_timeout(300)
+        n_tram = pg.evaluate("__kl.segs().length")
+        check("mode switch in place", not errors and 0 < n_tram < 5000, (errors, n_tram))
+
         # hours: slider switches to trips; play advances; pause
         pg.goto(f"{base}?city=lodz&mode=tram&w=lines")
         wait_ready(pg)

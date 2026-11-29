@@ -324,7 +324,7 @@
     $("hour").value = pos;
     $("hourName").textContent = S.h === null ? t("allDay") : `${S.h}:00`;
     $("tickAll").textContent = t("allDay");
-    if (S.h === null) { $("hourInfo").textContent = ""; return; }
+    if (S.h === null) { $("hourInfo").textContent = t("hourHint"); return; }
     if (v.empty) { $("hourInfo").textContent = t("hourEmpty"); return; }
     $("hourInfo").innerHTML = esc(t("hourStats", { h: S.h, trips: v.trips.toLocaleString(lang() === "en" ? "en-GB" : "pl-PL"), km: num(v.km, 0) })) +
       (v.trips < SMALL ? `<span class="tag">${esc(t("smallSample"))}</span>` : "");
@@ -389,6 +389,8 @@
     $("status").textContent = "";
     const d = cur();
     S.lines = new Set([...S.lines].filter((id) => id in d.index));
+    // old segments index the previous file's lines; drop them before render() styles the map
+    if (rebuildMap) { segLayers.forEach((l) => l.remove()); segLayers = []; grid = null; }
     render();
     if (rebuildMap) buildSegments();
   }
