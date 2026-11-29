@@ -28,6 +28,9 @@
 
   let manifest, rows = [], vis = [], map, overlay, loaded = false, tick = 0;
   const state = { metric: "real", band: "morning", mode: "all", line: "", three: true, sel: null };
+  // small API for analysis.js (panels, search, exports); hooks are arrays of callbacks
+  const PR = window.PR = { state, SCALES, BANDS, METRICS, hooks: { refresh: [], stops: [], select: [], detailClose: [], stopClick: [] },
+    util: { $, esc, num, signed, natural, isPhone, canHover, reducedMotion, isDark }, stops: null };
 
   // ---------- data ----------
   async function loadGz(url) {
@@ -89,6 +92,8 @@
     else set2d();
     renderLegend(); renderPill();
     if (state.sel != null) renderDetail(rows[state.sel]);
+    PR.hooks.refresh.forEach((f) => f());
+    writeHash();
   }
   function deckLayers() {
     return [new deck.ArcLayer({
@@ -200,16 +205,21 @@
     if (q === "none") return t("detail.chainNone.nosched");
     return t(p["qchain_" + b] === "insufficient" ? "detail.chainNone.insufficient" : "detail.chainNone.none");
   }
-  function select(r) {
+  function select(r, noFit) {
     state.sel = r.i;
+    PR.hooks.select.forEach((f) => f());
     $("detail").hidden = false; document.body.classList.add("detail-open");
     refresh();
+    if (noFit) return;
     const pad = isPhone() ? { top: 90, left: 30, right: 30, bottom: Math.round(innerHeight * 0.55) } : { top: 80, left: document.body.classList.contains("panel-closed") ? 60 : 350, right: 370, bottom: 80 };
     map.fitBounds(r.bounds, { padding: pad, maxZoom: 16.2, duration: reducedMotion() ? 0 : 600 });
   }
+  // closes the segment detail or the stop detail (analysis.js fills #detail for a stop)
   function closeDetail() {
-    if (state.sel == null) return;
+    const had = state.sel != null || !$("detail").hidden;
+    if (!had) return;
     state.sel = null; $("detail").hidden = true; document.body.classList.remove("detail-open");
+    PR.hooks.detailClose.forEach((f) => f());
     refresh();
   }
 
@@ -290,9 +300,38 @@
     map.getCanvas().addEventListener("mouseleave", hideTip);
   }
   function addStops(geo) {
-    map.addSource("stops", { type: "geojson", data: geo });
+    PR.stops = geo; map.addSource("stops", { type: "geojson", data: geo });
     map.addLayer({ id: "stops", type: "circle", source: "stops", minzoom: 14, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 14, 2, 17, 4.5], "circle-color": "#e5e5ea", "circle-stroke-width": 1, "circle-stroke-color": "#1c1c1e", "circle-opacity": 0.9 } });
     basemapTheme();
+    map.on("click", "stops", (e) => { if (e.features[0]) PR.hooks.stopClick.forEach((f) => f(e.features[0].properties.id)); });
+    map.on("mouseenter", "stops", () => { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "stops", () => { map.getCanvas().style.cursor = ""; });
+    PR.hooks.stops.forEach((f) => f(geo));
+  }
+
+  // ---------- view state in the URL hash (validated before use) ----------
+  let hashTimer = 0;
+  function writeHash() {
+    if (!loaded) return;
+    const c = map.getCenter();
+    const q = new URLSearchParams({ m: state.metric, b: state.band, k: state.mode, t: state.three ? "3d" : "2d",
+      c: [c.lng.toFixed(4), c.lat.toFixed(4), map.getZoom().toFixed(2), map.getBearing().toFixed(0), map.getPitch().toFixed(0)].join(",") });
+    if (state.line) q.set("l", state.line);
+    if (state.sel != null) q.set("s", rows[state.sel].id);
+    try { history.replaceState(null, "", "#" + q.toString()); } catch (e) { /* sandboxed */ }
+  }
+  const writeHashSoon = () => { clearTimeout(hashTimer); hashTimer = setTimeout(writeHash, 350); };
+  function readHash() {
+    const q = new URLSearchParams(location.hash.slice(1)), out = {};
+    if (METRICS.includes(q.get("m"))) out.m = q.get("m");
+    if (BANDS.includes(q.get("b"))) out.b = q.get("b");
+    if (["all", "tram", "bus"].includes(q.get("k"))) out.k = q.get("k");
+    if (["3d", "2d"].includes(q.get("t"))) out.t = q.get("t");
+    if (q.get("l") && q.get("l").length <= 6) out.l = q.get("l");
+    if (/^[0-9a-f]{16}$/.test(q.get("s") || "")) out.s = q.get("s");
+    const c = (q.get("c") || "").split(",").map(Number);
+    if (c.length === 5 && c.every(Number.isFinite) && c[0] > 18.5 && c[0] < 20.5 && c[1] > 51 && c[1] < 52.6 && c[2] >= 8 && c[2] <= 19 && Math.abs(c[3]) <= 180 && c[4] >= 0 && c[4] <= 70) out.c = c;
+    return out;
   }
 
   // ---------- method block ----------
@@ -312,6 +351,7 @@
   function bindUi() {
     $("lineSel").onchange = (e) => { state.line = e.target.value; refresh(); };
     $("detailClose").onclick = closeDetail;
+    PR.select = select; PR.closeDetail = closeDetail; PR.refresh = refresh; PR.writeHash = writeHash;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
     $("themeToggleBtn").addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
@@ -343,11 +383,24 @@
       const [seg, man] = await Promise.all([loadGz("data/segments.geojson.gz"), fetch("data/manifest.json").then((r) => r.json())]);
       progress(70, 2);
       manifest = man; rows = prepare(seg.features); loaded = true;
-      fillLines(); renderMethod(); progress(90, 3);
+      Object.assign(PR, { rows: () => rows, vis: () => vis, manifest: () => manifest, map: () => map, overlay: () => overlay });
+      const init = readHash();
+      if (init.m) state.metric = init.m;
+      if (init.b) state.band = init.b;
+      if (init.k) state.mode = init.k;
+      fillLines();
+      if (init.l && rows.some((r) => r.p.route === init.l && (state.mode === "all" || r.p.mode === state.mode))) { state.line = init.l; $("lineSel").value = init.l; }
+      if (init.t === "2d") { state.three = false; $("btn3d").setAttribute("aria-pressed", "false"); $("btn3d").textContent = "2D"; map.setLayoutProperty("seg2d", "visibility", "visible"); }
+      if (init.c) map.jumpTo({ center: [init.c[0], init.c[1]], zoom: init.c[2], bearing: init.c[3], pitch: init.c[4] });
+      renderSegs(); renderMethod(); progress(90, 3);
       refresh();
+      const fromLink = Boolean(init.c);
+      const linked = init.s && rows.find((r) => r.id === init.s);
+      if (linked) select(linked, fromLink);
+      map.on("moveend", writeHashSoon);
       await new Promise((res) => (map.loaded() ? requestAnimationFrame(res) : map.once("idle", res)));
       progress(100); $("mapLoading").classList.add("hidden");
-      introAndMeasure();
+      if (!fromLink) introAndMeasure();
       loadGz("data/stops.geojson.gz").then(addStops).catch(() => { /* the map works without stops */ });
     } catch (e) {
       console.error(e);

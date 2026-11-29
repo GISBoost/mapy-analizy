@@ -62,6 +62,14 @@
         <div class="seg" id="bandSeg" role="group"></div>
       </div>
 
+      <div class="sec searchsec">
+        <div class="searchbox">
+          <input id="stopQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="stopList" aria-autocomplete="list"
+                 data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchAria" placeholder="Szukaj przystanku (nazwa lub id)" aria-label="Wyszukiwarka przystanku">
+          <ul id="stopList" role="listbox" hidden></ul>
+        </div>
+      </div>
+
       <div class="sec more">
         <p class="eyebrow" data-i18n="eyebrowMode">Rodzaj</p>
         <div class="seg" id="modeSeg" role="group"></div>
@@ -99,8 +107,24 @@
       <hr>
       <button id="zoomOut" type="button" data-i18n-aria-label="zoomOutAria" aria-label="Oddal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
     </div>
+    <button id="btnAnalysis" class="glass fab" type="button" aria-pressed="false" aria-controls="analysis" data-i18n-aria-label="analysisBtnAria" aria-label="Analiza: podsumowanie, ranking, tabela">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16v-7"/></svg>
+    </button>
     <button id="btn3d" class="glass fab txt" type="button" aria-pressed="true" data-i18n-aria-label="btn3dAria" aria-label="Przełącz widok 3D i 2D">3D</button>
   </div>
+
+  <aside id="analysis" class="glass" hidden aria-label="Analiza">
+    <div class="ahd">
+      <div class="seg" id="tabSeg" role="tablist"></div>
+      <button id="analysisClose" class="ib" type="button" data-i18n-aria-label="analysisClose" aria-label="Zamknij analizę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="anBody"></div>
+    <div class="aft">
+      <button id="expCsv" class="btn" type="button" data-i18n-aria-label="an.csvAria" aria-label="CSV">CSV</button>
+      <button id="expPng" class="btn" type="button" data-i18n-aria-label="an.pngAria" aria-label="PNG">PNG</button>
+      <button id="expLink" class="btn" type="button" data-i18n-aria-label="an.linkAria" aria-label="Link">Link</button>
+    </div>
+  </aside>
 
   <aside id="detail" class="glass" hidden aria-live="polite">
     <button id="detailClose" class="ib" type="button" data-i18n-aria-label="detailCloseAria" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -119,5 +143,6 @@
 <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js" integrity="sha384-9Qz9Vg68oxSJ8alpsDVG3eFNLSZ8P16UxKNQyVheKTcnTlbnueGTD7D0MRd6Na0z" crossorigin=""></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="analysis.js"></script>
 </body>
 </html>
