@@ -20,11 +20,11 @@
   // ---------- summary ----------
   const BINS = {
     speed: [0, 5, 10, 15, 20, 25, 30, 40, Infinity],
-    diff: [-Infinity, -8, -4, -2, -1, 1, 2, 4, 8, Infinity],
-    ratio: [0, 0.5, 0.7, 0.8, 0.9, 1.1, 1.2, 1.3, 1.5, Infinity],
+    diff: [-Infinity, -8, -4, -1.5, 0, 1.5, 4, 8, Infinity],
+    ratio: [0, 0.5, 0.7, 0.9, 1, 1.1, 1.3, 1.5, Infinity],
   };
   const binLabel = (lo, hi, k) => {
-    const f = (v) => (k === "ratio" ? num(v, 1) : num(v, 0)).replace("-", "−");
+    const f = (v) => (k === "ratio" ? num(v, 1) : num(v, Number.isInteger(v) ? 0 : 1)).replace("-", "−");
     if (lo === -Infinity) return "<" + f(hi);
     if (hi === Infinity) return f(lo) + "+";
     return f(lo) + (k === "diff" ? "…" : "–") + f(hi);
@@ -84,7 +84,7 @@
     return `<p class="scope">${esc(scope)}</p>
       <h3>${esc(t("an.profile"))}</h3>
       <div class="kv"><span>${esc(t("an.stat", { n: int(vis.length), km: int(Math.round(km)), l: lines }))}</span></div>
-      ${line(t("an.schedLbl"), S, (r) => r.p["sched_kmh_" + b])}${line(t("an.realLbl"), R, (r) => r.p["real_kmh_p50_" + b])}
+      ${line(t("an.schedLbl"), S, (r) => r.p["sched_kmh_" + b])}${line(t("an.schedOkLbl"), R.filter((r) => r.p["sched_kmh_" + b] != null), (r) => r.p["sched_kmh_" + b])}${line(t("an.realLbl"), R, (r) => r.p["real_kmh_p50_" + b])}
       <p class="note">${esc(t("an.noData", { p: num(100 * noData / km, 0) }))}</p>
       ${histogram()}${bandsCompare()}`;
   }
@@ -97,7 +97,7 @@
     for (const r of PR.vis()) if (ok(r) && (!best.has(r.p.route) || r.val < best.get(r.p.route).val)) best.set(r.p.route, r);
     const top = [...best.values()].sort((x, y) => x.val - y.val).slice(0, 5);
     const title = t(m === "real" ? "an.rankReal" : m === "sched" ? "an.rankSched" : m === "diff" ? "an.rankDiff" : "an.rankRatio");
-    const li = top.map((r) => `<li tabindex="0" role="button" data-i="${r.i}">${chip(r)}<span class="nm">${esc(r.p.from_name)} → ${esc(r.p.to_name)}<br><small>${esc(num(r.p.metres, 0))} m</small></span><span class="vv">${esc(valText(r.val))}</span></li>`).join("");
+    const li = top.map((r) => `<li><button type="button" class="rbtn" data-i="${r.i}">${chip(r)}<span class="nm">${esc(r.p.from_name)} → ${esc(r.p.to_name)}<br><small>${esc(num(r.p.metres, 0))} m</small></span><span class="vv">${esc(valText(r.val))}</span></button></li>`).join("");
     return `<h3>${esc(title)}</h3>${top.length ? `<ul class="rank">${li}</ul>` : `<p class="note">${esc(t("an.rankEmpty"))}</p>`}<p class="note">${esc(t("an.rankNote"))}</p>`;
   }
 
@@ -121,7 +121,7 @@
     A.page = Math.min(A.page, pages - 1);
     const rows = data.slice(A.page * PAGE, A.page * PAGE + PAGE);
     const th = (c) => `<th scope="col" aria-sort="${c === col ? (dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-col="${c}">${esc(t("an.th." + c))}</button></th>`;
-    const tr = rows.map((r) => `<tr tabindex="0" role="button" data-i="${r.i}"><td>${chip(r)}</td><td class="nm" title="${esc(r.p.from_name + " → " + r.p.to_name)}">${esc(r.p.from_name)} → ${esc(r.p.to_name)}</td>
+    const tr = rows.map((r) => `<tr data-r="${r.i}"><td><button type="button" class="rowbtn" data-i="${r.i}" title="${esc(r.p.from_name + " → " + r.p.to_name)}">${chip(r)}</button></td><td class="nm" title="${esc(r.p.from_name + " → " + r.p.to_name)}">${esc(r.p.from_name)} → ${esc(r.p.to_name)}</td>
       <td>${int(r.p.metres)}</td><td>${num(COLS.sched(r))}</td><td>${num(COLS.real(r))}</td><td>${signed(COLS.diff(r))}</td><td>${int(COLS.obs(r))}</td></tr>`).join("");
     return `<p class="note">${esc(t("an.tableNote"))}</p>
       <table class="tbl"><colgroup><col style="width:44px"><col><col style="width:38px"><col style="width:42px"><col style="width:42px"><col style="width:42px"><col style="width:40px"></colgroup><thead><tr>${["line", "seg", "len", "sched", "real", "diff", "obs"].map(th).join("")}</tr></thead><tbody>${tr}</tbody></table>
@@ -131,30 +131,42 @@
   }
 
   // ---------- drawer ----------
+  const focusKey = () => {
+    const e = document.activeElement;
+    if (!e || !$("analysis").contains(e)) return null;
+    return e.dataset.col ? "col:" + e.dataset.col : e.dataset.pg ? "pg:" + e.dataset.pg : e.dataset.i ? "i:" + e.dataset.i : e.dataset.tab ? "tab:" + e.dataset.tab : null;
+  };
+  const restoreFocus = (key) => {
+    if (!key) return;
+    const [kind, v] = key.split(":"), q = kind === "col" ? `[data-col="${v}"]` : kind === "pg" ? `[data-pg="${v}"]:not([disabled])` : kind === "i" ? `[data-i="${v}"]` : `[data-tab="${v}"]`;
+    const el = $("analysis").querySelector(q) || (kind === "pg" ? $("analysis").querySelector("[data-pg]:not([disabled])") : null);
+    if (el) el.focus({ preventScroll: true });
+  };
   function render() {
     if (!A.open) return;
+    const keep = focusKey();
     const seg = $("tabSeg"); seg.innerHTML = "";
     ["summary", "rank", "table"].forEach((k) => {
       const b = document.createElement("button");
-      b.type = "button"; b.textContent = t("tabs." + k); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === A.tab)); b.setAttribute("aria-pressed", String(k === A.tab));
+      b.type = "button"; b.textContent = t("tabs." + k); b.dataset.tab = k; b.setAttribute("aria-pressed", String(k === A.tab));
       b.onclick = () => { A.tab = k; A.page = 0; render(); };
       seg.appendChild(b);
     });
     const body = $("anBody"), top = body.scrollTop;
     body.innerHTML = A.tab === "summary" ? summary() : A.tab === "rank" ? ranking() : table();
     body.scrollTop = top;
-    body.querySelectorAll("[data-i]").forEach((el) => {
-      const go = () => PR.select(PR.rows()[+el.dataset.i]);
-      el.addEventListener("click", go);
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    });
+    bindRows(body);
+    body.querySelectorAll("tr[data-r]").forEach((tr) => tr.addEventListener("click", (e) => { if (!e.target.closest("button")) openRow(+tr.dataset.r); }));
     body.querySelectorAll("[data-col]").forEach((b) => b.addEventListener("click", () => {
       const c = b.dataset.col, cur = A.sortCol || defaultCol();
       A.sortDir = c === cur ? -A.sortDir : 1; A.sortCol = c; A.page = 0; render();
-      const nb = $("anBody").querySelector(`[data-col="${c}"]`); if (nb) nb.focus();
     }));
     body.querySelectorAll("[data-pg]").forEach((b) => b.addEventListener("click", () => { A.page += +b.dataset.pg; render(); $("anBody").scrollTop = 0; }));
+    restoreFocus(keep);
   }
+  // selecting a segment hides the drawer on narrow screens, so the focus moves to the detail panel's close button
+  function openRow(i) { PR.select(PR.rows()[i]); $("detailClose").focus({ preventScroll: true }); }
+  function bindRows(root) { root.querySelectorAll("button[data-i]").forEach((el) => el.addEventListener("click", () => openRow(+el.dataset.i))); }
   function setOpen(o) {
     A.open = o; $("analysis").hidden = !o; document.body.classList.toggle("analysis-open", o);
     $("btnAnalysis").setAttribute("aria-pressed", String(o));
@@ -207,16 +219,13 @@
   }
   function stopDetail(s) {
     const vis = PR.vis();
-    const list = (rs, arrow, other) => rs.length ? `<ul class="rank">${rs.sort((a, b) => natural(a.p.route, b.p.route)).slice(0, 14).map((r) => `<li tabindex="0" role="button" data-i="${r.i}">${chip(r)}<span class="nm">${arrow} ${esc(r.p[other])}</span><span class="vv">${esc(valText(r.val))}</span></li>`).join("")}</ul>` : `<p class="note">${esc(t("stopT.none"))}</p>`;
+    const list = (rs, arrow, other) => rs.length ? `<ul class="rank">${rs.sort((a, b) => natural(a.p.route, b.p.route)).slice(0, 14).map((r) => `<li><button type="button" class="rbtn" data-i="${r.i}">${chip(r)}<span class="nm">${arrow} ${esc(r.p[other])}</span><span class="vv">${esc(valText(r.val))}</span></button></li>`).join("")}</ul>` : `<p class="note">${esc(t("stopT.none"))}</p>`;
     $("detailBody").innerHTML = `<h2>${esc(s.name)}</h2><p class="sub">${esc(t("stopT.id"))}: ${esc(s.id)}</p>
       <p class="cap">${esc(t("stopT.lines"))}: ${esc(s.lines.join(", "))}</p>
       <h3 style="margin:10px 0 6px;font-size:.78rem;text-transform:uppercase;color:var(--ink-2)">${esc(t("stopT.out"))}</h3>${list(vis.filter((r) => r.p.from === s.id), "→", "to_name")}
       <h3 style="margin:10px 0 6px;font-size:.78rem;text-transform:uppercase;color:var(--ink-2)">${esc(t("stopT.inn"))}</h3>${list(vis.filter((r) => r.p.to === s.id), "←", "from_name")}`;
     $("detail").hidden = false; document.body.classList.add("detail-open");
-    $("detailBody").querySelectorAll("[data-i]").forEach((el) => {
-      const go = () => PR.select(PR.rows()[+el.dataset.i]);
-      el.addEventListener("click", go); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    });
+    bindRows($("detailBody"));
   }
 
   // ---------- exports ----------
@@ -238,35 +247,68 @@
     }
     download(new Blob(["﻿" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), `predkosc-mpk-lodz_${PR.state.mode}_${b}.csv`);
   }
+  function wrapText(ctx, text, maxW) {
+    const out = []; let cur = "";
+    for (const w of text.split(" ")) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width > maxW && cur) { out.push(cur); cur = w; } else cur = test;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
   async function exportPng() {
     toast(t("an.pngBusy"));
     try {
       const map = PR.map(), mc = map.getCanvas(), W = mc.width, H = mc.height, k = W / mc.clientWidth, dark = PR.util.isDark();
-      const barH = Math.round(96 * k), out = document.createElement("canvas"); out.width = W; out.height = H + barH;
-      const ctx = out.getContext("2d");
-      await new Promise((res) => { map.once("render", () => {
-        ctx.drawImage(mc, 0, 0);
-        const d = PR.state.three && PR.overlay()._deck;
-        if (d) { d.redraw("export"); ctx.drawImage(d.canvas, 0, 0, W, H); }
-        res();
-      }); map.triggerRepaint(); });
       const ink = dark ? "#f2f2f7" : "#1c1c1e", sub = dark ? "rgba(235,235,245,0.72)" : "rgba(60,60,67,0.78)", man = PR.manifest(), w = man.window;
-      ctx.fillStyle = dark ? "#1c1c1e" : "#f2f2f7"; ctx.fillRect(0, H, W, barH);
-      ctx.fillStyle = ink; ctx.font = `700 ${15 * k}px system-ui, sans-serif`; ctx.textBaseline = "top";
-      ctx.fillText(`${t("pngTitle")}: ${t("metricLong." + PR.state.metric)}, ${t("bandLong." + PR.state.band)}`, 14 * k, H + 10 * k);
       const kd = kind(), names = t(kd === "speed" ? "classSpeed" : kd === "diff" ? "classDiff" : "classRatio");
-      ctx.font = `${11 * k}px system-ui, sans-serif`;
-      let x = 14 * k; const y = H + 36 * k;
-      PR.SCALES[kd].colors.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x, y, 18 * k, 10 * k); ctx.fillStyle = sub; ctx.fillText(names[i], x + 22 * k, y - 1 * k); x += (26 + ctx.measureText(names[i]).width / k + 8) * k; if (x > W - 120 * k) { x = 14 * k; } });
-      ctx.fillStyle = sub; ctx.font = `${10.5 * k}px system-ui, sans-serif`;
-      ctx.fillText(t("pngWindow", { n: w.day_count, a: w.start, b: w.end }), 14 * k, H + 58 * k);
-      ctx.fillText(t("sourceShort") + " · © OpenStreetMap · gisboost.github.io/mapy-analizy/predkosc-rozklad-lodz/", 14 * k, H + 74 * k);
+      const items = PR.SCALES[kd].colors.map((c, i) => ({ c, label: names[i] }));
+      if (PR.state.metric !== "sched") items.push({ c: "#8e8e93", label: t("legendGrey") });
+      const title = `${t("pngTitle")}: ${t("metricLong." + PR.state.metric)}, ${t("bandLong." + PR.state.band)}`;
+      const small = [t("pngWindow", { n: w.day_count, a: w.start, b: w.end }), t("sourceShort") + " · © OpenStreetMap · gisboost.github.io/mapy-analizy/predkosc-rozklad-lodz/"];
+      // the footer is laid out twice: once to measure (wrapping on narrow phone screens), once to paint
+      const footer = (ctx, y0, paint) => {
+        const pad = 14 * k, maxW = W - 2 * pad; let y = y0 + 10 * k;
+        ctx.textBaseline = "top"; ctx.textAlign = "left";
+        ctx.font = `700 ${15 * k}px system-ui, sans-serif`;
+        for (const l of wrapText(ctx, title, maxW)) { if (paint) { ctx.fillStyle = ink; ctx.fillText(l, pad, y); } y += 19 * k; }
+        y += 4 * k; ctx.font = `${11 * k}px system-ui, sans-serif`;
+        let x = pad;
+        for (const it of items) {
+          const iw = 22 * k + ctx.measureText(it.label).width + 14 * k;
+          if (x + iw > W - pad && x > pad) { x = pad; y += 16 * k; }
+          if (paint) { ctx.fillStyle = it.c; ctx.fillRect(x, y + 1 * k, 18 * k, 10 * k); ctx.fillStyle = sub; ctx.fillText(it.label, x + 22 * k, y); }
+          x += iw;
+        }
+        y += 22 * k; ctx.font = `${10.5 * k}px system-ui, sans-serif`;
+        for (const para of small) for (const l of wrapText(ctx, para, maxW)) { if (paint) { ctx.fillStyle = sub; ctx.fillText(l, pad, y); } y += 14 * k; }
+        return y + 8 * k - y0;
+      };
+      const barH = Math.ceil(footer(document.createElement("canvas").getContext("2d"), 0, false));
+      const out = document.createElement("canvas"); out.width = W; out.height = H + barH;
+      const ctx = out.getContext("2d");
+      await new Promise((res, rej) => {
+        map.once("render", () => {
+          try {
+            ctx.drawImage(mc, 0, 0);
+            if (PR.state.three) {
+              const d = PR.overlay()._deck;   // not public API: the only way to read the arc canvas back without changing the WebGL settings
+              if (!d || !d.canvas) throw new Error("the arc canvas is not available");
+              d.redraw("export"); ctx.drawImage(d.canvas, 0, 0, W, H);
+            }
+            res();
+          } catch (e) { rej(e); }
+        });
+        map.triggerRepaint();
+      });
+      ctx.fillStyle = dark ? "#1c1c1e" : "#f2f2f7"; ctx.fillRect(0, H, W, barH);
+      footer(ctx, H, true);
       // north arrow, rotated with the map bearing
       ctx.save(); ctx.translate(W - 30 * k, 34 * k); ctx.rotate(-map.getBearing() * Math.PI / 180);
       ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.beginPath(); ctx.arc(0, 0, 18 * k, 0, 7); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(0, -13 * k); ctx.lineTo(6 * k, 6 * k); ctx.lineTo(0, 2 * k); ctx.lineTo(-6 * k, 6 * k); ctx.closePath(); ctx.fill();
       ctx.font = `700 ${9 * k}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.fillText(t("pngNorth"), 0, -26 * k); ctx.restore();
-      out.toBlob((blob) => { if (!blob) return toast(t("an.pngFail")); download(blob, `predkosc-mpk-lodz_${PR.state.metric}_${PR.state.band}.png`); toast(""); $("toast").hidden = true; }, "image/png");
+      out.toBlob((blob) => { if (!blob) return toast(t("an.pngFail")); download(blob, `predkosc-mpk-lodz_${PR.state.metric}_${PR.state.band}.png`); $("toast").hidden = true; }, "image/png");
     } catch (e) { console.error(e); toast(t("an.pngFail")); }
   }
   async function copyLink() {
@@ -292,5 +334,5 @@
   PR.hooks.select.push(() => { if (A.stopSel && PR.map().getSource("stopsel")) markStop(null); A.stopSel = null; });
   PR.hooks.detailClose.push(() => { if (A.stopSel && PR.map().getSource("stopsel")) markStop(null); A.stopSel = null; });
   let timer = 0;
-  PR.hooks.refresh.push(() => { clearTimeout(timer); timer = setTimeout(() => { A.sortCol = A.sortCol; render(); if (A.stopSel && PR.state.sel == null && !$("detail").hidden) stopDetail(A.stopSel); }, 60); });
+  PR.hooks.refresh.push(() => { clearTimeout(timer); timer = setTimeout(() => { render(); if (A.stopSel && PR.state.sel == null && !$("detail").hidden) stopDetail(A.stopSel); }, 60); });
 })();

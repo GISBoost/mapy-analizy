@@ -24,6 +24,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const natural = (a, b) => String(a).localeCompare(String(b), "en", { numeric: true });
   const num = (v, d = 1) => (v == null ? "—" : Number(v).toLocaleString(getLang() === "en" ? "en-GB" : "pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const int = (v) => Number(v).toLocaleString(getLang() === "en" ? "en-GB" : "pl-PL");
   const signed = (v, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d));
 
   let manifest, rows = [], vis = [], map, overlay, loaded = false, tick = 0;
@@ -34,8 +35,10 @@
 
   // ---------- data ----------
   async function loadGz(url) {
-    const buf = await (await fetch(url)).arrayBuffer();
-    const u8 = new Uint8Array(buf);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(url + ": HTTP " + res.status);
+    const u8 = new Uint8Array(await res.arrayBuffer());
+    if (u8[0] === 0x1f && u8[1] === 0x8b && typeof DecompressionStream === "undefined") throw new Error("no-decompression");
     // a server may already have undone the gzip: only decompress when the magic bytes are there
     const text = u8[0] === 0x1f && u8[1] === 0x8b ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(u8);
     return JSON.parse(text);
@@ -46,7 +49,8 @@
       const lons = c.map((x) => x[0]), lats = c.map((x) => x[1]);
       let h = 0;
       for (let k = 0; k < p.route.length; k++) h = (h * 31 + p.route.charCodeAt(k)) % 7;
-      return { i, p, geom: f.geometry, src: c[0], tgt: c[c.length - 1], id: p.id,
+      const lat = c[0][1] * Math.PI / 180, chord = Math.hypot((c[c.length - 1][0] - c[0][0]) * Math.cos(lat) * 111320, (c[c.length - 1][1] - c[0][1]) * 110574);
+      return { i, p, geom: f.geometry, src: c[0], tgt: c[c.length - 1], id: p.id, chord,
         bounds: [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
         tilt: (p.dir === "1" ? -1 : 1) * (10 + h * 3),      // ArcLayer: opposite directions and different lines do not overlap exactly
         vis: false, val: null, grey: false, h: 0.08, col: [0, 0, 0, 0], hex: "#888" };
@@ -67,18 +71,26 @@
     else if (qc === "ok") r.val = m === "diff" ? p["diff_kmh_" + b] : p["ratio_" + b];
     else r.grey = true;
     const vh = m === "sched" ? p["sched_kmh_" + b] : (q === "ok" ? p["real_kmh_p50_" + b] : null);   // B8: height from minutes per km
-    r.h = vh > 0 ? 0.07 * Math.min(12, 60 / vh) : 0.08;
+    r.h = arcRatio(vh, r.chord);
+  }
+  // B8: the arc peak (m) follows minutes per kilometre (capped at 12), whatever the segment length. ArcLayer's getHeight is a multiplier of the
+  // chord length (peak ~ 0.5 * chord * getHeight), so the ratio is peak / (0.5 * chord), clamped so very long or very short chords stay readable.
+  const PEAK_M_PER_MIN_KM = 14;
+  function arcRatio(kmh, chord) {
+    if (!(kmh > 0) || chord < 5) return 0.08;
+    return Math.min(1.4, Math.max(0.08, PEAK_M_PER_MIN_KM * Math.min(12, 60 / kmh) / (0.5 * chord)));
   }
   function classOf(r) {
     if (r.grey || r.val == null) return -1;
     const s = SCALES[state.metric === "real" || state.metric === "sched" ? "speed" : state.metric];
     return s.edges.filter((e) => r.val >= e).length;
   }
+  let dimOn = false;
   function colorRow(r) {
     const k = classOf(r), s = SCALES[state.metric === "real" || state.metric === "sched" ? "speed" : state.metric];
     r.hex = k < 0 ? "#8e8e93" : s.colors[k];
     const rgb = k < 0 ? GREY : hex2rgb(s.colors[k]);
-    const dim = state.sel != null && state.sel !== r.i;
+    const dim = dimOn && state.sel !== r.i;
     r.col = [rgb[0], rgb[1], rgb[2], k < 0 ? (dim ? 30 : 95) : (dim ? 55 : 235)];
   }
 
@@ -86,6 +98,7 @@
   function refresh() {
     if (!loaded) return;
     tick++;
+    if (state.sel != null) { evalRow(rows[state.sel]); dimOn = rows[state.sel].vis; } else dimOn = false;
     for (const r of rows) { evalRow(r); if (r.vis) colorRow(r); }
     vis = rows.filter((r) => r.vis).sort((a, b) => (b.grey - a.grey) || (a.h - b.h));   // grey first, so colour is drawn on top
     if (state.three) overlay.setProps({ layers: deckLayers() });
@@ -118,6 +131,11 @@
     if (state.metric !== "sched") rowsHtml.push(`<div class="legend-row grey"><i></i>${esc(t("legendGrey"))}</div>`);
     $("legend").innerHTML = rowsHtml.join("");
     $("legendNote").textContent = t(kind === "speed" ? "noteSpeed" : "noteDiff");
+    const sw = SCALES[kind].colors.map((c) => `<i style="background:${c}"></i>`).join("");
+    const mini = kind === "speed"
+      ? SCALES.speed.colors.map((c, i) => `<span><i style="background:${c}"></i>${esc(t("miniShort")[i])}</span>`).join("")
+      : `<span>${esc(t("miniDiff")[0])}</span><span class="grad">${sw}</span><span>${esc(t("miniDiff")[1])}</span>`;
+    $("miniLegend").innerHTML = mini + (state.metric !== "sched" ? `<span class="g"><i></i>${esc(t("miniGrey"))}</span>` : "");
   }
   function stat() {
     const v = vis.filter((r) => r.val != null);
@@ -126,7 +144,7 @@
       const len = v.reduce((a, r) => a + r.p.metres, 0), time = v.reduce((a, r) => a + r.p.metres / r.val, 0);
       return { text: t("pillStatSpeed", { v: num(len / time), n: v.length.toLocaleString(getLang() === "en" ? "en-GB" : "pl-PL") }) };
     }
-    const s = v.map((r) => r.val).sort((a, b) => a - b), med = s[s.length >> 1];
+    const s = v.map((r) => r.val).sort((a, b) => a - b), mid = s.length >> 1, med = s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
     return { text: t("pillStatRatio", { v: state.metric === "diff" ? signed(med) + " km/h" : num(med, 2), n: v.length }) };
   }
   function renderPill() {
@@ -170,7 +188,7 @@
     if (bigHtml == null) {
       bigHtml = "—";
       if (state.metric === "sched") why = d("noSched");
-      else if (state.metric === "real") why = q === "sched_only" ? d("noObs") : d("noReal");
+      else if (state.metric === "real") why = q === "none" ? d("noRealNone") : q === "sched_only" ? d("noObs") : d("noReal");
       else why = chainWhy(p, b);
     }
     let pct = "";
@@ -186,11 +204,13 @@
     const chain = qc === "ok"
       ? `<p class="note"><b>${esc(d("chainTitle"))}:</b> ${esc(d("chainSched"))} ${num(p["chain_sched_kmh_" + b])}, ${esc(d("chainReal"))} ${num(p["chain_real_kmh_" + b])} km/h, ${esc(d("chainRatio"))} ${num(p["ratio_" + b], 2)} (${p["chain_n_" + b]} obs.)</p>`
       : `<p class="note"><b>${esc(d("chainTitle"))}:</b> ${esc(chainWhy(p, b))}</p>`;
+    const hidden = r.vis ? "" : `<p class="note"><b>${esc(d(q === "none" ? "hiddenNone" : "hiddenFilter"))}</b></p>`;
     const p85 = q === "ok" ? `<p class="note">${esc(d("p85", { v: num(p["real_kmh_p85_" + b]) }))}</p>` : "";
     $("detailBody").innerHTML = `
       <p><span class="chip ${p.mode}">${esc(p.route)}</span><span class="chip">${esc(t("mode." + p.mode))}</span></p>
       <h2>${esc(p.from_name)} → ${esc(p.to_name)}</h2>
       <p class="sub">${esc(d("length", { m: p.metres }))} · ${esc(d("dir", { d: p.dir }))}</p>
+      ${hidden}
       <div class="big">${bigHtml}</div>
       <p class="cap">${esc(d("cur", { m: t("metricLong." + state.metric), b: t("bandLong." + b) }))}${why ? "<br>" + esc(why) : ""}${pct ? "<br>" + esc(pct) : ""}</p>
       <table><thead><tr><th></th><th>${esc(d("sched"))}</th><th>${esc(d("real"))}</th><th>${esc(d("obs"))}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
@@ -253,6 +273,7 @@
   // 3D is the start view; if frames are slow during the intro move, fall back to 2D (K5). A hidden tab gives no verdict.
   async function introAndMeasure() {
     if (params.get("two") === "1" || reducedMotion()) return setThree(false, true);
+    if (!state.three) return;
     const dts = []; let prev = performance.now(), run = true;
     const loop = (n) => { if (!run) return; dts.push(n - prev); prev = n; requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
@@ -342,7 +363,8 @@
     const skipped = (m.window.excluded_dates || []).map((s) => fmt(s).replace(/ \d{4}$/, "")).join(", ");
     const x = (k, v) => t("method." + k, v);
     $("methodBody").innerHTML = [
-      x("source"), x("window", { n: w.day_count, a: fmt(w.start), b: fmt(w.end), x: skipped, ref: fmt(m.reference.date) }), x("method"),
+      x("source"), x("window", { n: w.day_count, a: fmt(w.start), b: fmt(w.end), x: skipped, ref: fmt(m.reference.date), built: fmt(m.built_at.slice(0, 10)) }), x("method"),
+      x("cleaning", { ref: fmt(m.reference.date), n: int(m.exclusions.static_reference_day.non_public_trip), p: num(100 * m.exclusions.static_reference_day.non_public_trip / m.exclusions.static_reference_day.active_trips, 1) }),
       x("coverage", { v: num(cov.km_q_ok_of_served * 100, 0), b: t("band." + state.band), c: num(cov.km_qchain_ok_of_served * 100, 0) }), x("limits"), x("avg"), x("files", { mv: m.method_version }),
     ].map((h) => `<p>${h}</p>`).join("");
   }
@@ -352,7 +374,7 @@
     $("lineSel").onchange = (e) => { state.line = e.target.value; refresh(); };
     $("detailClose").onclick = closeDetail;
     PR.select = select; PR.closeDetail = closeDetail; PR.refresh = refresh; PR.writeHash = writeHash;
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !(e.target.id === "stopQ" && !$("stopList").hidden)) closeDetail(); });
     $("themeToggleBtn").addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
@@ -404,7 +426,7 @@
       loadGz("data/stops.geojson.gz").then(addStops).catch(() => { /* the map works without stops */ });
     } catch (e) {
       console.error(e);
-      $("loadMsg").textContent = t("loadError");
+      $("loadMsg").textContent = t(e && e.message === "no-decompression" ? "loadErrorOld" : "loadError");
     }
   }
   document.addEventListener("DOMContentLoaded", main);

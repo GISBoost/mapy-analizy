@@ -101,6 +101,8 @@
     <span id="pillStat"></span>
   </div>
 
+  <div id="miniLegend" class="glass" aria-hidden="true"></div>
+
   <div id="mapTools" class="glass-group">
     <div class="glass zoomcap">
       <button id="zoomIn" type="button" data-i18n-aria-label="zoomInAria" aria-label="Przybliż"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -115,7 +117,7 @@
 
   <aside id="analysis" class="glass" hidden aria-label="Analiza">
     <div class="ahd">
-      <div class="seg" id="tabSeg" role="tablist"></div>
+      <div class="seg" id="tabSeg" role="group"></div>
       <button id="analysisClose" class="ib" type="button" data-i18n-aria-label="analysisClose" aria-label="Zamknij analizę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="anBody"></div>
