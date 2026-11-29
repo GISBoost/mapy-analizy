@@ -23,7 +23,9 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#1E1D26" : "#FFFFFF";
   };
   const cityName = (c) => (lang() === "en" ? c.name_en : c.name_pl);
-  const fmtDate = (d) => (lang() === "en" ? d : d.split("-").reverse().join("."));
+  const fmtDate = (d) => (lang() === "en"
+    ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : d.split("-").reverse().join("."));
 
   // ---------- URL ----------
   function readURL() {
@@ -447,29 +449,29 @@
     if (v.filtered) parts.push(v.sel.map((l) => l.id).slice(0, 8).join(", ") + (v.sel.length > 8 ? " …" : ""));
     g.font = '400 30px "Hanken Grotesk"'; g.fillStyle = "#34333F";
     g.fillText(parts.join(" · "), 64, 240);
-    Rose.drawCanvas(g, W / 2, 610, 330, series, v.max, { ink: "#1E1D26", sep: "#EFE8D8" });
+    Rose.drawCanvas(g, W / 2, 600, 310, series, v.max, { ink: "#1E1D26", sep: "#EFE8D8" });
     g.fillStyle = "#1E1D26"; g.font = '700 22px "Archivo Narrow"';
     for (const [txt, a] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]])
-      g.fillText(txt, W / 2 + 350 * Math.sin(a * Math.PI / 180) - 6, 610 - 350 * Math.cos(a * Math.PI / 180) + 8);
+      g.fillText(txt, W / 2 + 330 * Math.sin(a * Math.PI / 180) - 6, 600 - 330 * Math.cos(a * Math.PI / 180) + 8);
     g.font = '700 26px "Archivo Narrow"'; g.fillStyle = "#5F5C68";
-    g.fillText(t("phiLabel", { view: t(v.filtered ? "viewFiltered" : { lines: "viewLines", network: "viewNetwork", trips: "viewTrips" }[S.w]) }).toUpperCase(), 64, 1010);
+    g.fillText(t("phiLabel", { view: t(v.filtered ? "viewFiltered" : { lines: "viewLines", network: "viewNetwork", trips: "viewTrips" }[S.w]) }).toUpperCase(), 64, 975);
     g.font = '700 120px "Hanken Grotesk"'; g.fillStyle = "#D2382F";
-    g.fillText(v.phi === null ? "–" : num(v.phi), 58, 1120);
+    g.fillText(v.phi === null ? "–" : num(v.phi), 58, 1100);
     // legend: up to 30 lines, otherwise the count
     const named = series.filter((s) => s.id !== null);
-    let x = 400, y = 1000;
+    let x = 380, y = 1000;
     g.font = '700 22px "Hanken Grotesk"';
     if (named.length && named.length <= 30) {
       for (const s of named) {
         const w = Math.max(44, g.measureText(s.id).width + 16);
-        if (x + w > W - 64) { x = 400; y += 50; }
+        if (x + w > W - 64) { x = 380; y += 48; }
         g.fillStyle = s.color; g.fillRect(x, y, w, 40);
         g.fillStyle = textOn(s.color); g.fillText(s.id, x + (w - g.measureText(s.id).width) / 2, y + 28);
         x += w + 6;
       }
     } else {
       g.fillStyle = "#1E1D26";
-      g.fillText(t("busLinesNote", { n: named.length || d.lines.length }).split(".")[0] + ".", 400, 1030);
+      g.fillText(t("busLinesNote", { n: named.length || d.lines.length }).split(".")[0] + ".", 380, 1030);
     }
     g.fillStyle = "#1E1D26"; g.fillRect(64, H - 112, W - 128, 2);
     g.font = '400 22px "Hanken Grotesk"'; g.fillStyle = "#5F5C68";
