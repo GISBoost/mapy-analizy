@@ -73,7 +73,7 @@
   const name = (c) => (L === "en" ? c.name_en : c.name_pl);
   const placeOf = (rank, id) => { const t = rank.find((x) => x.cities.includes(id)); return t.places[0] === t.places[1] ? `${t.places[0]}` : `${t.places[0]}–${t.places[1]}`; };
   const tramNet = (c) => c.modes.tram.network.by_line.km.map((km, i) => ({ km, color: c.modes.tram.network.by_line.colors[i] }));
-  const busNet = (c) => [{ km: c.modes.bus.network.share.slice(0, 18), color: INK }];
+  const busNet = (c) => Rose.byDirection(c.modes.bus.network.share.slice(0, 18), Rose.DIR_LIGHT);
   const rose = (series, max, size, labels = true) => Rose.roseSVG(series, max, { size, labels, labelSize: 24, sep: PAPER, ink: INK });
 
   const board = document.getElementById("board");

@@ -87,7 +87,7 @@
     } else if (filtered) {
       series = sel.map((l) => ({ id: l.id, color: lineColor(l, dark), km: kmOf(l.id) }));
     } else if (S.mode === "bus") {
-      series = [{ id: null, color: ink, km: Rose.total18(d.lines.map((l) => ({ km: kmOf(l.id) }))) }];
+      series = Rose.byDirection(Rose.total18(d.lines.map((l) => ({ km: kmOf(l.id) }))), dark ? Rose.DIR_DARK : Rose.DIR_LIGHT);
     } else {
       series = d.lines.map((l) => ({ id: l.id, color: lineColor(l, dark), km: kmOf(l.id) }));
     }
@@ -209,7 +209,8 @@
       const i = s[0].find((j) => S.lines.has(d.lines[j].id));
       return i === undefined ? null : lineColor(d.lines[i], dark);
     }
-    if (S.mode === "bus" || s[0].length > 1) return ink;
+    if (S.mode === "bus") return (dark ? Rose.DIR_DARK : Rose.DIR_LIGHT)[Rose.dirBand(s[1])];
+    if (s[0].length > 1) return ink;
     return lineColor(d.lines[s[0][0]], dark);
   }
   function styleMap() {
@@ -266,7 +267,7 @@
     $("strip").innerHTML = order.map((id) => {
       const c = IDX.cities.find((x) => x.id === id), m = c.modes[S.mode].network;
       const series = m.by_line ? m.by_line.km.map((km, i) => ({ km, color: m.by_line.colors[i] }))
-        : [{ km: m.share.slice(0, 18), color: ink }];
+        : Rose.byDirection(m.share.slice(0, 18), isDark() ? Rose.DIR_DARK : Rose.DIR_LIGHT);
       const svg = Rose.roseSVG(series, IDX.scale[S.mode].network, { size: 140, grid: false, sep, sepWidth: 0.3 });
       return `<button type="button" class="mini" data-city="${id}" aria-pressed="${id === S.city}" aria-label="${esc(t("cityOrderAria", { city: cityName(c), v: num(m.order) }))}">${svg}<b>${esc(cityName(c))}</b><span>${num(m.order)}</span></button>`;
     }).join("");
@@ -431,8 +432,8 @@
     await document.fonts.load('700 20px "Archivo Narrow"');
     await document.fonts.ready;
     const d = cur(), v = view();
-    const series = v.series.map((s) => {
-      if (s.id === null) return { ...s, color: "#1E1D26" };
+    const series = v.series.map((s, i) => {
+      if (s.id === null) return { ...s, color: Rose.DIR_LIGHT[i] };
       return { ...s, color: d.lines[d.index[s.id]].color_light };
     });
     const W = 1080, H = 1350, cv = document.createElement("canvas");

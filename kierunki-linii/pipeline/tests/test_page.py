@@ -104,7 +104,7 @@ def run(base):
         pg.goto(f"{base}?city=gzm&mode=bus&w=lines")
         wait_ready(pg)
         n_fill = pg.evaluate("new Set([...document.querySelectorAll('#rosebox path[data-i]')].map(p => p.getAttribute('fill'))).size")
-        check("bus one colour", n_fill == 1, n_fill)
+        check("bus direction colours", n_fill == 6, n_fill)
         pg.fill("#lineSearch", "1")
         pg.locator(".chip").first.click()
         check("bus filter", "lines=" in pg.url)

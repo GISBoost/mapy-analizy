@@ -70,7 +70,7 @@ pakietów `@fontsource/*` 5.2.6).
   dekorację; tu użyta świadomie do kodowania linii (decyzja autora). Łódź ma barwy ze
   `schemat-linii-lodz`, pozostałe sieci: 8 barw `--line-*` × 3 jasności w OKLCH (ciemna czerń i
   jasna żółć zastąpione petrolem i musztardą), przydział zachłanny od najdłuższych linii.
-- Autobusy na róży jednym kolorem; linie w kolorach dopiero po wybraniu w filtrze.
+- Autobusy w kolorach kierunku (6 pasm po 30°, ten sam kolor na róży i mapie); linie w kolorach dopiero po wybraniu w filtrze.
 - Autobusy to wszystkie linie `route_type` 3 i 700, także nocne i zastępcze; tramwaje 0 i 900;
   trolejbusy, metro i kolej pominięte.
 - Godzina kursu = odjazd z pierwszego przystanku, pełna godzina czasu GTFS modulo 24 (24:10 → 0);

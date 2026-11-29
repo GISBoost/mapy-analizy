@@ -138,7 +138,14 @@
   const collator = typeof Intl !== "undefined" ? new Intl.Collator("pl", { numeric: true }) : null;
   const naturalCompare = (a, b) => collator ? collator.compare(String(a), String(b)) : String(a).localeCompare(String(b));
 
-  const Rose = { HOURS, sum, total18, share36, order, networkFiltered, sectors, wedgePath, gridSVG, roseSVG, drawCanvas, decode, naturalCompare };
+  // buses: 6 direction bands of 30 deg (bins 17,0,1 = N-S ... 14,15,16 = 150 deg), flat colour per band
+  const DIR_LIGHT = ["#D2382F", "#E0A526", "#3E8E4F", "#1F5BB5", "#7B4FA6", "#D16BA5"];
+  const DIR_DARK = ["#E5574C", "#EAB141", "#5BB06C", "#5B8FE8", "#A07CD0", "#E58BBE"];
+  const dirBand = (b) => Math.floor(((b + 1) % 18) / 3);
+  // split 18 axial values into one series per band
+  const byDirection = (km18, colors) => colors.map((color, g) => ({ id: null, color, km: km18.map((v, b) => (dirBand(b) === g ? v : 0)) }));
+
+  const Rose = { HOURS, DIR_LIGHT, DIR_DARK, dirBand, byDirection, sum, total18, share36, order, networkFiltered, sectors, wedgePath, gridSVG, roseSVG, drawCanvas, decode, naturalCompare };
   if (typeof module !== "undefined" && module.exports) module.exports = Rose;
   else root.Rose = Rose;
 })(typeof self !== "undefined" ? self : this);
