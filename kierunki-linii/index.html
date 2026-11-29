@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>W którą stronę jedzie tramwaj? — GISBoost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Róże kierunków tramwajów i autobusów w 7 sieciach: Łódź, Warszawa, Kraków, Poznań, Gdańsk, Szczecin i GZM. Słupek połączony z mapą, filtr linii, pora dnia. Dane GTFS, GISBoost.">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GISBoost">
+<meta property="og:title" content="W którą stronę jedzie tramwaj? — GISBoost">
+<meta property="og:description" content="Róże kierunków tramwajów i autobusów w 7 sieciach: która jest najbardziej w kratę?">
+<meta property="og:url" content="https://gisboost.github.io/mapy-analizy/kierunki-linii/">
+<meta property="og:image" content="https://gisboost.github.io/mapy-analizy/kierunki-linii/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="W którą stronę jedzie tramwaj? — GISBoost">
+<meta name="twitter:description" content="Róże kierunków tramwajów i autobusów w 7 sieciach.">
+<meta name="twitter:image" content="https://gisboost.github.io/mapy-analizy/kierunki-linii/og.png">
+<script>try{const v=localStorage.getItem('mapyAnalizyTheme'); if(v==='dark'||v==='light') document.documentElement.setAttribute('data-theme',v)}catch(e){}</script>
+<link rel="preload" href="fonts/hanken-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://gisboostgithub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand"><a class="mark" href="https://gisboost.github.io/">GISBoost</a> <a class="sub" href="https://gisboost.github.io/mapy-analizy/">/ analizy mapowe</a></span>
+  <nav class="topnav">
+    <a class="topnav-link" href="../" data-i18n="navAll">Analizy</a>
+    <a class="topnav-link" href="./" aria-current="page" data-i18n="navHere">Kierunki linii</a>
+    <button class="topnav-link lang" id="themeToggleBtn" type="button" data-i18n="themeToggle" data-i18n-aria-label="themeToggleAriaLabel" aria-label="Przełącz motyw jasny/ciemny">Motyw</button>
+    <button class="topnav-link lang" id="langToggleBtn" type="button" data-i18n-aria-label="langToggleAriaLabel" aria-label="Przełącz język">EN</button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <header class="head">
+    <p class="label" id="kicker"></p>
+    <h1 data-i18n="h1">W którą stronę jedzie tramwaj?</h1>
+    <p class="lead" id="lead"></p>
+    <div class="controls">
+      <div class="seg" role="radiogroup" id="modeSeg" data-i18n-aria-label="modeAria"></div>
+      <div class="seg" role="radiogroup" id="wSeg" data-i18n-aria-label="wAria"></div>
+      <span class="wdesc" id="wDesc"></span>
+    </div>
+  </header>
+
+  <nav class="strip" id="strip" data-i18n-aria-label="citiesAria"></nav>
+
+  <div id="status" class="status" role="status"></div>
+
+  <section class="stage" id="stage">
+    <div class="rosecol">
+      <div class="rosebox" id="rosebox"></div>
+      <p class="scale-note" id="scaleNote"></p>
+      <div class="under">
+        <div class="phi-block">
+          <div class="label" id="phiLabel"></div>
+          <div class="phi" id="phi"></div>
+          <div class="phi-sub" id="phiSub"></div>
+          <div class="phi-help" data-i18n="phiHelp"></div>
+        </div>
+        <div class="hour-block">
+          <div class="label"><span data-i18n="hourLabel">Pora dnia</span> · <span id="hourName"></span></div>
+          <div class="slider">
+            <button type="button" id="playBtn" class="play" data-i18n-aria-label="play" aria-label="Odtwórz godziny">▶</button>
+            <input type="range" id="hour" min="0" max="24" step="1" value="24" data-i18n-aria-label="hourLabel">
+          </div>
+          <div class="ticks" aria-hidden="true"><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span><span>0</span><span id="tickAll"></span></div>
+          <p class="hour-info" id="hourInfo"></p>
+          <p class="msg" id="msg" hidden></p>
+          <p class="pin" id="pin"></p>
+        </div>
+      </div>
+      <table class="sr-only" id="shareTable"></table>
+    </div>
+    <div class="mapcol">
+      <div id="map"></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+  </section>
+
+  <section class="block" id="linesBlock">
+    <h2 data-i18n="linesH">Linie</h2>
+    <div class="lines-tools">
+      <input type="search" id="lineSearch" autocomplete="off">
+      <button type="button" id="clearLines" class="btn" data-i18n="linesClear">Wyczyść</button>
+      <span id="linesInfo" class="muted"></span>
+    </div>
+    <div class="legend" id="legend" role="group" data-i18n-aria-label="legendAria"></div>
+  </section>
+
+  <section class="block">
+    <h2 data-i18n="rankingH">Która sieć jest najbardziej w kratę?</h2>
+    <p class="muted" data-i18n="rankingNote"></p>
+    <div class="ranking" id="ranking"></div>
+    <p class="muted small" data-i18n="rankingFoot"></p>
+  </section>
+
+  <section class="block">
+    <h2 data-i18n="downloadsH">Plansze do pobrania</h2>
+    <p class="muted" data-i18n="downloadsNote"></p>
+    <p><button type="button" class="btn strong" id="pngBtn" data-i18n="downloadPng">Pobierz PNG tego widoku</button></p>
+    <div class="downloads" id="downloads"></div>
+  </section>
+
+  <section class="block">
+    <h2 data-i18n="methodH">Jak to policzone</h2>
+    <div class="method" id="method"></div>
+    <h3 data-i18n="sourcesH">Dane i licencje</h3>
+    <div class="method" id="sources"></div>
+  </section>
+</main>
+
+<footer class="note">
+  <a href="../" data-i18n-html="footerBackLink">&larr; wszystkie analizy</a>
+  · <span id="footerData"></span>
+  · <span data-i18n="footerCode">Kod i dane:</span> <a href="https://github.com/GISBoost/mapy-analizy/tree/main/kierunki-linii">github.com/GISBoost/mapy-analizy</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="i18n.js"></script>
+<script src="rose.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

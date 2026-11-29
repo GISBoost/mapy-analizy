@@ -102,6 +102,12 @@ def build(date, sources):
              "scale": {m: {w: max(max(stats[c][m][w]["share"]) for c in stats) for w in rc.WEIGHTINGS}
                        for m in rc.MODES},
              "cities": []}
+    # small multiples on the page: tram network split per line (buses are drawn in one colour from `share`)
+    for (city, mode), f in files.items():
+        if mode == "tram":
+            stats[city][mode]["network"]["by_line"] = {
+                "colors": [l["color_light"] for l in f["lines"]],
+                "km": [[round(v, 2) for v in f["km"]["network_split"][l["id"]]] for l in f["lines"]]}
     for city in sources:
         poly = rc.load_boundary(HERE / "boundaries" / city / "boundary.geojson")
         index["cities"].append({"id": city, "name_pl": CITIES[city][0], "name_en": CITIES[city][1],
