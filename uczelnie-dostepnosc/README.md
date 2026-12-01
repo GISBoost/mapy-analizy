@@ -37,5 +37,5 @@ pipeline'u tam i re-eksport do `data/` (na razie ręcznie).
 
 ## Licencja
 
-MIT (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i GTFS
+AGPL-3.0-or-later (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i GTFS
 operatorów transportu publicznego poszczególnych miast.

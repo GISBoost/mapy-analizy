@@ -54,5 +54,5 @@ realnym problemem — nie wyciągaj podobnych rzeczy wcześniej "na zapas".
 
 ## Licencja
 
-MIT (kod). Dane pochodne mają własne licencje wskazane w README każdego folderu
+AGPL-3.0-or-later (kod). Dane pochodne mają własne licencje wskazane w README każdego folderu
 (zwykle OpenStreetMap/ODbL + GTFS operatorów).

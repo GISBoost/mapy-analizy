@@ -76,4 +76,4 @@ Metoda, wersje i ograniczenia: [easy-R5/tools/apartment_finder](https://github.c
 
 ## Licencja
 
-MIT (kod). Dane pochodne: OpenStreetMap (ODbL), GTFS operatorów, mapa akustyczna Łodzi, GUGiK (NMPT/NMT/BDOT10k, Rejestr Cen Nieruchomości), ceny ofertowe z deweloperuch.pl — patrz zastrzeżenia wyżej.
+AGPL-3.0-or-later (kod). Dane pochodne: OpenStreetMap (ODbL), GTFS operatorów, mapa akustyczna Łodzi, GUGiK (NMPT/NMT/BDOT10k, Rejestr Cen Nieruchomości), ceny ofertowe z deweloperuch.pl — patrz zastrzeżenia wyżej.

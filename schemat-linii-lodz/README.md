@@ -76,5 +76,5 @@ gdzie sieć się nie zmieniła. Uruchamianie krok po kroku: `pipeline/README.md`
 
 ## Licencja
 
-MIT (kod). Dane pochodne z GTFS ZDiT Łódź. Układ obliczony programem LOOM
+AGPL-3.0-or-later (kod). Dane pochodne z GTFS ZDiT Łódź. Układ obliczony programem LOOM
 (GPL-3.0; używany jako narzędzie, jego kod nie jest częścią tego repo).

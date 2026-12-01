@@ -69,6 +69,6 @@ w projekcie QGIS źródłowym (`tools/lodzkie_na_mapach_2026/style_layers.py`):
 
 ## Licencja
 
-MIT (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL), GUS
+AGPL-3.0-or-later (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL), GUS
 (NSP 2021, ludność) i GTFS operatorów transportu publicznego województwa łódzkiego
 (statyczny + zrealizowany P50 dla Łodzi, GISBoost `easy-GTFS-RT`).

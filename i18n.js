@@ -101,7 +101,7 @@ const STRINGS = {
       "Metoda, 8 feedów GTFS, próg przycięcia kategorii POI, wzrost dostępności 30→60 min zamiast delty RT, " +
       "i czy jednorodna ujemna delta Łodzi to efekt powrotu do szkoły.",
     footerHtml:
-      'Kod: <a href="https://github.com/GISBoost/mapy-analizy">github.com/GISBoost/mapy-analizy</a> (MIT) ' +
+      'Kod: <a href="https://github.com/GISBoost/mapy-analizy">github.com/GISBoost/mapy-analizy</a> (AGPL-3.0) ' +
       "· dane pochodne z OpenStreetMap i GTFS poszczególnych operatorów",
   },
   en: {
@@ -197,7 +197,7 @@ const STRINGS = {
       "Method, 8 GTFS feeds, the POI category coverage threshold, 30→60 min accessibility growth instead " +
       "of an RT delta, and whether Łódź's uniform negative delta is a back-to-school effect.",
     footerHtml:
-      'Code: <a href="https://github.com/GISBoost/mapy-analizy">github.com/GISBoost/mapy-analizy</a> (MIT) ' +
+      'Code: <a href="https://github.com/GISBoost/mapy-analizy">github.com/GISBoost/mapy-analizy</a> (AGPL-3.0) ' +
       "· data derived from OpenStreetMap and each operator's GTFS",
   },
 };

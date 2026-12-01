@@ -61,6 +61,6 @@ same progi i kolory (ColorBrewer RdBu-7) co w projekcie QGIS źródłowym
 
 ## Licencja
 
-MIT (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i GTFS
+AGPL-3.0-or-later (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i GTFS
 operatora transportu publicznego Łodzi (statyczny + zrealizowany P50, GISBoost
 `easy-GTFS-RT`).

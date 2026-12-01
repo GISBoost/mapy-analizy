@@ -62,5 +62,5 @@ dopisanie wpisu do top-level `data/manifest.json`.
 
 ## Licencja
 
-MIT (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i
+AGPL-3.0-or-later (kod). Dane pochodne z OpenStreetMap (© OpenStreetMap contributors, ODbL) i
 GTFS/GTFS-RT operatora transportu publicznego Łodzi.
