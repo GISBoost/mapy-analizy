@@ -1,8 +1,10 @@
 "use strict";
 
-// MPK Lodz: scheduled and realised speed per segment (line x direction x pair of stops), arcs over MapLibre (deck.gl ArcLayer in 3D, a MapLibre
-// line layer with a per-direction offset in 2D). Data: data/segments.geojson.gz, data/stops.geojson.gz, data/manifest.json
-// (pipeline: easy-R5/tools/predkosc_rozklad_lodz). Decisions: ArcLayer + flat 2D fallback (B7), arc height from min/km (B8), grey = too little data (K15/K17).
+// MPK Lodz: scheduled and realised speed per segment (line x direction x pair of stops), relief arcs over MapLibre (deck.gl PathLayer in 3D,
+// a MapLibre line layer with a per-direction offset in 2D). Data: data/segments.geojson.gz, data/stops.geojson.gz, data/manifest.json
+// (pipeline: easy-R5/tools/predkosc_rozklad_lodz). Decisions: relief arcs + flat 2D fallback (B7), arc height from min/km (B8), grey = too little data (K15/K17).
+// The arc profile (sin^2 of the progress along the segment, colour following the drawn height) is taken from the DoveVannoINostriSoldi mobility
+// map (AGPL-3.0-or-later, https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi), see NOTICE.md in this folder.
 (function () {
   const BANDS = ["morning", "day", "evening", "all"];
   const METRICS = ["real", "sched", "diff", "ratio"];
@@ -28,7 +30,7 @@
   const signed = (v, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d));
 
   let manifest, rows = [], vis = [], map, overlay, loaded = false, tick = 0;
-  const state = { metric: "real", band: "morning", mode: "all", line: "", three: true, sel: null };
+  const state = { metric: "real", band: "morning", mode: "tram", line: "", three: true, sel: null };   // trams first, then buses, then everything
   // small API for analysis.js (panels, search, exports); hooks are arrays of callbacks
   const PR = window.PR = { state, SCALES, BANDS, METRICS, hooks: { refresh: [], stops: [], select: [], detailClose: [], stopClick: [] },
     util: { $, esc, num, signed, natural, isPhone, canHover, reducedMotion, isDark }, stops: null };
@@ -43,17 +45,27 @@
     const text = u8[0] === 0x1f && u8[1] === 0x8b ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(u8);
     return JSON.parse(text);
   }
+  // SAMPLES points spread evenly by length along the segment's own geometry (the arc follows the street, not the chord between the stops)
+  const SAMPLES = 25;
+  function samplePath(c) {
+    const k0 = Math.cos(c[0][1] * Math.PI / 180), cum = [0];
+    for (let j = 1; j < c.length; j++) cum.push(cum[j - 1] + Math.hypot((c[j][0] - c[j - 1][0]) * k0, c[j][1] - c[j - 1][1]));
+    const total = cum[cum.length - 1] || 1, out = [];
+    for (let k = 0, j = 1; k < SAMPLES; k++) {
+      const d = total * k / (SAMPLES - 1);
+      while (j < c.length - 1 && cum[j] < d) j++;
+      const seg = cum[j] - cum[j - 1] || 1, u = Math.min(1, Math.max(0, (d - cum[j - 1]) / seg));
+      out.push([c[j - 1][0] + (c[j][0] - c[j - 1][0]) * u, c[j - 1][1] + (c[j][1] - c[j - 1][1]) * u]);
+    }
+    return out;
+  }
   function prepare(features) {
     return features.map((f, i) => {
       const c = f.geometry.coordinates, p = f.properties;
       const lons = c.map((x) => x[0]), lats = c.map((x) => x[1]);
-      let h = 0;
-      for (let k = 0; k < p.route.length; k++) h = (h * 31 + p.route.charCodeAt(k)) % 7;
-      const lat = c[0][1] * Math.PI / 180, chord = Math.hypot((c[c.length - 1][0] - c[0][0]) * Math.cos(lat) * 111320, (c[c.length - 1][1] - c[0][1]) * 110574);
-      return { i, p, geom: f.geometry, src: c[0], tgt: c[c.length - 1], id: p.id, chord,
+      return { i, p, geom: f.geometry, pts: samplePath(c), id: p.id,
         bounds: [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
-        tilt: (p.dir === "1" ? -1 : 1) * (10 + h * 3),      // ArcLayer: opposite directions and different lines do not overlap exactly
-        vis: false, val: null, grey: false, h: 0.08, col: [0, 0, 0, 0], hex: "#888" };
+        vis: false, val: null, grey: false, peak: 8, col: [0, 0, 0, 0], hex: "#888", ramp: null };
     });
   }
 
@@ -71,36 +83,45 @@
     else if (qc === "ok") r.val = m === "diff" ? p["diff_kmh_" + b] : p["ratio_" + b];
     else r.grey = true;
     const vh = m === "sched" ? p["sched_kmh_" + b] : (q === "ok" ? p["real_kmh_p50_" + b] : null);   // B8: height from minutes per km
-    r.h = arcRatio(vh, r.chord);
+    r.peak = peakMetres(vh, p.metres);
   }
-  // B8: the arc peak (m) follows minutes per kilometre (capped at 12), whatever the segment length. ArcLayer's getHeight is a multiplier of the
-  // chord length (peak ~ 0.5 * chord * getHeight), so the ratio is peak / (0.5 * chord), clamped so very long or very short chords stay readable.
-  const PEAK_M_PER_MIN_KM = 14;
-  function arcRatio(kmh, chord) {
-    if (!(kmh > 0) || chord < 5) return 0.08;
-    return Math.min(1.4, Math.max(0.08, PEAK_M_PER_MIN_KM * Math.min(12, 60 / kmh) / (0.5 * chord)));
-  }
+  // B8: the arc peak (m) follows minutes per kilometre (capped at 12); a very short segment gets at most 0.8 of its length so it stays an arc, not a
+  // needle; no data gets a low flat arc.
+  const PEAK_M_PER_MIN_KM = 22;
+  const peakMetres = (kmh, metres) => (kmh > 0 ? Math.min(PEAK_M_PER_MIN_KM * Math.min(12, 60 / kmh), Math.max(0.8 * metres, 25)) : 6);
+  const lift = (k) => Math.sin(Math.PI * k / (SAMPLES - 1)) ** 2;          // profile along the segment: flat feet, round crest
   function classOf(r) {
     if (r.grey || r.val == null) return -1;
     const s = SCALES[state.metric === "real" || state.metric === "sched" ? "speed" : state.metric];
     return s.edges.filter((e) => r.val >= e).length;
   }
-  let dimOn = false;
   function colorRow(r) {
     const k = classOf(r), s = SCALES[state.metric === "real" || state.metric === "sched" ? "speed" : state.metric];
     r.hex = k < 0 ? "#8e8e93" : s.colors[k];
     const rgb = k < 0 ? GREY : hex2rgb(s.colors[k]);
-    const dim = dimOn && state.sel !== r.i;
-    r.col = [rgb[0], rgb[1], rgb[2], k < 0 ? (dim ? 30 : 95) : (dim ? 55 : 235)];
+    r.col = [rgb[0], rgb[1], rgb[2], k < 0 ? 95 : 235];
+    // Colour follows the drawn height: the feet carry the fastest class (or the neutral middle of a diverging scale), the crest the segment's own
+    // class, with the classes in between along the way. In 2D the whole line has the crest colour.
+    const from = state.metric === "real" || state.metric === "sched" ? s.colors.length - 1 : (s.colors.length - 1) >> 1;
+    const seq = [];
+    if (k >= 0) {
+      for (let c = from; c !== k; c += k > from ? 1 : -1) seq.push(hex2rgb(s.colors[c]));
+      seq.push(rgb);
+    }
+    r.ramp = seq.length > 1 ? seq : null;
+  }
+  function rampColor(r, k) {                       // colour of sample k (0..SAMPLES-1) of the arc, [r, g, b, a]
+    if (!r.ramp) return r.col;
+    const x = lift(k) * (r.ramp.length - 1), i = Math.floor(x), a = r.ramp[i], b = r.ramp[Math.min(r.ramp.length - 1, i + 1)], u = x - i;
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, r.col[3]];
   }
 
   // ---------- refresh everything that depends on the state ----------
   function refresh() {
     if (!loaded) return;
     tick++;
-    if (state.sel != null) { evalRow(rows[state.sel]); dimOn = rows[state.sel].vis; } else dimOn = false;
     for (const r of rows) { evalRow(r); if (r.vis) colorRow(r); }
-    vis = rows.filter((r) => r.vis).sort((a, b) => (b.grey - a.grey) || (a.h - b.h));   // grey first, so colour is drawn on top
+    vis = rows.filter((r) => r.vis).sort((a, b) => (b.grey - a.grey) || (a.peak - b.peak));   // grey first, taller arcs on top
     if (state.three) overlay.setProps({ layers: deckLayers() });
     else set2d();
     renderLegend(); renderPill();
@@ -108,13 +129,32 @@
     PR.hooks.refresh.forEach((f) => f());
     writeHash();
   }
+  const NO_DEPTH = { depthCompare: "always", depthWriteEnabled: false };   // translucent lines: draw order, not the depth buffer, decides
+  const arcPath = (r) => r.pts.map((p, k) => [p[0], p[1], r.peak * lift(k)]);
   function deckLayers() {
-    return [new deck.ArcLayer({
-      id: "arcs", data: vis, pickable: true, getSourcePosition: (r) => r.src, getTargetPosition: (r) => r.tgt,
-      getSourceColor: (r) => r.col, getTargetColor: (r) => r.col, getHeight: (r) => r.h, getTilt: (r) => r.tilt,
-      getWidth: (r) => (r.i === state.sel ? 5 : 2.5), widthUnits: "pixels", widthMinPixels: 1.5, numSegments: 24, greatCircle: false,
-      updateTriggers: { getSourceColor: tick, getTargetColor: tick, getHeight: tick, getWidth: [state.sel] },
-    })];
+    const n = vis.length, pos = new Float64Array(n * SAMPLES * 3), colr = new Uint8Array(n * SAMPLES * 4), wid = new Float32Array(n);
+    const posts = [];
+    vis.forEach((r, i) => {
+      wid[i] = r.i === state.sel ? 4.5 : 2.4;
+      for (let k = 0; k < SAMPLES; k++) {
+        const o = i * SAMPLES + k, z = r.peak * lift(k), c = rampColor(r, k);
+        pos[o * 3] = r.pts[k][0]; pos[o * 3 + 1] = r.pts[k][1]; pos[o * 3 + 2] = z;
+        colr[o * 4] = c[0]; colr[o * 4 + 1] = c[1]; colr[o * 4 + 2] = c[2]; colr[o * 4 + 3] = c[3];
+        if (k % 3 === 1 && z > 2) posts.push({ a: [r.pts[k][0], r.pts[k][1], 0], b: [r.pts[k][0], r.pts[k][1], z], c: [r.col[0], r.col[1], r.col[2], r.grey ? 14 : 34] });
+      }
+    });
+    const startIndices = Uint32Array.from({ length: n + 1 }, (_, i) => i * SAMPLES);
+    const layers = [
+      new deck.PathLayer({ id: "ground", data: vis, getPath: (r) => r.pts, getColor: isDark() ? [200, 205, 215, 70] : [96, 108, 114, 110], getWidth: 1, widthUnits: "pixels", pickable: false, parameters: NO_DEPTH }),
+      new deck.LineLayer({ id: "posts", data: posts, minZoom: 12.4, getSourcePosition: (d) => d.a, getTargetPosition: (d) => d.b, getColor: (d) => d.c, getWidth: 1, widthUnits: "pixels", pickable: false, parameters: NO_DEPTH }),
+    ];
+    if (state.sel != null && rows[state.sel].vis)
+      layers.push(new deck.PathLayer({ id: "halo", data: [rows[state.sel]], getPath: arcPath, getColor: isDark() ? [255, 255, 255, 190] : [20, 20, 25, 160], getWidth: 8.5, widthUnits: "pixels", capRounded: true, jointRounded: true, pickable: false, parameters: NO_DEPTH, updateTriggers: { getPath: tick } }));
+    layers.push(new deck.PathLayer({
+      id: "arcs", data: { length: n, startIndices, attributes: { getPath: { value: pos, size: 3 }, getColor: { value: colr, size: 4, normalized: true }, getWidth: { value: wid, size: 1 } } },
+      pickable: true, widthUnits: "pixels", widthMinPixels: 1.5, capRounded: true, jointRounded: true, positionFormat: "XYZ", parameters: NO_DEPTH,
+    }));
+    return layers;
   }
   function set2d() {
     const features = vis.map((r) => ({ type: "Feature", geometry: r.geom,
@@ -168,7 +208,7 @@
     };
     seg("metricSeg", METRICS, state.metric, (k) => t("metric." + k), (k) => { state.metric = k; renderSegs(); refresh(); });
     seg("bandSeg", BANDS, state.band, (k) => t("band." + k), (k) => { state.band = k; renderSegs(); refresh(); renderMethod(); });
-    seg("modeSeg", ["all", "tram", "bus"], state.mode, (k) => t("mode." + k), (k) => { state.mode = k; fillLines(); renderSegs(); refresh(); });
+    seg("modeSeg", ["tram", "bus", "all"], state.mode, (k) => t("mode." + k), (k) => { state.mode = k; fillLines(); renderSegs(); refresh(); });
   }
 
   // ---------- detail of one segment ----------
@@ -244,13 +284,23 @@
   }
 
   // ---------- tooltip ----------
+  // The tooltip waits until the pointer rests on a segment (TIP_DELAY ms), so sweeping across the map does not make it flash.
+  const TIP_DELAY = 380;
+  let tipTimer = 0, tipFor = null;
   function showTip(r, x, y) {
     if (!r || !canHover()) return hideTip();
     const tip = $("tip");
-    tip.innerHTML = `<b>${esc(r.p.route)}</b> ${esc(t("tipSeg", { a: r.p.from_name, b: r.p.to_name }))}<br>${esc(t("metric." + state.metric))}: <b>${r.val == null ? esc(t("tipNoData")) : state.metric === "diff" ? signed(r.val) + " km/h" : state.metric === "ratio" ? num(r.val, 2) + "×" : num(r.val) + " km/h"}</b>`;
-    tip.style.left = x + "px"; tip.style.top = y + "px"; tip.hidden = false;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+    if (tipFor === r) return;                       // same segment: it follows the pointer
+    clearTimeout(tipTimer); tip.hidden = true; tipFor = r;
+    tipTimer = setTimeout(() => fillTip(r), TIP_DELAY);
   }
-  function hideTip() { $("tip").hidden = true; }
+  function fillTip(r) {
+    const tip = $("tip");
+    tip.innerHTML = `<b>${esc(r.p.route)}</b> ${esc(t("tipSeg", { a: r.p.from_name, b: r.p.to_name }))}<br>${esc(t("metric." + state.metric))}: <b>${r.val == null ? esc(t("tipNoData")) : state.metric === "diff" ? signed(r.val) + " km/h" : state.metric === "ratio" ? num(r.val, 2) + "×" : num(r.val) + " km/h"}</b>`;
+    tip.hidden = false;
+  }
+  function hideTip() { clearTimeout(tipTimer); tipFor = null; $("tip").hidden = true; }
 
   // ---------- map ----------
   function basemapTheme() {
@@ -292,8 +342,8 @@
     });
     overlay = new deck.MapboxOverlay({
       interleaved: false, layers: [], pickingRadius: 8,
-      onClick: (info) => { if (info.object) select(info.object); },
-      onHover: (info) => (info.object ? showTip(info.object, info.x, info.y) : hideTip()),
+      onClick: (info) => { if (info.layer && info.layer.id === "arcs" && info.index >= 0) select(vis[info.index]); },
+      onHover: (info) => (info.layer && info.layer.id === "arcs" && info.index >= 0 ? showTip(vis[info.index], info.x, info.y) : hideTip()),
     });
     map.addControl(overlay);
     $("zoomIn").onclick = () => map.zoomIn(); $("zoomOut").onclick = () => map.zoomOut();
@@ -364,7 +414,7 @@
     const x = (k, v) => t("method." + k, v);
     $("methodBody").innerHTML = [
       x("source"), x("window", { n: w.day_count, a: fmt(w.start), b: fmt(w.end), x: skipped, ref: fmt(m.reference.date), built: fmt(m.built_at.slice(0, 10)) }), x("method"),
-      x("cleaning", { ref: fmt(m.reference.date), n: int(m.exclusions.static_reference_day.non_public_trip), p: num(100 * m.exclusions.static_reference_day.non_public_trip / m.exclusions.static_reference_day.active_trips, 1) }),
+      x("cleaning", { ref: fmt(m.reference.date), n: int(m.exclusions.static_reference_day.non_public_trip), x: int(m.exclusions.static_reference_day.excluded_route_trip || 0), p: num(100 * m.exclusions.static_reference_day.non_public_trip / m.exclusions.static_reference_day.active_trips, 1) }),
       x("coverage", { v: num(cov.km_q_ok_of_served * 100, 0), b: t("band." + state.band), c: num(cov.km_qchain_ok_of_served * 100, 0) }), x("limits"), x("avg"), x("files", { mv: m.method_version }),
     ].map((h) => `<p>${h}</p>`).join("");
   }

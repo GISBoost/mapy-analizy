@@ -1,6 +1,6 @@
 {
  "method_version": "lodz-dvns-rt-1.0",
- "built_at": "2026-11-29T20:28:03Z",
+ "built_at": "2026-12-01T17:03:49Z",
  "attribution": "Źródło: ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl",
  "sources": {
   "timetable": "ZDiT / Urząd Miasta Łodzi, otwarte.miasto.lodz.pl (GTFS)",
@@ -101,22 +101,22 @@
  },
  "files": {
   "segments.geojson.gz": {
-   "bytes_gz": 1140584,
-   "bytes_raw": 9457708,
-   "sha256": "42196f69567cb1f755905a2a7869de7d61c267fe089ab68ea405172df6eed2fc"
+   "bytes_gz": 1103900,
+   "bytes_raw": 9134913,
+   "sha256": "8ebd4df386ac9d4532c1d59eb080b6c2eec2fc036789308aa26ecd6bbcb61d55"
   },
   "stops.geojson.gz": {
-   "bytes_gz": 47538,
-   "bytes_raw": 414388,
-   "sha256": "60b18b25a0e3b15a38a0b52564554b307b42f1edb12f792fc902ab253fa5eac2"
+   "bytes_gz": 45625,
+   "bytes_raw": 395218,
+   "sha256": "48a78b4d7b8f3ffef510d3070c12380198f4254930de203352d6405a694e3705"
   }
  },
  "counts": {
-  "segments": 6642,
-  "keys": 6638,
-  "route_count": 110,
-  "km": 3526.8,
-  "keys_retired_before_reference": 306
+  "segments": 6353,
+  "keys": 6350,
+  "route_count": 107,
+  "km": 3376.0,
+  "keys_retired_before_reference": 584
  },
  "bands": {
   "morning": {
@@ -153,7 +153,11 @@
    "PRZEJAZD TECHN",
    "PRZEW[ÓO]Z PRACOWNIK",
    "ZJAZD DO ",
-   "DO ZAJEZDNI"
+   "ZAJEZDNI"
+  ],
+  "excluded_routes": [
+   "6.",
+   "61"
   ]
  },
  "q_values": {
@@ -173,81 +177,83 @@
  },
  "coverage": {
   "morning": {
-   "km_served_share": 0.8038,
-   "km_q_ok_share": 0.7285,
-   "km_qchain_ok_share": 0.6566,
-   "km_q_ok_of_served": 0.9063,
-   "km_q_insufficient_of_served": 0.0241,
-   "km_q_sched_only_of_served": 0.0696,
-   "km_qchain_ok_of_served": 0.8164,
-   "segments_q_ok_share": 0.7416,
-   "segments_q_ok_of_served": 0.8996
+   "km_served_share": 0.7969,
+   "km_q_ok_share": 0.7444,
+   "km_qchain_ok_share": 0.6705,
+   "km_q_ok_of_served": 0.934,
+   "km_q_insufficient_of_served": 0.0254,
+   "km_q_sched_only_of_served": 0.0406,
+   "km_qchain_ok_of_served": 0.8408,
+   "segments_q_ok_share": 0.7592,
+   "segments_q_ok_of_served": 0.9286
   },
   "day": {
-   "km_served_share": 0.9045,
-   "km_q_ok_share": 0.8224,
-   "km_qchain_ok_share": 0.7439,
-   "km_q_ok_of_served": 0.9092,
-   "km_q_insufficient_of_served": 0.0231,
-   "km_q_sched_only_of_served": 0.0676,
-   "km_qchain_ok_of_served": 0.8221,
-   "segments_q_ok_share": 0.8327,
-   "segments_q_ok_of_served": 0.9057
+   "km_served_share": 0.9023,
+   "km_q_ok_share": 0.8425,
+   "km_qchain_ok_share": 0.7617,
+   "km_q_ok_of_served": 0.9338,
+   "km_q_insufficient_of_served": 0.0242,
+   "km_q_sched_only_of_served": 0.042,
+   "km_qchain_ok_of_served": 0.8438,
+   "segments_q_ok_share": 0.8544,
+   "segments_q_ok_of_served": 0.9317
   },
   "evening": {
-   "km_served_share": 0.8038,
-   "km_q_ok_share": 0.731,
-   "km_qchain_ok_share": 0.6652,
-   "km_q_ok_of_served": 0.9095,
-   "km_q_insufficient_of_served": 0.0237,
-   "km_q_sched_only_of_served": 0.0668,
-   "km_qchain_ok_of_served": 0.8271,
-   "segments_q_ok_share": 0.745,
-   "segments_q_ok_of_served": 0.9046
+   "km_served_share": 0.7969,
+   "km_q_ok_share": 0.7469,
+   "km_qchain_ok_share": 0.6795,
+   "km_q_ok_of_served": 0.9373,
+   "km_q_insufficient_of_served": 0.0249,
+   "km_q_sched_only_of_served": 0.0378,
+   "km_qchain_ok_of_served": 0.8521,
+   "segments_q_ok_share": 0.7625,
+   "segments_q_ok_of_served": 0.9337
   },
   "all": {
    "km_served_share": 1.0,
-   "km_q_ok_share": 0.9086,
-   "km_qchain_ok_share": 0.8098,
-   "km_q_ok_of_served": 0.9086,
-   "km_q_insufficient_of_served": 0.0221,
-   "km_q_sched_only_of_served": 0.0694,
-   "km_qchain_ok_of_served": 0.8098,
-   "segments_q_ok_share": 0.907,
-   "segments_q_ok_of_served": 0.907
+   "km_q_ok_share": 0.9306,
+   "km_qchain_ok_share": 0.829,
+   "km_q_ok_of_served": 0.9306,
+   "km_q_insufficient_of_served": 0.023,
+   "km_q_sched_only_of_served": 0.0464,
+   "km_qchain_ok_of_served": 0.829,
+   "segments_q_ok_share": 0.9309,
+   "segments_q_ok_of_served": 0.9309
   }
  },
  "exclusions": {
   "static_reference_day": {
    "active_trips": 10228,
    "trip_not_tram_or_bus": 0,
-   "non_public_trip": 754,
+   "non_public_trip": 912,
+   "excluded_route_trip": 148,
    "frequency_trip": 0,
-   "candidate_pairs": 263906,
+   "candidate_pairs": 252760,
    "duplicated_stop_sequence": 0,
    "missing_time": 0,
-   "nonpositive_time": 1317,
+   "nonpositive_time": 1264,
    "missing_shape": 1,
-   "stop_shape_offset_above_100_m": 4349,
+   "stop_shape_offset_above_100_m": 4027,
    "unlocated_or_nonprogressing_pair": 399,
-   "short_geometry_pair": 444,
+   "short_geometry_pair": 384,
    "implausible_speed_above_150_kmh": 0,
-   "accepted_pairs": 257396,
-   "outside_all_band_not_published": 41908
+   "accepted_pairs": 246685,
+   "outside_all_band_not_published": 40274
   },
   "realised_observations_total": {
    "chain_without_scheduled_time": 37,
+   "excluded_route_trip": 0,
    "implausible_speed_above_150_kmh": 0,
-   "length_mismatch": 89817,
-   "matched_obs": 5602307,
-   "non_public_trip": 134994,
+   "length_mismatch": 88833,
+   "matched_obs": 5510191,
+   "non_public_trip": 253539,
    "nonpositive_time": 0,
    "other_service_date_or_not_weekday": 857,
-   "outside_all_band": 7248,
+   "outside_all_band": 7169,
    "rows": 7329757,
-   "short_distance": 2639,
-   "status_not_ok": 1357466,
-   "unmatched_key": 134429
+   "short_distance": 1661,
+   "status_not_ok": 1337871,
+   "unmatched_key": 129636
   }
  }
 }
