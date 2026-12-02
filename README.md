@@ -29,7 +29,7 @@ Wdrożenie: GitHub Pages z brancha `main`, `index.html` w korzeniu = strona-spis
 - **[predkosc-rozklad-lodz](predkosc-rozklad-lodz/)** — prędkość tramwajów i autobusów MPK Łódź na odcinkach między przystankami: z rozkładu (GTFS ZDiT) i z nagrań GTFS-RT (34 dni robocze od 5.10.2026, próg ≥10 obserwacji z ≥5 dni), mapa z łukami (MapLibre + deck.gl, 3D z awaryjnym 2D), pasma 07–10, 10–16, 16–20 i dzień 06–22, różnica na ciągach 3 par. Dane w `data/` (GeoJSON.gz + manifest z sumami kontrolnymi); potok: easy-R5/tools/predkosc_rozklad_lodz.
 - **[badanie-lodzkie-dostepnosc](badanie-lodzkie-dostepnosc/)** — raport z tej analizy: metoda, 8 feedów GTFS, próg przycięcia kategorii POI, wzrost dostępności 30→60 min jako zamiennik delty RT poza Łodzią, i czy jednorodna ujemna delta Łodzi to efekt powrotu do szkoły czy cecha sieci.
 
-- **[easy-matplayer](https://gisboost.github.io/easy-matplayer/)** — odtwarzacz wyników symulacji ruchu MATSim w przeglądarce (scenariusz demo: Kutno, 25% mieszkańców, auta na mapie z budynkami 3D). Kod i budowa strony: [GISBoost/easy-matplayer](https://github.com/GISBoost/easy-matplayer); to osobne repo, tu jest tylko karta w spisie.
+- **[easy-matplayer](https://gisboost.github.io/easy-matplayer/)** — odtwarzacz wyników symulacji ruchu MATSim w przeglądarce (scenariusze: Kutno 25%, Berlin 1% i Kelheim 10% z wyników TU Berlin, auta i transport publiczny na mapie z budynkami 3D). Kod i budowa strony: [GISBoost/easy-matplayer](https://github.com/GISBoost/easy-matplayer); to osobne repo, tu jest tylko karta w spisie.
 
 ## Dodawanie nowej analizy
 
