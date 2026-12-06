@@ -133,6 +133,20 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color
     </div>
   </div>
   <div class="eli"><b class="t">Prosto mówiąc</b>Model nie wie, że to „al. Jana Pawła II”. Wie tylko, że w promieniu 100 m jest ok. 600 m arterii, a w promieniu 1 km tyle a tyle zabudowy. Takich cech jest 42 (długości dróg trzech klas i arterii, odległości do najbliższej drogi, udział zabudowy, trzy grupy użytkowania terenu, promienie od 25 m do 1 km), liczonych identycznie dla stacji i dla każdej komórki siatki 100 m.</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">Co znaczy „długość arterii w 100 m” i czy to dobra cecha?</h3>
+    <div class="two"><div style="font-size:.92rem">
+      <p style="margin:0 0 8px"><b>Definicja.</b> Wokół punktu rysujemy koło o promieniu 100 m i sumujemy długość dróg klasy „arteria” (główne + drugorzędne z OSM), które w nie wpadają. Drogi próbkujemy co 10 m, więc liczba ma krok 10 m.</p>
+      <p style="margin:0 0 8px"><b>To jest w istocie miara bliskości.</b> Dla prostej drogi przechodzącej w odległości d od punktu długość w kole wynosi 2·√(r² − d²): 200 m, gdy droga mija punkt tuż obok, ok. 170 m przy d = 50 m, a 0 m przy d ≥ 100 m. Masz rację, że zależy to od przecięcia z kołem, ale właśnie dlatego niesie informację „droga jest blisko”. W danych 54 stacje mają arterię w 100 m i są to dokładnie te same 54, które mają ją bliżej niż 100 m.</p>
+      <p style="margin:0"><b>Jak model uczy się „jak blisko”.</b> Nikt mu tego nie mówi. Drzewo zadaje pytania typu „arterie w 25 m &gt; 0?”, „w 100 m &gt; 0?”, „w 300 m &gt; 0?” i sprawdza, przy której odpowiedzi średnie NO₂ stacji wyraźnie się różnią. Zestaw kół 25–1000 m działa jak progi odległości, a krzywą spadku wpływu z odległością model odczytuje z danych (schodki w zabawce w kroku 4).</p></div>
+    <div style="font-size:.92rem"><b>Czy to naprawdę wpływa na wynik? Tak (eksperyment)</b>
+      <table style="margin-top:6px"><tr><th>Zestaw cech</th><th class="n">cech</th><th class="n">R²</th><th class="n">RMSE</th></tr>
+        <tr><td>wszystkie</td><td class="n">42</td><td class="n">0,47</td><td class="n">5,42</td></tr>
+        <tr><td>bez żadnych cech arterii (długości i odległości)</td><td class="n">21</td><td class="n">0,30</td><td class="n">6,21</td></tr>
+        <tr><td>z samą odległością do arterii</td><td class="n">22</td><td class="n">0,47</td><td class="n">5,44</td></tr>
+        <tr><td>z samymi długościami arterii</td><td class="n">27</td><td class="n">0,46</td><td class="n">5,46</td></tr></table>
+      <p class="how">Walidacja blokowa, 5 powtórzeń, jak w głównym modelu (skrypt <span class="mono">12</span>). Usunięcie cech arterii obniża R² z 0,47 do 0,30, ale jedna cecha wystarcza: odległość i długości niosą tę samą informację, więc ich „ważność” w kroku 4 się dzieli. Stacje z arterią w 100 m mają średnio 18,2 µg/m³, bez niej 10,9 (wszystkie 19 komunikacyjnych ma arterię w 100 m).</p></div></div>
+    <div class="warn"><b>Słuszna uwaga o szerokości.</b> Obecne cechy znają tylko <b>klasę</b> drogi, nie jej szerokość, liczbę pasów ani natężenie ruchu. Dwupasmowa ulica powiatowa i sześciopasowa aleja liczą się tak samo, a klasa „drugorzędne” obejmuje też drogi tertiary. Lepszym zastępnikiem ruchu byłaby liczba pasów, prędkość lub (najlepiej) natężenie z pomiarów ZDiT/GDDKiA albo MATSim. Tagi <span class="mono">lanes</span>, <span class="mono">width</span> i <span class="mono">maxspeed</span> są w OSM, ale z doświadczenia niepełne, a pokrycia w Łodzi nie sprawdzałem. To jedno z najważniejszych ulepszeń modelu, jeszcze niezrobione ani niezmierzone.</div>
+  </div>
   <div class="out"><div><b>Źródło</b>OpenStreetMap, ekstrakty Geofabrik (ODbL), migawka 2026‑12‑05</div><div><b>Pewność</b><span class="tag t-mid">średnia</span> OSM jest nowszy niż rok pomiarów</div><div><b>Pułapka</b>w centrum Łodzi arterie to w OSM klasa „secondary”, więc dodaliśmy cechę „arterial” = główne + drugorzędne</div></div>
 </section>
 
@@ -145,7 +159,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color
       <p class="how"><b>Jak czytać:</b> punkty to 130 stacji (X: wybrana cecha otoczenia, Y: zmierzone NO₂ w µg/m³). Pogrubiona linia to predykcja: schodki jednego drzewa albo średnia z wielu drzew uczonych na losowych próbach stacji (cienkie linie to pierwsze drzewa). Przy jednym drzewie krzywa jest „poszarpana” i dopasowana do szumu, a przy 30–60 drzewach gładsza i stabilniejsza. Prawdziwy model ma 42 cechy i 400 drzew, tu jedna cecha dla czytelności.</p></div>
     <div>
       <div class="card"><b>Co naprawdę liczy model (ważność cech)</b><div id="imp" style="margin-top:8px"></div>
-        <p class="how">Udział w redukcji błędu w prawdziwym modelu (10 najważniejszych z 42). Razem cechy związane z arteriami to <b id="impsum"></b> tej ważności: model uczy się głównie „jak blisko jest ruchliwa droga”.</p></div>
+        <p class="how">Udział w redukcji błędu w prawdziwym modelu (10 najważniejszych z 42). Razem cechy związane z arteriami to <b id="impsum"></b> tej ważności: model uczy się głównie „czy i jak blisko jest droga klasy głównej lub drugorzędnej”. Model nie zna natężenia ruchu: klasa drogi to jego zastępnik.</p></div>
     </div>
   </div>
   <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">Czym jest Random Forest (las losowy)?</h3>
