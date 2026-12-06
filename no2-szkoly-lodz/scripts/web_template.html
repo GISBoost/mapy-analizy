@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NO₂ przy łódzkich szkołach (wersja robocza)</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+  html,body{height:100%;margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#1d1d1f}
+  #map{position:absolute;inset:0}
+  .panel{position:absolute;z-index:1000;background:#fffffff2;border-radius:8px;box-shadow:0 2px 12px #0003;padding:10px 12px}
+  #ctl{top:10px;right:10px;width:310px;max-height:calc(100% - 20px);overflow:auto}
+  #warn{bottom:10px;left:10px;max-width:430px;font-size:12px;background:#fff7e0}
+  #leg{bottom:10px;right:10px;font-size:12px}
+  h1{font-size:15px;margin:0 0 6px} h2{font-size:13px;margin:10px 0 4px}
+  label{display:block;margin:2px 0} select,input[type=range]{width:100%}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #0006}
+  .bar{height:10px;border-radius:3px;background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026)}
+  table{border-collapse:collapse;width:100%;font-size:12px} td{padding:1px 3px} td+td{text-align:right}
+  .muted{color:#666;font-size:12px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="ctl" class="panel">
+  <h1>NO₂ przy szkołach w Łodzi <span class="muted">wersja robocza</span></h1>
+  <div class="muted">Średnia roczna NO₂, rok <span id="yr"></span>. Model szacuje, nie mierzy.</div>
+  <h2>Warstwy</h2>
+  <label><input type="checkbox" id="l-no2" checked> modelowane NO₂ (siatka 100 m)</label>
+  <input type="range" id="op" min="0" max="100" value="75" aria-label="Przezroczystość warstwy NO2">
+  <label><input type="checkbox" id="l-zones" checked> obszary kandydackie (screening)</label>
+  <label><input type="checkbox" id="l-sch" checked> szkoły i przedszkola</label>
+  <label><input type="checkbox" id="l-st" checked> stacje GIOŚ (pomiar)</label>
+  <h2>Scenariusz czułości SCT</h2>
+  <div class="muted">Usuwa wybrany udział przyrostu NO₂ od arterii w wybranym obszarze. To test czułości z założeniem, nie prognoza.</div>
+  <label>Obszar: <select id="zone"></select></label>
+  <label>Udział usunięty: <b id="sv">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
+  <h2>Klasa szkół względem <span id="lim">20</span> µg/m³</h2>
+  <label>Próg: <select id="limsel"><option>10</option><option>15</option><option selected>20</option><option>30</option></select> µg/m³</label>
+  <table>
+    <tr><td><span class="sw" style="background:#2ca25f"></span>pewnie poniżej (górna granica &lt; próg)</td><td id="n-lo"></td></tr>
+    <tr><td><span class="sw" style="background:#fdae61"></span>niepewne (przedział obejmuje próg)</td><td id="n-un"></td></tr>
+    <tr><td><span class="sw" style="background:#d7191c"></span>pewnie powyżej (dolna granica ≥ próg)</td><td id="n-hi"></td></tr>
+    <tr><td colspan="2" class="muted">Uczniowie w placówkach, średnia modelu ≥ próg:</td></tr>
+    <tr><td>bez scenariusza</td><td id="p-base"></td></tr>
+    <tr><td>ze scenariuszem</td><td id="p-scn"></td></tr>
+    <tr><td>możliwe (górna granica ≥ próg)</td><td id="p-poss"></td></tr>
+  </table>
+</div>
+<div id="warn" class="panel"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na <span id="nst"></span> stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). Walidacja blokowa: R²=<span id="r2"></span>, RMSE=<span id="rm"></span> µg/m³. Przedział 80%: ±<span id="q"></span> µg/m³ (stały, z reszt walidacji). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane szkół: SIO 30.09.2024.</div>
+<div id="leg" class="panel"><div class="bar" style="width:200px"></div><div style="display:flex;justify-content:space-between;width:200px"><span id="vmin"></span><span>µg/m³</span><span id="vmax"></span></div></div>
+<script src="vendor/leaflet.js"></script>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+$('yr').textContent = D.year; $('q').textContent = D.q; $('r2').textContent = D.cv.R2.toFixed(2); $('rm').textContent = D.cv.RMSE.toFixed(1);
+$('nst').textContent = D.cv.n; $('vmin').textContent = D.vmin; $('vmax').textContent = D.vmax;
+const map = L.map('map', {preferCanvas: true}).setView([51.76, 19.46], 12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+const no2 = L.imageOverlay(D.png, D.bounds, {opacity: .75}).addTo(map);
+const zones = L.geoJSON(D.zones, {style: {color: '#111', weight: 2, fill: false, dashArray: '5 3'},
+  onEachFeature: (f, l) => l.bindPopup(`<b>Obszar kandydacki ${f.properties.zone_id}</b><br>${f.properties.area_km2} km², NO₂ model: śr. ${f.properties.no2_mean}, maks. ${f.properties.no2_max} µg/m³<br>przyrost od arterii (model): śr. ${f.properties.art_inc_mean} µg/m³<br>szkoły: ${f.properties.n_schools}, uczniowie: ${f.properties.pupils}<br><span class="muted">Kryterium: ${D.basis}, próg ${D.thr.toFixed ? D.thr.toFixed(1) : D.thr}. Screening, nie rekomendacja.</span>`)}).addTo(map);
+const schL = L.layerGroup().addTo(map), stL = L.layerGroup().addTo(map);
+D.stations.forEach(s => L.marker([s.lat, s.lon], {icon: L.divIcon({className: '', html: `<div style="background:#2b8cbe;color:#fff;border:1px solid #000;border-radius:4px;padding:0 4px;font-size:11px;white-space:nowrap">${s.v}</div>`, iconSize: null})})
+  .bindPopup(`<b>${s.n}</b><br>stacja GIOŚ (${s.t})<br>pomiar: <b>${s.v}</b> µg/m³ (średnia roczna ${D.year}, pokrycie ${s.cov}%)`).addTo(stL));
+const sel = $('zone'); sel.innerHTML = '<option value="-1">wszystkie obszary</option><option value="0">żaden (bez scenariusza)</option>' + D.zones.features.map(f => `<option value="${f.properties.zone_id}">obszar ${f.properties.zone_id} (${f.properties.area_km2} km²)</option>`).join('');
+const cls = (s, lim) => s.hi < lim ? 0 : (s.lo >= lim ? 2 : 1), COL = ['#2ca25f', '#fdae61', '#d7191c'];
+const fmt = n => n.toLocaleString('pl-PL');
+function upd() {
+  const share = +$('share').value / 100, zsel = +sel.value, lim = +$('limsel').value; $('sv').textContent = Math.round(share * 100) + '%'; $('lim').textContent = lim;
+  schL.clearLayers(); const cnt = [0, 0, 0]; let pb = 0, ps = 0, pp = 0;
+  D.schools.forEach(s => {
+    const inz = zsel === -1 ? s.z > 0 : (zsel > 0 && s.z === zsel), d = inz ? share * s.a : 0, v = {m: s.m - d, lo: s.lo - d, hi: s.hi - d};
+    const c = cls(v, lim); cnt[c]++; const u = s.u || 0; if (s.m >= lim) pb += u; if (v.m >= lim) ps += u; if (v.hi >= lim) pp += u;
+    L.circleMarker([s.lat, s.lon], {radius: 3 + Math.sqrt(u) / 6, color: '#222', weight: 1, fillColor: COL[c], fillOpacity: .9})
+      .bindPopup(`<b>${s.n}</b><br>${s.t}<br>uczniowie: ${s.u == null ? 'brak danych' : s.u}<br>model, średnia w promieniu 100 m od budynku: <b>${v.m.toFixed(1)}</b> µg/m³<br>przedział 80%: ${Math.max(v.lo, 0).toFixed(1)} do ${v.hi.toFixed(1)}<br>maks. w komórkach: ${s.mx.toFixed(1)}${d > 0 ? `<br><i>po scenariuszu: −${d.toFixed(2)} µg/m³</i>` : ''}<br><span class="muted">Model szacuje; niewalidowany lokalnie.</span>`).addTo(schL);
+  });
+  $('n-lo').textContent = cnt[0]; $('n-un').textContent = cnt[1]; $('n-hi').textContent = cnt[2];
+  $('p-base').textContent = fmt(pb); $('p-scn').textContent = fmt(ps); $('p-poss').textContent = fmt(pp);
+}
+['share', 'zone', 'limsel'].forEach(i => $(i).addEventListener('input', upd)); upd();
+const tog = (id, layer) => $(id).addEventListener('change', e => e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
+tog('l-no2', no2); tog('l-zones', zones); tog('l-sch', schL); tog('l-st', stL);
+$('op').addEventListener('input', e => no2.setOpacity(e.target.value / 100));
+</script>
+</body>
+</html>

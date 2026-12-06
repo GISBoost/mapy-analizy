@@ -46,3 +46,25 @@ def load_schools(pbf, boundary, crs="EPSG:2180"):
     g = read_pbf(pbf, "multipolygons", boundary, crs, where="amenity = 'school'")
     g["geometry"] = g.geometry.centroid
     return g[[c for c in ("name", "geometry") if c in g]]
+
+
+def load_layers_around(pbf, lon, lat, cfg, radius=1100, crs="EPSG:2180"):
+    """Drogi, budynki, landuse w kole `radius` m wokół punktu (WGS84) z lokalnego PBF - to samo co dla siatki, tylko lokalnie.
+    Jeden odczyt warstwy multipolygons dla budynków i landuse."""
+    import pyproj
+    from shapely.geometry import Point
+    x, y = pyproj.Transformer.from_crs(4326, crs, always_xy=True).transform(lon, lat)
+    disc = gpd.GeoDataFrame(geometry=[Point(x, y).buffer(radius + 50)], crs=crs)
+    roads = read_pbf(pbf, "lines", disc, crs, where="highway IS NOT NULL")[["highway", "geometry"]]
+    mp = read_pbf(pbf, "multipolygons", disc, crs)
+    mp = mp[mp.geometry.notna()].copy(); mp["geometry"] = mp.geometry.make_valid()
+    bld = mp[mp["building"].notna()][["geometry"]]
+    keys = {v: grp for grp, vals in cfg["landuse_groups"].items() for v in vals}
+    val = None
+    for col in ("landuse", "leisure", "natural"):
+        if col in mp:
+            m = mp[col].map(keys); val = m if val is None else val.fillna(m)
+    lu = mp.assign(group=val)[val.notna()][["group", "geometry"]]
+    if len(lu):
+        lu = lu.dissolve(by="group").reset_index().explode(index_parts=False).reset_index(drop=True)
+    return roads, bld, lu
