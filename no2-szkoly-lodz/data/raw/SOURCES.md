@@ -11,7 +11,7 @@ Surowe pliki leżą w `data/raw/` i nie są w gicie (`.gitignore`). Tu: URL, dat
 | Archiwum godzinowe NO2 2024 | https://powietrze.gios.gov.pl/pjp/archives/downloadFile/582 → `2024.zip` (49 482 718 B), użyty `2024_NO2_1g.xlsx` | 2026-12-06 | j.w. | sha256 `571dfa56866388c2904284ca6029bbf6016af3905b95bcacc5b3b6f6fa2d00e1`. 134 stacje. Etykieta czasu = koniec godziny (przesunięta o −1 h). |
 | Szkoły (SIO/RSPO) | https://api.dane.gov.pl/resources/65342,wykaz-szko-i-placowek-oswiatowych-wg-stanu-bazy-sio-na-30092024/file (17 561 475 B) | 2026-12-06 | dane.gov.pl, dane publiczne MEN (sprawdź warunki ponownego użycia przed publikacją) | sha256 `590d7f0c4c9f565c60d85489d3f32b1bf0406dab9de46252744bcaae65655d32`. Stan 30.09.2024, adresy, typ, `ucz_ogolem`. Brak współrzędnych → geokodowanie przez adresy OSM. |
 | RSPO API | https://api.rspo.gov.pl (dokumentacja: `/files/RSPO-API-doc.pdf`) | 2026-12-06 | — | NIE użyte: wymaga Basic Auth (401). Hosty z promptu (`api-rspo.men.gov.pl`, `api-rspo.mein.gov.pl`) nie istnieją. |
-| OSM wokół stacji | https://overpass-api.de/api/interpreter, zapas: overpass.kumi.systems (zapytania `around:1100`) | 2026-12-06 | ODbL | cache: `data/raw/overpass_cache/` |
+| OSM wokół stacji | Overpass (overpass-api.de) | 2026-12-06 | ODbL | NIE użyte w wynikach: HTTP 429, zastąpione ekstraktami Geofabrik poniżej (test na 3 stacjach: predyktory identyczne) |
 
 Nie użyto: TomTom (SPEC 6.6), Sentinel-5P / ERA5 / CAMS (wymagają konta, decyzja: później), MATSim (brak).
 
