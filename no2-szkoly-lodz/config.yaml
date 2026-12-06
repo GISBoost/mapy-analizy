@@ -1,0 +1,21 @@
+crs: "EPSG:2180"           # PL-1992, metry
+cell_size_m: 100
+city_name: "Łódź, Poland"
+# Bufor wokół granicy miasta: stacje i drogi spoza Łodzi poprawiają predyktory na brzegu
+boundary_buffer_m: 2000
+buffers_m: [25, 50, 100, 300, 500, 1000]
+year: 2024                  # rok bazowy modelu (zmień na 2025, gdy GIOŚ zwaliduje dane)
+train_region: "Polska"      # stacje do treningu: cała PL (EEA/GIOŚ), nie tylko Łódź
+road_classes:
+  major: [motorway, motorway_link, trunk, trunk_link, primary, primary_link]
+  secondary: [secondary, secondary_link, tertiary, tertiary_link]
+  minor: [residential, unclassified, living_street, service]
+landuse_groups:
+  residential: [residential]
+  industrial: [industrial, commercial, retail]
+  green: [forest, grass, meadow, recreation_ground, village_green, cemetery, allotments]
+sources:
+  gios_api: "https://api.gios.gov.pl/pjp-api/v1/rest"
+  gios_archive: "https://powietrze.gios.gov.pl/pjp/archives"
+  overpass: "https://overpass-api.de/api/interpreter"
+  geofabrik_lodzkie: "https://download.geofabrik.de/europe/poland/lodzkie-latest.osm.pbf"  # 301 -> .../lodzkie/lodzkie-<data>.osm.pbf

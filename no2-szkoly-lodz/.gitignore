@@ -1,0 +1,8 @@
+data/raw/*
+!data/raw/SOURCES.md
+data/interim/
+data/processed/
+__pycache__/
+.pytest_cache/
+outputs/*.png
+.venv/
