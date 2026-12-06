@@ -82,7 +82,8 @@ Każde pobranie loguj w `data/raw/SOURCES.md`: URL, data pobrania, licencja.
 
 - Wg serwisu zbierającego strefy (tyremap, "zweryfikowano 2026-07-22") w Łodzi nie ma SCT: przepisy pozwalają, rada miasta jej nie uchwaliła. To źródło wtórne. Przed postem sprawdź w BIP UMŁ.
 - Ustawa nakłada obowiązek ustanowienia SCT w miastach >100 tys. mieszkańców po stwierdzeniu przekroczeń NO₂. Dokładne warunki i terminy sprawdź w tekście ustawy (Dz.U. 2024 poz. 1853), nie w prasie.
-- Dodatkowa ocena GIOŚ za 2024 używa progu NO₂ rocznego 20 µg/m³ (norma dyrektywy 2024/2881).
+- **Zweryfikowano w tekście 2026-12-06:** art. 39 ust. 3a ustawy o elektromobilności (dodany Dz.U. 2024 poz. 1853): jeśli ocena z art. 89 ust. 1 POŚ wykazała przekroczenie **średniorocznego poziomu dopuszczalnego NO₂** w mieście >100 tys. mieszkańców, rada gminy **ustanawia** SCT od 1 stycznia roku następującego po roku, w którym prezydent otrzymał wyniki oceny (art. 89 ust. 1a POŚ). Ust. 3b: strefę można znieść, gdy ocena w kolejnych 3 latach nie wykaże przekroczenia. Liczba: **40 µg/m³** (rozporządzenie MŚ z 24.08.2012, Dz.U. 2012 poz. 1031, zał. 1; brzmienie z 2012, późniejszych zmian nie sprawdzono). Wyzwalaczem jest ocena GIOŚ, nie nasz model.
+- Dodatkowa ocena GIOŚ za 2024 używa progu NO₂ rocznego 20 µg/m³ (norma dyrektywy 2024/2881, od 2030; termin transpozycji 2026-12-11, przyjętego aktu krajowego nie znaleziono). To nasz **dodatkowy** próg informacyjny, nie próg prawny.
 - Pliki EEA za 2024 na danych zwalidowanych mają ukazać się w 2026. Sprawdź, czy już są.
 
 ---
@@ -161,3 +162,5 @@ Ok. 10–14 tygodni, bramki to punkty "stop i pokaż Michałowi".
 | 2026-12-06 | Rok bazowy zostaje 2024; średnie roczne z archiwum godzinowego GIOŚ (statystyki API za 2024 niepełne: 47 stacji) | Michał (zgoda na pobranie 2024.zip) |
 | 2026-12-06 | Predyktory stacji z lokalnych ekstraktów wojewódzkich Geofabrik (Overpass publiczny zbyt wolny); cechy: `arterial` = major+secondary, odległości cenzurowane do 1000 m, bez `dist_centre` | Michał (zgoda na pobranie), cechy: Claude, do potwierdzenia |
 | 2026-12-06 | Szkoły z wykazu SIO 30.09.2024 (dane.gov.pl) zamiast API RSPO (wymaga loginu); geokodowanie przez adresy OSM | Claude, do potwierdzenia |
+| 2026-12-06 | Próg prawny SCT = 40 µg/m³ (poziom dopuszczalny, rozp. MŚ 2012), wyzwalacz = ocena GIOŚ (art. 39 ust. 3a ustawy o elektromobilności); 20 µg/m³ (UE od 2030) zostaje progiem głównym analizy jako dodatkowy, informacyjny, zawsze opisany osobno od progu prawnego. Dashboard i README pokazują oba. Zmiana wobec wpisu z 2026-12-05 (20 jako „główny”): doprecyzowanie, nie odwołanie | Michał (polecenie w rozmowie) |
+| 2026-12-06 | Wnioski ze screeningu nie są uzasadnieniem SCT: do oceny, czy Łódź spełnia warunek ustawowy, potrzebna roczna ocena GIOŚ dla aglomeracji łódzkiej (jeszcze nie sprawdzona) | Claude, do potwierdzenia |

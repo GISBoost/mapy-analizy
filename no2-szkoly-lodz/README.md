@@ -41,4 +41,4 @@ Surowe dane (poza gitem) i ich źródła: `data/raw/SOURCES.md`. Ekstrakty wojew
 - Migawka OSM z 2026-12-05 przy roku bazowym 2024; SIO ze stanu 30.09.2024.
 - Brak walidacji lokalnej (rurki pasywne) i brak porównania z mapami EEA 1 km i JRC 100 m.
 - Przedział niepewności jest stały w przestrzeni (homoskedastyczny), więc nie odzwierciedla lokalnie większej niepewności przy arteriach.
-- Prawne warunki SCT sprawdzone tylko wg źródeł wtórnych; tekst ustawy (Dz.U. 2024 poz. 1853) do weryfikacji przed publikacją.
+- **Prawo (sprawdzone w tekście 2026-12-06):** SCT w mieście >100 tys. mieszkańców jest obowiązkowa, gdy ocena GIOŚ (art. 89 ust. 1 POŚ) wykaże przekroczenie średniorocznego poziomu dopuszczalnego NO₂, czyli **40 µg/m³** (art. 39 ust. 3a ustawy o elektromobilności z Dz.U. 2024 poz. 1853 i rozporządzenie MŚ, Dz.U. 2012 poz. 1031). Znieść można po 3 latach bez przekroczeń (ust. 3b). **Nasz próg 20 µg/m³** (norma UE od 2030, dyrektywa 2024/2881) jest dodatkowy i informacyjny, nie prawny. Wyzwalaczem jest ocena GIOŚ, nie ten model. Nie sprawdzono rocznej oceny GIOŚ dla Łodzi ani zmian rozporządzenia po 2012 r.
