@@ -13,7 +13,6 @@ from shapely.ops import unary_union
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 G = pd.read_parquet("data/processed/no2_grid_pred.parquet")
 city = gpd.read_file("data/interim/boundary.gpkg").union_all()
-inside = gpd.points_from_xy(G.x, G.y).within(city) if hasattr(gpd.points_from_xy(G.x, G.y), "within") else None
 G["inside"] = np.asarray(gpd.GeoSeries(gpd.points_from_xy(G.x, G.y, crs=2180)).within(city))
 S = gpd.read_file("data/processed/schools_exposure.gpkg")
 THR, SMOOTH_R, MIN_CELLS, SHARES = 20.0, 500, 15, (0.1, 0.2, 0.3)

@@ -14,3 +14,22 @@ Surowe pliki leżą w `data/raw/` i nie są w gicie (`.gitignore`). Tu: URL, dat
 | OSM wokół stacji | https://overpass-api.de/api/interpreter, zapas: overpass.kumi.systems (zapytania `around:1100`) | 2026-12-06 | ODbL | cache: `data/raw/overpass_cache/` |
 
 Nie użyto: TomTom (SPEC 6.6), Sentinel-5P / ERA5 / CAMS (wymagają konta, decyzja: później), MATSim (brak).
+
+## Ekstrakty wojewódzkie Geofabrik (pobrane 2026-12-06, ODbL, https://download.geofabrik.de/europe/poland/<woj>-latest.osm.pbf)
+
+Plik `lodzkie` jak wyżej; `kujawsko-pomorskie` 106 144 656 B (pobrany pierwszy, bez sumy w logu). Pozostałe (nazwa, bajty, sha256):
+
+- mazowieckie, 303418257 B, `cfa13f44d543d54561f43debcc86d60f5136f634375b8e9419184308cc76720e`
+- wielkopolskie, 160120822 B, `3a835f25521b08d7c3f17eec0ce535d304b351448768f1b767b24b1c2771f8e1`
+- slaskie, 187434534 B, `a575a664dcb52ba3a92ebf248cfc30f70e97681f115fb441f5840088b1ecc653`
+- dolnoslaskie, 182969771 B, `18ba4f436684252e5e437ccb86ba367c911271b7dc8a5b8870020c468e48c56e`
+- malopolskie, 204406763 B, `a6cc68bb985e7a0aafc94f39de095167550e6b60a940765ab8fc44248d739b51`
+- pomorskie, 118951506 B, `4afd97ccc57d4b1d6a15bf3b799f6f8d57af642c50ec06fd85d6c96066eee6e0`
+- podkarpackie, 156314859 B, `43309a7a75105b9608bf1f470f981ce892e0ff1353cc9c7f2a9bbc1ad87a7b1d`
+- lubelskie, 140105385 B, `93e860f5c2d9518530aa961cc877b9c33fac95324270825fa2ee5dd61ea104a8`
+- zachodniopomorskie, 98370762 B, `6ac7b3e84e1f7335c97e31c7cf95845e86a6eeec718cb713a81fb8f88a7a2f01`
+- podlaskie, 78184386 B, `bf82e4494d20fe9b2546c81441203c460b6f62af83e7e989f8ac2e602286a408`
+- warminsko-mazurskie, 85852785 B, `148b488bec33e135b84a2490640dccf45c4c0edf405bab74761ce6a73501fd44`
+- opolskie, 55296436 B, `dc157b85185a5cd50582da8e09a0b4c42529c8793a35fe9fa0ec1f27f10d4c03`
+- lubuskie, 63365105 B, `15afdc9cfaa6562a80ef342037388fa7150b1553b62100367082082bdbbe0255`
+- swietokrzyskie, 89271173 B, `629bfda600e4d062bee53c3a5403fe2079a1db73497cc7178bc8159416da0f9c`

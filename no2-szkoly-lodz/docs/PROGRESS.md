@@ -1,0 +1,16 @@
+# Postęp (lodz-no2)
+
+Stan 2026-12-06: prototyp działa end-to-end (skrypty 01–09). Wyniki: `outputs/QC_REPORT.md`, mapa: `web/index.html` (wersja robocza, nie publikować).
+
+## Zrobione
+- Siatka 100 m (29 918 komórek), predyktory OSM (siatka i 130 stacji), 134 stacje GIOŚ NO₂ 2024 (130 ok), 820/855 szkół zgeokodowanych.
+- Model RF, CV blokowa: R²=0,47, RMSE=5,4 µg/m³ (39%); przedział 80% ±5,1 (pokrycie na foldach 78%).
+- Screening stref SCT (2 obszary, 4,8 km²) + scenariusz czułości; mapa HTML.
+
+## Nie zrobione (z promptu)
+- Sentinel‑5P, ERA5/CAMS (decyzja: później, wymagają konta), ludność GUS, benchmarki EEA 1 km i JRC 100 m, stacje EEA z sąsiednich krajów, geokodowanie 35 brakujących adresów (Nominatim), MATSim.
+
+## Następny krok
+1. Decyzje Michała (SPEC §9): budżet na rurki, kontakt z UMŁ/ZDiT, zakres szkół, prawa do nazw.
+2. Benchmark EEA/JRC, predyktory regionalne, MATSim jako predyktor ruchu (poprawi stacje komunikacyjne: dziś R²<0).
+3. Przegląd prawny warunków SCT w tekście ustawy.

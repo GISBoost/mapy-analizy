@@ -156,3 +156,8 @@ Ok. 10–14 tygodni, bramki to punkty "stop i pokaż Michałowi".
 | 2026-12-05 | LUR + RF/XGBoost zamiast krigingu; satelita tylko jako tło | Claude, do potwierdzenia |
 | 2026-12-05 | Próg główny 20 µg/m³, WHO jako kontekst | Claude, do potwierdzenia |
 | 2026-12-06 | Predyktory przez próbkowanie 10 m + cKDTree | Claude |
+| 2026-12-06 | Prototyp: statyczna mapa HTML (Leaflet) + raport MD; analiza SCT jako screening hotspotów + scenariusz czułości (nie prognoza), bo brak MATSim/ZDiT | Michał (w rozmowie) |
+| 2026-12-06 | Bez Sentinel-5P/ERA5 w prototypie (wymagają konta); hooki dodać później | Michał (w rozmowie) |
+| 2026-12-06 | Rok bazowy zostaje 2024; średnie roczne z archiwum godzinowego GIOŚ (statystyki API za 2024 niepełne: 47 stacji) | Michał (zgoda na pobranie 2024.zip) |
+| 2026-12-06 | Predyktory stacji z lokalnych ekstraktów wojewódzkich Geofabrik (Overpass publiczny zbyt wolny); cechy: `arterial` = major+secondary, odległości cenzurowane do 1000 m, bez `dist_centre` | Michał (zgoda na pobranie), cechy: Claude, do potwierdzenia |
+| 2026-12-06 | Szkoły z wykazu SIO 30.09.2024 (dane.gov.pl) zamiast API RSPO (wymaga loginu); geokodowanie przez adresy OSM | Claude, do potwierdzenia |
