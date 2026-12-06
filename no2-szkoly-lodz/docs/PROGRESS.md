@@ -16,3 +16,4 @@ Stan 2026-12-06: prototyp działa end-to-end (skrypty 01–09). Wyniki: `outputs
 3. Przegląd prawny warunków SCT w tekście ustawy.
 
 - 2026-12-06: review of draft map (PASS Z UWAGAMI) applied: neutral class palette and wording, model quality incl. traffic stations, thresholds 10/20/30 with sources (15 removed), method/limits box with data gaps, a11y (aria-live, legend, alphabetical school list), HTML escaping. Open before publication: school-name rights (SPEC 9.6), passive tubes (9.1), SIO reuse terms, law text.
+- 2026-12-06: explainer page (artifact + local build): scripts/10_export_explainer.py (needs .venv, reads xlsx), scripts/11_build_explainer.py, scripts/explainer_template.html -> docs/explainer/index.html (gitignored). Interactive screening reproduces pipeline (2 zones, 4.79 km2, 77 schools, 17037 pupils).

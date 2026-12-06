@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NO₂ przy łódzkich szkołach: jak powstało badanie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--surface-2:#e3e8ee;--ink:#1b2430;--ink-muted:#5c6b7a;--border:#d2d9e1;--chrome:#33465c;--chrome-ink:#f3f6fa;--accent:#2c5c94;--warn:#8a5a00;--warn-bg:#fff4d6;--shadow:0 6px 20px rgba(27,36,48,.10);
+--c1:#3b7dd8;--c2:#e08a1e;--c3:#b83280;--lo:#c6dbef;--mid:#6baed6;--hi:#08519c}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--surface:#171c24;--surface-2:#1e2530;--ink:#e7ecf2;--ink-muted:#8ca0b3;--border:#2a3240;--chrome:#0d1117;--chrome-ink:#e7ecf2;--accent:#6b9ad6;--warn:#f0c46a;--warn-bg:#2b2410;--shadow:0 6px 20px rgba(0,0,0,.4);--c1:#6aa3f0;--c2:#f0a94a;--c3:#e070b0;--lo:#2c4a66;--mid:#4f8fc4;--hi:#9ec8f0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+header.hero{background:var(--chrome);color:var(--chrome-ink);padding:36px 20px 28px}
+.wrap{max-width:1040px;margin:0 auto}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:10px;text-wrap:balance}
+.hero p{margin:0 0 6px;color:#c4d0dd;max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}.kpi b{display:block;font:700 1.5rem Archivo,sans-serif}.kpi span{font-size:.78rem;color:#c4d0dd}
+nav.steps{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap}
+nav.steps .wrap{display:flex;gap:2px;padding:6px 12px}
+nav.steps a{flex:none;font-size:.78rem;text-decoration:none;color:var(--ink-muted);padding:6px 10px;border-radius:8px;font-weight:500}
+nav.steps a:hover{background:var(--surface-2)}nav.steps a.on{background:var(--accent);color:#fff}
+main{padding:12px 16px 60px}
+section.step{margin:34px auto;max-width:1040px}
+.shead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.1rem Archivo}
+.shead h2{font-size:1.5rem}.shead p{margin:4px 0 0;color:var(--ink-muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.eli{border-left:4px solid var(--accent);padding:8px 14px;background:var(--surface-2);border-radius:0 10px 10px 0;margin:10px 0}
+.eli b.t{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);display:block}
+.how{font-size:.78rem;color:var(--ink-muted);margin:8px 2px 0}.how b{color:var(--ink)}
+.out{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.84rem}
+.out div{background:var(--surface-2);border-radius:8px;padding:6px 10px}.out b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.84rem;margin-top:10px}
+canvas{display:block;max-width:100%;border-radius:8px;background:var(--surface-2)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;font-size:.84rem}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.8rem;border:0;background:var(--surface);color:var(--ink);padding:6px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}.seg button.on{background:var(--accent);color:#fff}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:.84rem;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);vertical-align:middle;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:5px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted)}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.bar{height:14px;border-radius:4px;background:var(--accent);min-width:2px}
+.row{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:.8rem;margin:4px 0}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #0006}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pipe a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;position:relative}
+.pipe a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pipe a b{font:700 .95rem Archivo;display:block}.pipe a span{font-size:.78rem;color:var(--ink-muted)}.pipe a i{font-style:normal;position:absolute;right:10px;top:8px;font:600 .72rem "IBM Plex Mono";color:var(--accent)}
+#tip{position:fixed;display:none;z-index:99;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:8px;font-size:.78rem;max-width:260px;box-shadow:var(--shadow)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cols{columns:2;column-gap:20px;font-size:.88rem}@media(max-width:620px){.cols{columns:1}}
+.tag{display:inline-block;font-size:.68rem;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:4px}
+.t-hi{background:#d6eedd;color:#1c5b32}.t-mid{background:#ffe9b8;color:#7a5200}.t-lo{background:#f8d4d4;color:#8a1c1c}
+@media(prefers-color-scheme:dark){.t-hi{background:#1c3a28;color:#9fe0b4}.t-mid{background:#3d3010;color:#f0c46a}.t-lo{background:#431a1a;color:#f0a0a0}}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+<header class="hero"><div class="wrap">
+  <div class="mono" style="font-size:.75rem;color:#c4d0dd;margin-bottom:6px">GISBoost / analizy mapowe · wersja robocza, nie do publikacji</div>
+  <h1>Jak oszacować NO₂ przy każdej łódzkiej szkole, skoro stacje są trzy?</h1>
+  <p>Ta strona prowadzi krok po kroku przez całe badanie: jakie dane wzięliśmy, jak zamieniliśmy je w mapę, jak sprawdzaliśmy, czy model nie kłamie, i co z tego wynika dla strefy czystego transportu (SCT). Wszystko jest policzone na prawdziwych danych, a wykresy można przestawiać.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<nav class="steps" aria-label="Kroki badania"><div class="wrap" id="nav"></div></nav>
+<main>
+<section class="step" id="przeglad"><div class="card">
+  <h2 style="margin-bottom:6px">Cały proces na jednym obrazku</h2>
+  <p style="margin:0 0 12px;color:var(--ink-muted)">Kliknij etap, żeby przejść do jego wyjaśnienia. Numery skryptów odpowiadają plikom w repozytorium (<span class="mono">scripts/</span>).</p>
+  <div class="pipe" id="pipe"></div>
+</div></section>
+
+<!-- 1 -->
+<section class="step" id="k1">
+  <div class="shead"><div class="num">1</div><div><h2>Problem: mało punktów pomiaru, dużo miejsc, które nas interesują</h2><p>Dlaczego w ogóle potrzebny jest model.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ctl"><span>Koloruj stacje:</span><div class="seg" id="s1"><button data-v="no2" class="on">średnią roczną NO₂</button><button data-v="type">typem stacji</button></div></div>
+      <canvas id="c-pl" aria-label="Mapa stacji GIOŚ w Polsce"></canvas>
+      <p class="how"><b>Jak czytać:</b> każdy punkt to jedna stacja GIOŚ z danymi za 2024 (pokrycie ≥ 75%), położenie w układzie PL‑1992. Kolor: średnia roczna NO₂ (jasny = mało, ciemnoczerwony = dużo) albo typ stacji. Obwódka oznacza trzy stacje w Łodzi. Najedź na punkt, żeby zobaczyć szczegóły. Źródło: GIOŚ, skrypt <span class="mono">03b</span>.</p></div>
+    <div>
+      <div class="eli"><b class="t">Prosto mówiąc</b>Wiemy, ile NO₂ jest w 130 punktach w Polsce, a w Łodzi tylko w trzech. Szkół i przedszkoli mamy w mieście kilkaset. Nie da się postawić czujnika przy każdej z nich, więc uczymy komputer, jak <b>otoczenie punktu</b> (drogi, zabudowa) przekłada się na zmierzone stężenie, i pytamy go o miejsca bez pomiaru.</div>
+      <div class="card" style="margin-top:10px"><b>Łódź ma 3 stacje z danymi 2024:</b>
+        <table id="t-lodz" style="margin-top:6px"></table>
+        <p class="how">Stacja „Gdańska” jest w metadanych GIOŚ klasyfikowana jako <b>tło</b>, mimo że leży przy ruchliwej ulicy. Plan zakładał inaczej, więc to odnotowana rozbieżność.</p></div>
+    </div>
+  </div>
+  <div class="out"><div><b>Pytanie</b>Gdzie w Łodzi roczne NO₂ jest na tyle wysokie, że warto rozważyć SCT?</div><div><b>Pomysł</b>Land‑use regression: stężenie ≈ funkcja otoczenia</div><div><b>Wynik tego kroku</b>wiemy, czego brakuje: wartości między stacjami</div></div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="k2">
+  <div class="shead"><div class="num">2</div><div><h2>Dane pomiarowe: średnia roczna z 8784 godzin</h2><p>Skąd bierzemy „prawdę”, której model ma się nauczyć.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ctl"><span>Profil:</span><div class="seg" id="s2"><button data-v="month" class="on">miesiące roku</button><button data-v="hour">godziny doby</button></div></div>
+      <canvas id="c-prof" aria-label="Profil NO2 dla trzech stacji w Łodzi"></canvas>
+      <p class="how"><b>Jak czytać:</b> oś pozioma to miesiąc (lub godzina doby według etykiet archiwum GIOŚ), oś pionowa średnie stężenie NO₂ w µg/m³ w 2024. Trzy linie to trzy stacje w Łodzi. Stacja komunikacyjna (al. Jana Pawła II) ma wyraźne szczyty w godzinach szczytu, tło miejskie jest płaskie. Zima jest zawsze gorsza (ogrzewanie, inwersje). Źródło: archiwum godzinowe GIOŚ 2024, skrypt <span class="mono">10</span>.</p></div>
+    <div>
+      <div class="card"><b>Lejek stacji</b>
+        <div id="funnel" style="margin-top:8px"></div>
+        <p class="how">Średnia roczna liczona tylko dla stacji z pokryciem co najmniej 75% godzin roku. Zgodność z oficjalnymi statystykami GIOŚ sprawdzona na 45 stacjach, które je mają (różnica 0,000 µg/m³).</p></div>
+      <div class="eli" style="margin-top:10px"><b class="t">Dlaczego archiwum, a nie API</b>Oficjalne statystyki roczne GIOŚ za 2024 miały tylko 47 stacji z 8 województw, więc użyliśmy archiwum godzinowego (134 stacje) i policzyliśmy średnie sami.</div>
+    </div>
+  </div>
+  <div class="out"><div><b>Źródło</b>GIOŚ, powietrze.gios.gov.pl (dane publiczne)</div><div><b>Pewność</b><span class="tag t-hi">wysoka</span> pomiar referencyjny, kontrola krzyżowa</div><div><b>Wynik</b>130 liczb: średnia roczna NO₂ na stację</div></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="k3">
+  <div class="shead"><div class="num">3</div><div><h2>Cechy otoczenia: co model „widzi” wokół punktu</h2><p>Zamieniamy mapę OpenStreetMap w liczby: długości dróg i udział zabudowy w kółkach o rosnącym promieniu.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ctl"><span>Stacja:</span><div class="seg" id="s3"></div><label>Promień bufora: <b id="r3v" class="mono">100 m</b> <input type="range" id="r3" min="0" max="5" step="1" value="2" aria-label="Promień bufora"></label></div>
+      <canvas id="c-loc" aria-label="Drogi wokół stacji i bufor"></canvas>
+      <p class="how"><b>Jak czytać:</b> widok z góry na okolicę stacji (kwadrat 2,2 × 2,2 km, północ u góry). Kolor linii to klasa drogi z OSM: <span style="color:#b3261e">■</span> główne (autostrady, ekspresowe, krajowe), <span style="color:#e08a1e">■</span> drugorzędne (wojewódzkie, powiatowe), <span style="color:#8a99a8">■</span> lokalne. Niebieskie kółko to bufor, a czarny punkt to stacja. Tabela obok liczy, ile metrów dróg mieści się w kółku. Źródło: OSM (Geofabrik), skrypty <span class="mono">02</span> i <span class="mono">05</span>.</p></div>
+    <div>
+      <div class="card"><b>Długość dróg w buforze</b><table id="t3" style="margin-top:6px"></table>
+        <p class="how" id="t3n"></p></div>
+      <div class="card" style="margin-top:10px"><b>Trzy stacje obok siebie (bufor 100 m)</b><div id="cmp3" style="margin-top:8px"></div>
+        <p class="how">Im więcej arterii tuż przy stacji, tym wyższe NO₂. To jedna zależność, którą model znajdzie sam, tylko na 130 stacjach i wielu cechach naraz.</p></div>
+    </div>
+  </div>
+  <div class="eli"><b class="t">Prosto mówiąc</b>Model nie wie, że to „al. Jana Pawła II”. Wie tylko, że w promieniu 100 m jest ok. 600 m arterii, a w promieniu 1 km tyle a tyle zabudowy. Takich cech jest 42 (długości dróg trzech klas i arterii, odległości do najbliższej drogi, udział zabudowy, trzy grupy użytkowania terenu, promienie od 25 m do 1 km), liczonych identycznie dla stacji i dla każdej komórki siatki 100 m.</div>
+  <div class="out"><div><b>Źródło</b>OpenStreetMap, ekstrakty Geofabrik (ODbL), migawka 2026‑12‑05</div><div><b>Pewność</b><span class="tag t-mid">średnia</span> OSM jest nowszy niż rok pomiarów</div><div><b>Pułapka</b>w centrum Łodzi arterie to w OSM klasa „secondary”, więc dodaliśmy cechę „arterial” = główne + drugorzędne</div></div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="k4">
+  <div class="shead"><div class="num">4</div><div><h2>Model: jak las losowy uczy się zależności</h2><p>Zabawka w jednym wymiarze pokazuje, dlaczego uśrednienie wielu drzew działa lepiej niż jedno.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ctl"><label>Cecha na osi X: <select id="f4"></select></label><label>Głębokość drzewa: <b id="d4v" class="mono">3</b> <input type="range" id="d4" min="1" max="6" value="3"></label><label>Drzew w lesie: <b id="n4v" class="mono">1</b> <input type="range" id="n4" min="1" max="60" value="1"></label></div>
+      <canvas id="c-rf" aria-label="Zabawkowy las losowy"></canvas>
+      <p class="how"><b>Jak czytać:</b> punkty to 130 stacji (X: wybrana cecha otoczenia, Y: zmierzone NO₂ w µg/m³). Pogrubiona linia to predykcja: schodki jednego drzewa albo średnia z wielu drzew uczonych na losowych próbach stacji (cienkie linie to pierwsze drzewa). Przy jednym drzewie krzywa jest „poszarpana” i dopasowana do szumu, a przy 30–60 drzewach gładsza i stabilniejsza. Prawdziwy model ma 42 cechy i 400 drzew, tu jedna cecha dla czytelności.</p></div>
+    <div>
+      <div class="card"><b>Co naprawdę liczy model (ważność cech)</b><div id="imp" style="margin-top:8px"></div>
+        <p class="how">Udział w redukcji błędu w prawdziwym modelu (10 najważniejszych z 42). Razem cechy związane z arteriami to <b id="impsum"></b> tej ważności: model uczy się głównie „jak blisko jest ruchliwa droga”.</p></div>
+    </div>
+  </div>
+  <div class="eli"><b class="t">Skąd ta metoda</b>Land‑use regression (LUR) to standardowa rodzina modeli do mapowania zanieczyszczeń z cech otoczenia (przegląd: Hoek i in. 2008, Atmospheric Environment). Zamiast klasycznej regresji liniowej użyliśmy lasu losowego (Breiman 2001), który wyłapuje zależności nieliniowe bez ręcznego dobierania cech. Walidacja blokowa wg zaleceń dla danych przestrzennych (Roberts i in. 2017, Ecography). Cytowania podaję z pamięci, do sprawdzenia przed publikacją.</div>
+  <div class="out"><div><b>Model</b>Random Forest, 400 drzew, min. 2 próbki w liściu, 50% cech na podział</div><div><b>Uczony na</b>130 stacjach GIOŚ w całej Polsce (nie tylko w Łodzi), bo trzy łódzkie to za mało</div><div><b>Czego nie widzi</b>natężenia ruchu, wiatru, satelity, odległości od centrum (wykluczona celowo)</div></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="k5">
+  <div class="shead"><div class="num">5</div><div><h2>Walidacja: czy model nie oszukuje samego siebie</h2><p>Sprawdzamy go na stacjach, których nie widział przy uczeniu.</p></div></div>
+  <div class="grid2">
+    <div class="card"><div class="ctl"><span>Podział na uczące/testowe:</span><div class="seg" id="s5a"><button data-v="ps" class="on">blokowy (przestrzenny)</button><button data-v="pr">losowy</button></div><span>Stacje:</span><div class="seg" id="s5b"><button data-v="all" class="on">wszystkie</button><button data-v="tło">tło</button><button data-v="komunikacyjna">komunikacyjne</button></div><label><input type="checkbox" id="band5"> pas ±5,1 µg/m³ (80%)</label></div>
+      <canvas id="c-val" aria-label="Pomiar kontra predykcja"></canvas>
+      <p class="how"><b>Jak czytać:</b> oś pozioma to pomiar, oś pionowa to to, co model przewidział dla stacji pominiętej przy uczeniu. Punkty na przekątnej to trafienia. Powyżej przekątnej model zawyża, poniżej zaniża. Kolory: typ stacji. Najedź na punkt po szczegóły. Źródło: <span class="mono">cv_oof.parquet</span>, skrypt <span class="mono">06</span> (5 powtórzeń × 5 foldów).</p></div>
+    <div>
+      <div class="card"><b>Miary dla wybranego zestawu</b><table id="t5" style="margin-top:6px"></table>
+        <p class="how" id="t5n"></p></div>
+      <div class="card" style="margin-top:10px"><b>Odniesienie</b><p style="margin:6px 0 0;font-size:.88rem">Model „zawsze średnia ze wszystkich stacji” ma R² = 0 i RMSE <b class="mono" id="base5"></b> µg/m³. Nasz model: RMSE <b class="mono" id="rm5"></b>. Poprawa jest realna, ale umiarkowana.</p></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><b>Dlaczego podział „blokowy”?</b>
+    <div class="two" style="margin-top:8px"><div><canvas id="c-fr"></canvas><p class="how"><b>Losowy:</b> sąsiednie stacje trafiają do różnych grup, więc model „podpatruje” odpowiedź u sąsiada i wynik wygląda lepiej niż jest.</p></div><div><canvas id="c-fb"></canvas><p class="how"><b>Blokowy:</b> kwadraty 60 km są przydzielane do grup w całości, więc test jest trudniejszy i uczciwszy. Ilustracja: przydział pokazuje zasadę, nie dokładne foldy z obliczeń.</p></div></div>
+    <p class="how" style="margin-top:8px">Uwaga: w tych danych różnica jest mała (R² 0,48 losowo i 0,47 blokowo), bo stacje są rzadkie. Podajemy wynik blokowy jako główny i losowy tylko jako diagnostykę.</p></div>
+  <div class="warn" id="w5"></div>
+  <div class="out"><div><b>Główny wynik</b>R² = <span id="r2o"></span>, RMSE <span id="rmo"></span> µg/m³ (<span id="prmo"></span>% średniej)</div><div><b>Przedział 80%</b>±<span id="qo"></span> µg/m³ z reszt walidacji, pokrycie na niewidzianych foldach <span id="covo"></span>%</div><div><b>Pewność</b><span class="tag t-mid">umiarkowana</span> dla tła, <span class="tag t-lo">niska</span> dla stacji komunikacyjnych</div></div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="k6">
+  <div class="shead"><div class="num">6</div><div><h2>Mapa Łodzi: model odpytany w 29 918 miejscach</h2><p>Te same cechy otoczenia liczymy dla każdej komórki 100 × 100 m i pytamy las o stężenie.</p></div></div>
+  <div class="card"><div class="ctl"><span>Warstwa:</span><div class="seg" id="s6"><button data-v="no2" class="on">model</button><button data-v="lo">dolna granica 80%</button><button data-v="hi">górna granica 80%</button><button data-v="noart">„bez arterii”</button><button data-v="art">przyrost od arterii</button></div>
+    <label><input type="checkbox" id="m-roads" checked> arterie</label><label><input type="checkbox" id="m-st" checked> stacje</label><label><input type="checkbox" id="m-sch"> szkoły (bez nazw)</label><label><input type="checkbox" id="m-zones"> obszary kandydackie</label></div>
+    <canvas id="c-map" aria-label="Mapa modelowanego NO2 w Łodzi"></canvas>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.78rem"><span id="lg0" class="mono"></span><div id="lgbar" style="flex:1;max-width:260px;height:12px;border-radius:6px"></div><span id="lg1" class="mono"></span><span id="lgt" style="color:var(--ink-muted)"></span></div>
+    <p class="how"><b>Jak czytać:</b> każdy kwadrat to komórka 100 m. Kolor: średnia roczna NO₂ (µg/m³) z modelu; „dolna/górna granica” to przedział 80% (model ± 5,1). Warstwa „bez arterii” to ten sam model z wyzerowanymi cechami arterii, a „przyrost od arterii” to różnica (model minus bez arterii). Najedź na mapę, żeby zobaczyć wartość i przedział. Czarne kółka: trzy stacje (liczba = pomiar). Źródło: <span class="mono">no2_grid_pred.parquet</span>, skrypty <span class="mono">06</span>, <span class="mono">09</span>.</p></div>
+  <div class="eli"><b class="t">Prosto mówiąc</b>Na mapie widać, że „wstęgi” wysokiego NO₂ idą wzdłuż arterii i skupiają się w śródmieściu. Warstwa „przyrost od arterii” pokazuje, ile z tego model przypisuje samym arteriom. To zrobione przez wyzerowanie cech arterii, czyli eksperyment na modelu, a nie pomiar wpływu ruchu.</div>
+  <div class="out"><div><b>Siatka</b>100 m, 29 918 komórek, EPSG:2180</div><div><b>Zakres modelu</b><span id="rng6"></span></div><div><b>Niepewność</b>±5,1 µg/m³ stała w przestrzeni (uproszczenie)</div></div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="k7">
+  <div class="shead"><div class="num">7</div><div><h2>Od mapy do dzieci: narażenie przy szkołach</h2><p>Dla każdej szkoły bierzemy komórki w promieniu 100 m od budynku i porównujemy przedział niepewności z progiem.</p></div></div>
+  <div class="card"><div class="ctl"><label>Próg: <select id="thr7"><option value="10">10 µg/m³: wytyczna WHO 2021</option><option value="20" selected>20 µg/m³: norma UE od 2030 (dyr. 2024/2881)</option><option value="30">30 µg/m³: cel pośredni WHO</option></select></label><label>Scenariusz: usuń <b id="sh7v" class="mono">0%</b> przyrostu od arterii w obszarach <input type="range" id="sh7" min="0" max="50" step="5" value="0"></label></div>
+    <div class="two"><div><canvas id="c-hist" aria-label="Uczniowie wg poziomu NO2"></canvas><p class="how"><b>Jak czytać (słupki):</b> oś pozioma to średnie NO₂ modelu przy szkole (µg/m³), wysokość to liczba uczniów w placówkach o takiej wartości. Kolor słupka to klasa względem progu (pionowa kreska): jasny = przedział 80% w całości poniżej, średni = przedział obejmuje próg, ciemny = w całości powyżej.</p></div>
+    <div><canvas id="c-lad" aria-label="Przedziały dla szkół"></canvas><p class="how"><b>Jak czytać (drabinka):</b> każda pionowa kreska to jedna szkoła lub przedszkole (571, bez nazw), uszeregowane od najniższej do najwyższej średniej. Kreska pokazuje przedział 80%, kropka średnią, pozioma linia próg. Widać, że przedziały są szerokie: większość kresek przecina próg.</p></div></div>
+    <table id="t7" style="margin-top:10px"></table></div>
+  <div class="eli"><b class="t">Prosto mówiąc</b>Nie mówimy „szkoła X ma za dużo NO₂”. Mówimy, w której klasie niepewności jest szacunek: „na pewno poniżej”, „nie wiadomo” albo „na pewno powyżej” względem wybranego progu. Dla progu 20 w klasie „nie wiadomo” jest <b id="u7"></b> placówek, i to jest uczciwy wniosek z takiego modelu o błędzie ±5 µg/m³.</div>
+  <div class="out"><div><b>Źródło szkół</b>wykaz SIO/MEN, stan 30.09.2024, dane.gov.pl</div><div><b>Adresy → mapa</b>dopasowanie ulicy i numeru do adresów OSM (820 z 855 placówek, 96%)</div><div><b>Luki</b>35 placówek (ok. 2,5 tys. uczniów) bez współrzędnych, 23 szkoły bez liczby uczniów liczone jako 0</div></div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="k8">
+  <div class="shead"><div class="num">8</div><div><h2>Screening stref SCT i scenariusz czułości</h2><p>Poniżej można samemu przestawić kryteria i zobaczyć, jak zmienia się wynik.</p></div></div>
+  <div class="card"><div class="ctl"><label>Wygładzenie: <select id="sm8"><option value="0">brak</option><option value="2">200 m</option><option value="5" selected>500 m (potok)</option><option value="10">1000 m</option></select></label><label>Próg: <b id="th8v" class="mono">20,0</b> µg/m³ <input type="range" id="th8" min="14" max="26" step="0.5" value="20"></label><label>Min. rozmiar obszaru: <b id="mc8v" class="mono">15</b> komórek <input type="range" id="mc8" min="1" max="60" value="15"></label><button class="seg" style="padding:5px 10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer" id="rst8">ustawienia potoku</button></div>
+    <div class="grid2"><div><canvas id="c-scr" aria-label="Obszary kandydackie"></canvas><p class="how"><b>Jak czytać:</b> kolorowe obszary to spójne zbiory komórek, w których wygładzone modelowane NO₂ jest nie mniejsze niż próg, a szare tło to reszta miasta. Różne kolory to różne obszary. Wynik liczony w przeglądarce na tej samej siatce, więc to przybliżenie potoku (uczniowie liczeni po położeniu szkoły, nie po obrysie budynku).</p></div>
+    <div><div id="res8" class="card" style="background:var(--surface-2);box-shadow:none"></div>
+    <div style="margin-top:10px"><b style="font-size:.9rem">Scenariusz czułości (obszary z potoku, próg 20)</b><canvas id="c-sens" style="margin-top:6px" aria-label="Uczniowie powyżej progu w scenariuszach"></canvas><p class="how"><b>Jak czytać:</b> słupki to liczba uczniów w placówkach, gdzie średnia modelu jest nie mniejsza niż 20, po usunięciu 0–50% przyrostu od arterii w obszarach kandydackich. To test „co jeśli”, nie prognoza ruchu.</p></div></div></div></div>
+  <div class="eli"><b class="t">Prosto mówiąc</b>„Screening” to wskazanie miejsc, gdzie warto zajrzeć głębiej, a nie decyzja o strefie. Obszar kandydacki powstaje z mapy modelu: wygładzamy ją (żeby wyrzucić pojedyncze piksele), bierzemy komórki ≥ 20 µg/m³ i sklejamy sąsiadujące. Scenariusz sprawdza, jak wynik reaguje na ograniczenie ruchu na arteriach, ale bez modelu ruchu (MATSim) to tylko założenie.</div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="k9">
+  <div class="shead"><div class="num">9</div><div><h2>Skąd dane, ile im ufać i czego brakuje</h2><p>Źródła, licencje i ocena pewności w jednym miejscu.</p></div></div>
+  <div class="card" style="overflow-x:auto"><table><tr><th>Dane</th><th>Skąd</th><th>Licencja / warunki</th><th>Pewność</th><th>Uwaga</th></tr>
+    <tr><td>NO₂ na stacjach</td><td>GIOŚ, archiwum godzinowe 2024</td><td>dane publiczne GIOŚ</td><td><span class="tag t-hi">wysoka</span></td><td>134 stacje, 130 z pokryciem ≥ 75%</td></tr>
+    <tr><td>Drogi, zabudowa, użytkowanie terenu</td><td>OpenStreetMap, Geofabrik</td><td>ODbL</td><td><span class="tag t-mid">średnia</span></td><td>migawka z 2026‑12, rok bazowy 2024</td></tr>
+    <tr><td>Szkoły, uczniowie</td><td>SIO/MEN, dane.gov.pl, 30.09.2024</td><td>warunki do sprawdzenia</td><td><span class="tag t-mid">dobra</span></td><td>adresy dopasowane do OSM, nie współrzędne źródłowe</td></tr>
+    <tr><td>Granica miasta</td><td>OSM (Nominatim)</td><td>ODbL</td><td><span class="tag t-hi">wysoka</span></td><td>292,9 km²</td></tr>
+    <tr><td>Model NO₂</td><td>własny: Random Forest na cechach OSM</td><td>kod w repozytorium</td><td><span class="tag t-mid">umiarkowana</span></td><td>R² 0,47 (CV blokowy), niewalidowany lokalnie</td></tr></table></div>
+  <div class="two" style="margin-top:14px">
+    <div class="card"><b>Czego nie zrobiono (jeszcze)</b><ul class="cols" style="margin:8px 0 0;padding-left:18px"><li>Satelita Sentinel‑5P, ERA5 i CAMS (wymagają konta)</li><li>Natężenie ruchu z MATSim i danych miasta</li><li>Ludność z GUS</li><li>Porównanie z mapami EEA 1 km i JRC 100 m</li><li>Walidacja lokalna rurkami pasywnymi</li><li>Stacje z sąsiednich krajów (EEA)</li><li>Sprawdzenie tekstu ustawy (Dz.U. 2024 poz. 1853)</li><li>Geokodowanie 35 pozostałych adresów</li></ul></div>
+    <div class="card"><b>Błąd modelu wg typu stacji</b><canvas id="c-err" style="margin-top:8px" aria-label="Błąd modelu wg typu stacji"></canvas><p class="how"><b>Jak czytać:</b> słupki to RMSE (typowy błąd) w µg/m³ dla każdego typu stacji w walidacji blokowej. Dla stacji komunikacyjnych (przy ulicach) błąd jest ponad 2,5 razy większy niż dla tła, a model średnio zaniża stężenie.</p></div>
+  </div>
+  <div class="warn">Najważniejsze ograniczenie: dokładnie tam, gdzie pytamy o SCT (przy ruchliwych ulicach i wysokich wartościach), model jest najsłabszy. Przedział ±5,1 µg/m³ jest stały, więc przy arteriach niepewność jest zaniżona.</div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="k10">
+  <div class="shead"><div class="num">10</div><div><h2>Odpowiedź na pytanie: czy i gdzie SCT w Łodzi?</h2><p>To, co z tych danych wynika, i to, czego nie wolno z nich wyciągać.</p></div></div>
+  <div class="card" id="ans"></div>
+</section>
+</main>
+<footer>Wersja robocza prototypu „NO₂ przy łódzkich szkołach”. Model szacuje, nie mierzy; to narażenie modelowe, nie ocena zdrowotna ani rekomendacja zmiany przepisów. Dane: GIOŚ, SIO/MEN (dane.gov.pl), © OpenStreetMap contributors. Liczby pochodzą z plików potoku (<span class="mono">data/processed</span>), skrypty <span class="mono">01–10</span>.</footer>
+
+<script>
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fmt = (n, d = 0) => { const s = Number(n).toLocaleString('pl-PL', {minimumFractionDigits: d, maximumFractionDigits: d}); return /^-[0,]+$/.test(s) ? s.slice(1) : s; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TC = {'tło': '#3b7dd8', 'komunikacyjna': '#e08a1e', 'przemysłowa': '#8a5ac8'};
+const stops = ['#ffffb2','#fecc5c','#fd8d3c','#f03b20','#bd0026'].map(h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16)));
+function ramp(t) { t = Math.max(0, Math.min(1, t)); const p = t * 4, i = Math.min(3, Math.floor(p)), f = p - i, a = stops[i], b = stops[i+1]; return a.map((v, k) => Math.round(v + (b[k] - v) * f)); }
+const rgb = a => `rgb(${a[0]},${a[1]},${a[2]})`;
+const tip = $('#tip');
+function showTip(h, e) { tip.innerHTML = h; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+const hideTip = () => tip.style.display = 'none';
+function setup(id, ratio, minH = 180) { const c = document.getElementById(id), w = Math.max(200, c.parentElement.clientWidth), h = Math.max(minH, Math.round(w * ratio)), d = devicePixelRatio || 1; c.width = w * d; c.height = h * d; c.style.width = w + 'px'; c.style.height = h + 'px'; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return {c, g, w, h}; }
+const redraws = []; function reg(f) { redraws.push(f); f(); }
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => redraws.forEach(f => f()), 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => redraws.forEach(f => f()));
+function seg(id, cb) { const el = $(id); el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...el.children].forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); }); return () => el.querySelector('.on').dataset.v; }
+function axes(g, w, h, m, xr, yr, xl, yl, xt = 5, yt = 5) { // m = {l,r,t,b}
+  g.strokeStyle = css('--border'); g.fillStyle = css('--ink-muted'); g.font = '11px "IBM Plex Mono",monospace'; g.lineWidth = 1;
+  for (let i = 0; i <= xt; i++) { const v = xr[0] + (xr[1] - xr[0]) * i / xt, x = m.l + (w - m.l - m.r) * i / xt; g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, h - m.b); g.stroke(); g.textAlign = 'center'; g.fillText(fmt(v, xr[1] - xr[0] < 6 ? 1 : 0), x, h - m.b + 14); }
+  for (let i = 0; i <= yt; i++) { const v = yr[0] + (yr[1] - yr[0]) * i / yt, y = h - m.b - (h - m.t - m.b) * i / yt; g.beginPath(); g.moveTo(m.l, y); g.lineTo(w - m.r, y); g.stroke(); g.textAlign = 'right'; g.fillText(fmt(v, yr[1] - yr[0] < 6 ? 1 : 0), m.l - 5, y + 4); }
+  g.textAlign = 'center'; g.fillText(xl, m.l + (w - m.l - m.r) / 2, h - 4); g.save(); g.translate(11, m.t + (h - m.t - m.b) / 2); g.rotate(-Math.PI / 2); g.fillText(yl, 0, 0); g.restore(); }
+
+// ---- header, nav, pipeline
+const S = D.sct, CV = D.cv, A = CV.spatial_cv_all;
+$('#kpis').innerHTML = [[D.counts.ok, 'stacji GIOŚ uczy model (2024)'], [fmt(A.R2, 2), 'R² walidacji blokowej'], [fmt(S.pupils_total), 'uczniów w 571 placówkach'], [fmt(S.zones_area_km2, 1) + ' km²', `obszary kandydackie z ${fmt(S.city_area_km2)} km² miasta`]].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+const STEPS = [['k1', 'Problem'], ['k2', 'Pomiary'], ['k3', 'Cechy otoczenia'], ['k4', 'Model'], ['k5', 'Walidacja'], ['k6', 'Mapa'], ['k7', 'Szkoły'], ['k8', 'Strefy SCT'], ['k9', 'Pewność'], ['k10', 'Odpowiedź']];
+$('#nav').innerHTML = STEPS.map((s, i) => `<a href="#${s[0]}" data-id="${s[0]}">${i + 1}. ${s[1]}</a>`).join('');
+const PIPE = [['k1', '01', 'Granica i siatka', 'Granica Łodzi z OSM, siatka 100 m (29 918 komórek)'], ['k2', '03b', 'Pomiary GIOŚ', '134 stacje → 130 ze średnią roczną NO₂'], ['k3', '02, 05', 'Cechy otoczenia', 'Drogi, zabudowa, tereny w buforach 25–1000 m dla stacji i komórek'], ['k4', '06', 'Model', 'Random Forest uczony na stacjach z całej Polski'], ['k5', '06', 'Walidacja', 'Blokowy CV 60 km, przedział 80%'], ['k6', '06', 'Mapa i kontrfaktyk', 'Predykcja w każdej komórce, wariant „bez arterii”'], ['k7', '04, 06', 'Szkoły', 'SIO + adresy OSM, średnia w 100 m od budynku'], ['k8', '07', 'Screening SCT', 'Obszary ≥ 20 µg/m³ i scenariusz czułości'], ['k9', '08, 09', 'Raport i mapa', 'QC, wykresy, robocza mapa Leaflet']];
+$('#pipe').innerHTML = PIPE.map((p, i) => `<a href="#${p[0]}"><i>skrypt ${p[1]}</i><b>${i + 1}. ${p[2]}</b><span>${p[3]}</span></a>`).join('');
+const navA = $$('#nav a'); STEPS.forEach(s => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.dataset.id === s[0])); }), {rootMargin: '-8% 0px -85% 0px'}).observe($('#' + s[0])));
+
+// ---- 1: Poland
+const ST = D.stations, LODZ = ['LdLodzCzerni', 'LdLodzGdansk', 'LdLodzJanPaw'];
+$('#t-lodz').innerHTML = '<tr><th>Stacja</th><th>Typ</th><th class="n">NO₂ 2024</th></tr>' + LODZ.map(c => { const s = ST.find(x => x.c === c); return `<tr><td>${esc(s.n)}</td><td>${esc(s.t)}</td><td class="n">${fmt(s.o, 1)}</td></tr>`; }).join('');
+let m1 = 'no2';
+seg('#s1', v => { m1 = v; drawPL(); });
+function drawPL() {
+  const {c, g, w, h} = setup('c-pl', 0.9, 260); const xs = ST.map(s => s.x), ys = ST.map(s => s.y), x0 = Math.min(...xs) - 12, x1 = Math.max(...xs) + 12, y0 = Math.min(...ys) - 12, y1 = Math.max(...ys) + 12;
+  const sc = Math.min((w - 16) / (x1 - x0), (h - 16) / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const P = s => [ox + (s.x - x0) * sc, h - oy - (s.y - y0) * sc]; c._pts = ST.map(P);
+  ST.forEach((s, i) => { const [x, y] = c._pts[i]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fillStyle = m1 === 'no2' ? rgb(ramp((s.o - 5) / 25)) : TC[s.t]; g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1; g.stroke(); });
+  LODZ.forEach(cd => { const i = ST.findIndex(s => s.c === cd), [x, y] = c._pts[i]; g.beginPath(); g.arc(x, y, 9, 0, 7); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.stroke(); });
+  const [lx, ly] = c._pts[ST.findIndex(s => s.c === LODZ[0])]; g.fillStyle = css('--ink'); g.font = '600 13px Archivo,sans-serif'; g.textAlign = 'left'; g.fillText('Łódź (3 stacje)', lx + 14, ly - 8);
+  let lgx = 10, lgy = h - 12; g.font = '11px "IBM Plex Mono",monospace'; g.textAlign = 'left';
+  if (m1 === 'no2') { for (let i = 0; i < 80; i++) { g.fillStyle = rgb(ramp(i / 79)); g.fillRect(lgx + i, lgy - 10, 1, 10); } g.fillStyle = css('--ink-muted'); g.fillText('5', lgx, lgy - 14); g.fillText('30 µg/m³', lgx + 50, lgy - 14); }
+  else Object.entries(TC).forEach(([k, col], i) => { g.fillStyle = col; g.beginPath(); g.arc(lgx + 5, lgy - 8 - i * 15, 5, 0, 7); g.fill(); g.fillStyle = css('--ink-muted'); g.fillText(k, lgx + 15, lgy - 4 - i * 15); });
+}
+reg(drawPL);
+$('#c-pl').addEventListener('mousemove', e => { const c = e.target, r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let b = -1, bd = 14; c._pts.forEach((p, i) => { const d = Math.hypot(p[0] - mx, p[1] - my); if (d < bd) { bd = d; b = i; } }); if (b < 0) return hideTip(); const s = ST[b]; showTip(`<b>${esc(s.n)}</b><br>${esc(s.t)}, NO₂: ${fmt(s.o, 1)} µg/m³`, e); });
+$('#c-pl').addEventListener('mouseleave', hideTip);
+
+// ---- 2: funnel + profiles
+const FN = [['wszystkie stacje w metadanych GIOŚ (też zamknięte)', D.counts.meta], ['stacje w archiwum godzinowym NO₂ 2024', D.counts.archive], ['pokrycie ≥ 75% (używane do modelu)', D.counts.ok]];
+$('#funnel').innerHTML = FN.map(f => `<div class="row" style="grid-template-columns:1fr 100px 44px"><span>${f[0]}</span><div><div class="bar" style="width:${f[1] / D.counts.meta * 100}%"></div></div><b class="mono" style="text-align:right">${fmt(f[1])}</b></div>`).join('');
+let m2 = 'month'; seg('#s2', v => { m2 = v; drawProf(); });
+const PC = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+function drawProf() {
+  const {g, w, h} = setup('c-prof', 0.6, 240), m = {l: 40, r: 12, t: 12, b: 34}, keys = LODZ, ser = keys.map(k => D.profiles[k][m2]); const n = ser[0].length, yMax = Math.ceil(Math.max(...ser.flat()) / 5) * 5;
+  const X = i => m.l + (w - m.l - m.r) * (m2 === 'month' ? i / (n - 1) : i / (n - 1)), Y = v => h - m.b - (h - m.t - m.b) * v / yMax;
+  axes(g, w, h, m, m2 === 'month' ? [1, 12] : [0, 23], [0, yMax], m2 === 'month' ? 'miesiąc 2024' : 'godzina doby', 'NO₂, µg/m³', m2 === 'month' ? 11 : 23, 5);
+  ser.forEach((s, k) => { g.beginPath(); s.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.strokeStyle = css(['--c1', '--c2', '--c3'][k]); g.lineWidth = 2.5; g.stroke(); });
+  keys.forEach((kk, k) => { const s = ST.find(x => x.c === kk); g.fillStyle = css(['--c1', '--c2', '--c3'][k]); g.fillRect(m.l + 8 + k * 0, m.t + 4 + k * 16, 10, 10); g.fillStyle = css('--ink'); g.textAlign = 'left'; g.font = '12px "IBM Plex Sans",sans-serif'; g.fillText(`${s.n.replace('Łódź, ', '')} (${s.t}), średnia ${fmt(s.o, 1)}`, m.l + 24, m.t + 14 + k * 16); });
+}
+reg(drawProf);
+
+// ---- 3: local roads and buffers
+const RADII = [25, 50, 100, 300, 500, 1000], RC = {major: '#b3261e', secondary: '#e08a1e', minor: '#8a99a8'};
+let st3 = LODZ[2], ri = 2;
+$('#s3').innerHTML = LODZ.map((c, i) => `<button data-v="${c}" class="${i === 2 ? 'on' : ''}">${esc(D.local[c].name.replace('Łódź, ', ''))}</button>`).join('');
+seg('#s3', v => { st3 = v; drawLoc(); });
+$('#r3').addEventListener('input', e => { ri = +e.target.value; drawLoc(); });
+function inside(ax, ay, bx, by, R) { const dx = bx - ax, dy = by - ay, a = dx * dx + dy * dy; if (a === 0) return 0; const b = 2 * (ax * dx + ay * dy), c = ax * ax + ay * ay - R * R, disc = b * b - 4 * a * c; if (disc <= 0) return 0; const q = Math.sqrt(disc), t1 = Math.max(0, (-b - q) / (2 * a)), t2 = Math.min(1, (-b + q) / (2 * a)); return t2 > t1 ? (t2 - t1) * Math.sqrt(a) : 0; }
+function lens(code, R) { const out = {}; for (const k of ['major', 'secondary', 'minor']) { let s = 0; D.local[code].roads[k].forEach(l => { for (let i = 0; i + 3 < l.length; i += 2) s += inside(l[i], l[i + 1], l[i + 2], l[i + 3], R); }); out[k] = s; } return out; }
+function drawLoc() {
+  const L = D.local[st3], {g, w, h} = setup('c-loc', 1, 260), s = Math.min(w, h) / 2200, cx = w / 2, cy = h / 2, R = RADII[ri]; $('#r3v').textContent = R + ' m';
+  const P = (x, y) => [cx + x * s, cy - y * s];
+  for (const k of ['minor', 'secondary', 'major']) { g.strokeStyle = RC[k]; g.lineWidth = k === 'major' ? 3 : k === 'secondary' ? 2 : 1; L.roads[k].forEach(l => { g.beginPath(); for (let i = 0; i + 1 < l.length; i += 2) { const [x, y] = P(l[i], l[i + 1]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }); }
+  g.beginPath(); g.arc(cx, cy, R * s, 0, 7); g.fillStyle = 'rgba(59,125,216,.14)'; g.fill(); g.strokeStyle = '#3b7dd8'; g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 5, 0, 7); g.fillStyle = '#000'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = css('--ink-muted'); g.font = '11px "IBM Plex Mono",monospace'; g.textAlign = 'left'; g.fillText('200 m', 12, h - 12); g.fillRect(12, h - 9, 200 * s, 3);
+  const ln = lens(st3, R), art = ln.major + ln.secondary, sObj = ST.find(x => x.c === st3);
+  $('#t3').innerHTML = `<tr><th>Klasa</th><th class="n">m w buforze ${R} m</th></tr><tr><td><span style="color:${RC.major}">■</span> główne</td><td class="n">${fmt(ln.major)}</td></tr><tr><td><span style="color:${RC.secondary}">■</span> drugorzędne</td><td class="n">${fmt(ln.secondary)}</td></tr><tr><td><span style="color:${RC.minor}">■</span> lokalne</td><td class="n">${fmt(ln.minor)}</td></tr><tr><td><b>arterie (główne + drugorzędne)</b></td><td class="n"><b>${fmt(art)}</b></td></tr><tr><td>NO₂ zmierzone na stacji</td><td class="n"><b>${fmt(sObj.o, 1)} µg/m³</b></td></tr>`;
+  const pv = R === 100 ? sObj.a100 : R === 300 ? sObj.a300 : null; $('#t3n').innerHTML = pv == null ? 'Długość liczymy dokładnie geometrią; potok próbkuje drogi co 10 m, więc jego liczby mają krok 10 m.' : `Wartość z potoku (próbkowanie co 10 m): <b class="mono">${fmt(pv)} m</b> arterii w ${R} m. Różnice wynikają z próbkowania i z kształtu przecięcia.`;
+}
+reg(drawLoc);
+(function () { const mx = Math.max(...LODZ.map(c => { const l = lens(c, 100); return l.major + l.secondary; }), 1); $('#cmp3').innerHTML = LODZ.map(c => { const l = lens(c, 100), a = l.major + l.secondary, s = ST.find(x => x.c === c); return `<div class="row"><span>${esc(s.n.replace('Łódź, ', ''))}</span><div><div class="bar" style="width:${a / mx * 100}%"></div></div><b class="mono">${fmt(a)} m</b></div><div class="row" style="margin-top:-2px"><span style="color:var(--ink-muted)">NO₂ zmierzone</span><div><div class="bar" style="background:var(--c2);width:${s.o / 25 * 100}%"></div></div><b class="mono">${fmt(s.o, 1)}</b></div>`; }).join(''); })();
+
+// ---- 4: toy forest
+const FEATS = [['a100', 'długość arterii w 100 m (m)'], ['a300', 'długość arterii w 300 m (m)'], ['da', 'odległość do najbliższej arterii (m, max 1000)'], ['b300', 'udział zabudowy w 300 m']];
+$('#f4').innerHTML = FEATS.map(f => `<option value="${f[0]}">${f[1]}</option>`).join('');
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function build(p, depth, minLeaf = 3) { const mean = a => a.reduce((s, q) => s + q.y, 0) / a.length; if (depth === 0 || p.length < 2 * minLeaf) return {v: mean(p)}; const s = [...p].sort((a, b) => a.x - b.x), n = s.length, cs = [0], cq = [0]; s.forEach(q => { cs.push(cs[cs.length - 1] + q.y); cq.push(cq[cq.length - 1] + q.y * q.y); }); let best = null; for (let i = minLeaf; i <= n - minLeaf; i++) { if (s[i - 1].x === s[i].x) continue; const sl = cs[i], sr = cs[n] - cs[i], sse = cq[i] - sl * sl / i + (cq[n] - cq[i]) - sr * sr / (n - i); if (!best || sse < best.sse) best = {sse, i}; } if (!best) return {v: mean(p)}; return {thr: (s[best.i - 1].x + s[best.i].x) / 2, l: build(s.slice(0, best.i), depth - 1, minLeaf), r: build(s.slice(best.i), depth - 1, minLeaf)}; }
+const pt = (t, x) => t.thr === undefined ? t.v : pt(x < t.thr ? t.l : t.r, x);
+function drawRF() {
+  const f = $('#f4').value, depth = +$('#d4').value, nt = +$('#n4').value; $('#d4v').textContent = depth; $('#n4v').textContent = nt;
+  const {g, w, h} = setup('c-rf', 0.62, 250), m = {l: 40, r: 12, t: 10, b: 36}, pts = ST.map(s => ({x: s[f], y: s.o})), xmax = Math.max(...pts.map(p => p.x)) * 1.04, ymax = 36;
+  const X = v => m.l + (w - m.l - m.r) * v / xmax, Y = v => h - m.b - (h - m.t - m.b) * v / ymax;
+  axes(g, w, h, m, [0, xmax], [0, ymax], FEATS.find(q => q[0] === f)[1], 'NO₂ zmierzone, µg/m³', 5, 6);
+  pts.forEach((p, i) => { g.beginPath(); g.arc(X(p.x), Y(p.y), 3.5, 0, 7); g.fillStyle = ST[i].t === 'komunikacyjna' ? TC.komunikacyjna : 'rgba(59,125,216,.65)'; g.fill(); });
+  const trees = []; for (let k = 0; k < nt; k++) { let sample = pts; if (k > 0) { const r = rng(1000 + k); sample = pts.map(() => pts[Math.floor(r() * pts.length)]); } trees.push(build(sample, depth)); }
+  const xs = []; for (let i = 0; i <= 240; i++) xs.push(xmax * i / 240);
+  trees.slice(0, 12).forEach(t => { g.beginPath(); xs.forEach((x, i) => i ? g.lineTo(X(x), Y(pt(t, x))) : g.moveTo(X(x), Y(pt(t, x)))); g.strokeStyle = 'rgba(224,138,30,.28)'; g.lineWidth = 1; g.stroke(); });
+  g.beginPath(); xs.forEach((x, i) => { const v = trees.reduce((s, t) => s + pt(t, x), 0) / trees.length; i ? g.lineTo(X(x), Y(v)) : g.moveTo(X(x), Y(v)); }); g.strokeStyle = css('--hi'); g.lineWidth = 3; g.stroke();
+  g.fillStyle = css('--ink-muted'); g.font = '11px "IBM Plex Mono",monospace'; g.textAlign = 'left'; g.fillText(nt === 1 ? 'jedno drzewo' : `średnia z ${nt} drzew`, m.l + 8, m.t + 12);
+}
+['f4', 'd4', 'n4'].forEach(i => $('#' + i).addEventListener('input', drawRF)); reg(drawRF);
+const FN_PL = {road_arterial_len_100: 'długość arterii w 100 m', dist_road_arterial: 'odległość do arterii', road_arterial_len_50: 'długość arterii w 50 m', road_minor_len_1000: 'długość dróg lokalnych w 1 km', road_arterial_len_300: 'długość arterii w 300 m', road_arterial_len_25: 'długość arterii w 25 m', road_arterial_len_1000: 'długość arterii w 1 km', road_secondary_len_1000: 'długość dróg drugorzędnych w 1 km', road_arterial_len_500: 'długość arterii w 500 m', bldg_share_1000: 'udział zabudowy w 1 km'};
+const TF = Object.entries(CV.top_features), mxI = Math.max(...TF.map(e => e[1]));
+$('#imp').innerHTML = TF.map(([k, v]) => `<div class="row" style="grid-template-columns:170px 1fr 44px"><span>${FN_PL[k] || k}</span><div><div class="bar" style="width:${v / mxI * 100}%;background:${/arterial|secondary/.test(k) ? 'var(--c2)' : 'var(--accent)'}"></div></div><b class="mono">${fmt(v * 100, 1)}%</b></div>`).join('');
+$('#impsum').textContent = fmt(TF.filter(e => /arterial|secondary/.test(e[0])).reduce((s, e) => s + e[1], 0) * 100, 0) + '%';
+
+// ---- 5: validation
+const mt = (arr, key) => { const n = arr.length, mo = arr.reduce((s, a) => s + a.o, 0) / n, sse = arr.reduce((s, a) => s + (a[key] - a.o) ** 2, 0), sst = arr.reduce((s, a) => s + (a.o - mo) ** 2, 0), rm = Math.sqrt(sse / n); return {n, r2: 1 - sse / sst, rmse: rm, prc: rm / mo * 100, mae: arr.reduce((s, a) => s + Math.abs(a[key] - a.o), 0) / n, bias: arr.reduce((s, a) => s + a[key] - a.o, 0) / n, mo}; };
+let k5 = 'ps', f5 = 'all'; seg('#s5a', v => { k5 = v; drawVal(); }); seg('#s5b', v => { f5 = v; drawVal(); }); $('#band5').addEventListener('change', drawVal);
+function drawVal() {
+  const {c, g, w, h} = setup('c-val', 0.82, 260), m = {l: 40, r: 12, t: 10, b: 36}, arr = ST.filter(s => f5 === 'all' || s.t === f5), M = 36, X = v => m.l + (w - m.l - m.r) * v / M, Y = v => h - m.b - (h - m.t - m.b) * v / M;
+  axes(g, w, h, m, [0, M], [0, M], 'NO₂ zmierzone, µg/m³', 'NO₂ z modelu (stacja pominięta), µg/m³', 6, 6);
+  if ($('#band5').checked) { const q = CV.interval_halfwidth_80; g.beginPath(); g.moveTo(X(0), Y(q)); g.lineTo(X(M - q), Y(M)); g.lineTo(X(M), Y(M)); g.lineTo(X(M), Y(M - q)); g.lineTo(X(q), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(59,125,216,.12)'; g.fill(); }
+  g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(M), Y(M)); g.strokeStyle = css('--ink'); g.setLineDash([5, 4]); g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
+  c._p = arr.map(s => ({s, x: X(s.o), y: Y(s[k5])})); c._p.forEach(p => { g.beginPath(); g.arc(p.x, p.y, 4, 0, 7); g.fillStyle = TC[p.s.t]; g.globalAlpha = .8; g.fill(); g.globalAlpha = 1; g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = .8; g.stroke(); });
+  Object.entries(TC).forEach(([k, col], i) => { g.fillStyle = col; g.beginPath(); g.arc(m.l + 12, m.t + 12 + i * 15, 4.5, 0, 7); g.fill(); g.fillStyle = css('--ink-muted'); g.font = '11px "IBM Plex Sans"'; g.textAlign = 'left'; g.fillText(k, m.l + 22, m.t + 16 + i * 15); });
+  const r = mt(arr, k5); $('#t5').innerHTML = `<tr><td>stacji</td><td class="n">${r.n}</td></tr><tr><td>R² (wariancja wyjaśniona)</td><td class="n">${fmt(r.r2, 2)}</td></tr><tr><td>RMSE (typowy błąd)</td><td class="n">${fmt(r.rmse, 1)} µg/m³</td></tr><tr><td>%RMSE (RMSE / średnia pomiarów)</td><td class="n">${fmt(r.prc, 0)}%</td></tr><tr><td>MAE (średni błąd bezwzględny)</td><td class="n">${fmt(r.mae, 1)} µg/m³</td></tr><tr><td>błąd średni (model − pomiar)</td><td class="n">${fmt(r.bias, 1)} µg/m³</td></tr>`;
+  $('#t5n').textContent = k5 === 'ps' ? 'Wartości liczone z predykcji uśrednionych po 5 powtórzeniach, więc mogą nieznacznie różnić się od miar uśrednionych po powtórzeniach w raporcie QC.' : 'Podział losowy: diagnostyka, zawyża jakość.';
+}
+reg(drawVal);
+$('#c-val').addEventListener('mousemove', e => { const c = e.target, r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let b = null, bd = 10; c._p.forEach(p => { const d = Math.hypot(p.x - mx, p.y - my); if (d < bd) { bd = d; b = p; } }); if (!b) return hideTip(); showTip(`<b>${esc(b.s.n)}</b><br>${esc(b.s.t)}<br>pomiar ${fmt(b.s.o, 1)}, model ${fmt(b.s[k5], 1)} µg/m³`, e); });
+$('#c-val').addEventListener('mouseleave', hideTip);
+const hsh = n => { n = Math.imul(n ^ n >>> 16, 0x45d9f3b); n = Math.imul(n ^ n >>> 16, 0x45d9f3b); return (n ^ n >>> 16) >>> 0; };
+const FC = ['#3b7dd8', '#e08a1e', '#b83280', '#2a9d8f', '#8a5ac8'];
+function drawFold(id, block) {
+  const {g, w, h} = setup(id, 0.85, 200), xs = ST.map(s => s.x), ys = ST.map(s => s.y), x0 = Math.min(...xs) - 10, x1 = Math.max(...xs) + 10, y0 = Math.min(...ys) - 10, y1 = Math.max(...ys) + 10, sc = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const P = (x, y) => [ox + (x - x0) * sc, h - oy - (y - y0) * sc];
+  if (block) { g.strokeStyle = css('--border'); g.lineWidth = 1; for (let x = Math.floor(x0 / 60) * 60; x <= x1; x += 60) { const [a, b] = P(x, y0), [c2, d] = P(x, y1); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d); g.stroke(); } for (let y = Math.floor(y0 / 60) * 60; y <= y1; y += 60) { const [a, b] = P(x0, y), [c2, d] = P(x1, y); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d); g.stroke(); } }
+  ST.forEach((s, i) => { const f = block ? hsh(Math.floor(s.x / 60) * 1000 + Math.floor(s.y / 60) + 7) % 5 : hsh(i + 3) % 5, [x, y] = P(s.x, s.y); g.beginPath(); g.arc(x, y, 3.8, 0, 7); g.fillStyle = FC[f]; g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.stroke(); });
+}
+reg(() => { drawFold('c-fr', false); drawFold('c-fb', true); });
+const T = CV['spatial_cv_tło'], K = CV['spatial_cv_komunikacyjna'];
+$('#base5').textContent = fmt(CV.baseline_mean_all.RMSE, 1); $('#rm5').textContent = fmt(A.RMSE, 1);
+$('#w5').innerHTML = `<b>Wyraźny wniosek:</b> dla ${K.n} stacji komunikacyjnych R² wynosi ${fmt(K.R2, 2)} (gorzej niż „zawsze średnia”), RMSE ${fmt(K.RMSE, 1)} µg/m³, a model średnio zaniża o ${fmt(-K.bias, 1)} µg/m³. Dla ${T.n} stacji tła R² = ${fmt(T.R2, 2)}, RMSE ${fmt(T.RMSE, 1)}. To nie jest uśrednione do jednej ładnej liczby, bo SCT dotyczy właśnie ulic.`;
+$('#r2o').textContent = fmt(A.R2, 2); $('#rmo').textContent = fmt(A.RMSE, 1); $('#prmo').textContent = fmt(A['%RMSE'], 0); $('#qo').textContent = fmt(CV.interval_halfwidth_80, 1); $('#covo').textContent = fmt(CV.interval_coverage_heldout_80 * 100, 1);
+
+// ---- 6: map
+const GR = D.grid, nx = GR.nx, ny = GR.ny, b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+const LAY = {}; Object.entries(GR.layers).forEach(([k, [s, vm]]) => LAY[k] = {a: b64(s), vm}); const INS = b64(GR.inside);
+const val = (k, i) => LAY[k].a[i] === 255 ? NaN : LAY[k].a[i] / 254 * LAY[k].vm;
+const DOM = {no2: [5, 25, 'µg/m³'], lo: [0, 25, 'µg/m³'], hi: [5, 30, 'µg/m³'], noart: [5, 25, 'µg/m³'], art: [0, 8, 'µg/m³ przyrostu']};
+const imgs = {}; function layerImg(k) { if (imgs[k]) return imgs[k]; const cv = document.createElement('canvas'); cv.width = nx; cv.height = ny; const g = cv.getContext('2d'), id = g.createImageData(nx, ny), [a, b] = DOM[k]; for (let i = 0; i < nx * ny; i++) { const v = val(k, i); if (isNaN(v)) { id.data[i * 4 + 3] = 0; continue; } const c = ramp((v - a) / (b - a)); id.data[i * 4] = c[0]; id.data[i * 4 + 1] = c[1]; id.data[i * 4 + 2] = c[2]; id.data[i * 4 + 3] = 255; } g.putImageData(id, 0, 0); return imgs[k] = cv; }
+let l6 = 'no2'; seg('#s6', v => { l6 = v; drawMap(); }); ['m-roads', 'm-st', 'm-sch', 'm-zones'].forEach(i => $('#' + i).addEventListener('change', drawMap));
+const SCH = D.schools.map(r => ({gx: r[0], gy: r[1], u: r[2], m: r[3], lo: r[4], hi: r[5], a: r[6], z: r[7]}));
+let mapGeom = null;
+function drawMap() {
+  const {c, g, w, h} = setup('c-map', ny / nx, 240), s = w / nx; mapGeom = {s, nx, ny}; g.fillStyle = css('--surface-2'); g.fillRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.drawImage(layerImg(l6), 0, 0, w, h);
+  if ($('#m-roads').checked) { g.lineWidth = 1; ['secondary', 'major'].forEach(k => { g.strokeStyle = k === 'major' ? 'rgba(20,20,20,.55)' : 'rgba(20,20,20,.28)'; g.beginPath(); D.roads_art[k].forEach(l => { for (let i = 0; i + 1 < l.length; i += 2) i ? g.lineTo(l[i] * s, l[i + 1] * s) : g.moveTo(l[i] * s, l[i + 1] * s); }); g.stroke(); }); }
+  if ($('#m-zones').checked) { g.strokeStyle = '#000'; g.lineWidth = 2; g.setLineDash([6, 3]); D.zones.forEach(z => z.rings.forEach(r => { g.beginPath(); for (let i = 0; i + 1 < r.length; i += 2) i ? g.lineTo(r[i] * s, r[i + 1] * s) : g.moveTo(r[i] * s, r[i + 1] * s); g.closePath(); g.stroke(); })); g.setLineDash([]); }
+  if ($('#m-sch').checked) SCH.forEach(q => { const cl = q.hi < 20 ? 0 : q.lo >= 20 ? 2 : 1; g.beginPath(); g.arc(q.gx * s, q.gy * s, 2.6, 0, 7); g.fillStyle = ['#c6dbef', '#6baed6', '#08519c'][cl]; g.fill(); g.strokeStyle = '#222'; g.lineWidth = .8; g.stroke(); });
+  if ($('#m-st').checked) LODZ.forEach(cd => { const L = D.local[cd], x = (L.x - GR.x0) / 100 * s, y = (GR.y1 - L.y) / 100 * s; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fillStyle = '#000'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.fillRect(x + 8, y - 9, 34, 17); g.fillStyle = '#000'; g.font = '600 12px "IBM Plex Mono"'; g.textAlign = 'left'; g.fillText(fmt(L.no2, 1), x + 11, y + 4); });
+  const [a, b, u] = DOM[l6]; $('#lg0').textContent = a; $('#lg1').textContent = b; $('#lgt').textContent = u; $('#lgbar').style.background = `linear-gradient(90deg,${stops.map(c2 => rgb(c2)).join(',')})`;
+}
+reg(drawMap);
+$('#c-map').addEventListener('mousemove', e => { const r = e.target.getBoundingClientRect(), s = mapGeom.s, ix = Math.floor((e.clientX - r.left) / s), iy = Math.floor((e.clientY - r.top) / s), i = iy * nx + ix; if (ix < 0 || iy < 0 || ix >= nx || iy >= ny || isNaN(val('no2', i))) return hideTip(); showTip(`komórka 100 m<br>model: <b>${fmt(val('no2', i), 1)}</b> µg/m³<br>przedział 80%: ${fmt(val('lo', i), 1)} do ${fmt(val('hi', i), 1)}<br>bez arterii: ${fmt(val('noart', i), 1)}, przyrost od arterii: ${fmt(val('art', i), 1)}`, e); });
+$('#c-map').addEventListener('mouseleave', hideTip);
+{ const v = []; for (let i = 0; i < nx * ny; i++) { const x = val('no2', i); if (!isNaN(x)) v.push(x); } v.sort((a, b) => a - b); $('#rng6').textContent = `${fmt(v[0], 1)}–${fmt(v[v.length - 1], 1)} µg/m³ (mediana ${fmt(v[v.length >> 1], 1)}); tylko ${fmt(S.share_cells_above_20_in_city * 100, 1)}% komórek ≥ 20`; }
+
+// ---- 7: schools
+const COL3 = ['#c6dbef', '#6baed6', '#08519c'], CL3 = ['przedział 80% poniżej progu', 'przedział obejmuje próg', 'przedział 80% powyżej progu'];
+function calc7(thr, share) { const o = SCH.map(q => { const d = q.z > 0 ? share * q.a : 0, m = q.m - d, lo = q.lo - d, hi = q.hi - d; return {m, lo, hi, u: q.u || 0, c: hi < thr ? 0 : lo >= thr ? 2 : 1, z: q.z}; }); return o; }
+let r7 = null;
+function draw7() {
+  const thr = +$('#thr7').value, share = +$('#sh7').value / 100; $('#sh7v').textContent = Math.round(share * 100) + '%'; const o = calc7(thr, share); r7 = o;
+  { const {g, w, h} = setup('c-hist', 0.75, 220), m = {l: 44, r: 8, t: 10, b: 34}, b0 = 4, b1 = 30, nb = b1 - b0, bins = Array.from({length: nb}, () => [0, 0, 0]); o.forEach(s => { const i = Math.max(0, Math.min(nb - 1, Math.floor(s.m - b0))); bins[i][s.c] += s.u; }); const ym = Math.ceil(Math.max(...bins.map(b => b[0] + b[1] + b[2])) / 5000) * 5000 || 5000;
+    axes(g, w, h, m, [b0, b1], [0, ym / 1000], 'średnie NO₂ przy szkole, µg/m³', 'uczniowie, tys.', 6, 5); const bw = (w - m.l - m.r) / nb;
+    bins.forEach((b, i) => { let y = h - m.b; [0, 1, 2].forEach(c => { const ht = (h - m.t - m.b) * b[c] / ym; g.fillStyle = COL3[c]; g.fillRect(m.l + i * bw + 1, y - ht, bw - 2, ht); y -= ht; }); });
+    const tx = m.l + (w - m.l - m.r) * (thr - b0) / (b1 - b0); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.moveTo(tx, m.t); g.lineTo(tx, h - m.b); g.stroke(); g.fillStyle = css('--ink'); g.font = '11px "IBM Plex Mono"'; g.textAlign = 'left'; g.fillText('próg ' + thr, tx + 4, m.t + 12); }
+  { const {g, w, h} = setup('c-lad', 0.75, 220), m = {l: 44, r: 8, t: 10, b: 34}, so = [...o].sort((a, b) => a.m - b.m), yM = 36; axes(g, w, h, m, [0, so.length], [0, yM], 'szkoły, od najniższej średniej (bez nazw)', 'NO₂, µg/m³', 4, 6);
+    const X = i => m.l + (w - m.l - m.r) * i / (so.length - 1), Y = v => h - m.b - (h - m.t - m.b) * Math.max(0, v) / yM;
+    so.forEach((s, i) => { g.strokeStyle = COL3[s.c]; g.globalAlpha = .9; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X(i), Y(s.lo)); g.lineTo(X(i), Y(s.hi)); g.stroke(); }); g.globalAlpha = 1;
+    g.fillStyle = css('--ink'); so.forEach((s, i) => g.fillRect(X(i) - .6, Y(s.m) - .6, 1.4, 1.4)); g.strokeStyle = css('--ink'); g.lineWidth = 1.5; g.setLineDash([5, 3]); g.beginPath(); g.moveTo(m.l, Y(thr)); g.lineTo(w - m.r, Y(thr)); g.stroke(); g.setLineDash([]); }
+  const cnt = [0, 0, 0], pu = [0, 0, 0]; o.forEach(s => { cnt[s.c]++; pu[s.c] += s.u; }); const pb = SCH.reduce((s, q) => s + (q.m >= thr ? (q.u || 0) : 0), 0), ps = o.reduce((s, q) => s + (q.m >= thr ? q.u : 0), 0), pp = o.reduce((s, q) => s + (q.hi >= thr ? q.u : 0), 0), pc = o.reduce((s, q) => s + (q.lo >= thr ? q.u : 0), 0);
+  $('#t7').innerHTML = `<tr><th>Klasa względem progu ${thr} µg/m³</th><th class="n">szkół</th><th class="n">uczniów</th></tr>` + [0, 1, 2].map(c => `<tr><td><span class="sw" style="background:${COL3[c]}"></span>${CL3[c]}</td><td class="n">${cnt[c]}</td><td class="n">${fmt(pu[c])}</td></tr>`).join('') + `<tr><td colspan="3" style="color:var(--ink-muted)">Uczniowie w placówkach, gdzie średnia modelu ≥ próg:</td></tr><tr><td>bez scenariusza</td><td class="n"></td><td class="n">${fmt(pb)}</td></tr><tr><td>ze scenariuszem</td><td class="n"></td><td class="n">${fmt(ps)}</td></tr><tr><td>możliwe (górna granica ≥ próg)</td><td class="n"></td><td class="n">${fmt(pp)}</td></tr><tr><td>pewne (dolna granica ≥ próg)</td><td class="n"></td><td class="n">${fmt(pc)}</td></tr>`;
+}
+['thr7', 'sh7'].forEach(i => $('#' + i).addEventListener('input', draw7)); reg(draw7);
+{ const o = calc7(20, 0), n = [0, 0, 0]; o.forEach(s => n[s.c]++); $('#u7').textContent = `${n[1]} z ${o.length}`; }
+
+// ---- 8: screening
+const insideA = INS, N = nx * ny, no2A = new Float32Array(N); for (let i = 0; i < N; i++) no2A[i] = val('no2', i);
+const smCache = {}; function smooth(rc) { if (smCache[rc]) return smCache[rc]; const off = []; for (let dy = -rc; dy <= rc; dy++) for (let dx = -rc; dx <= rc; dx++) if (dx * dx + dy * dy <= rc * rc) off.push([dx, dy]); const o = new Float32Array(N).fill(NaN); for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const i = y * nx + x; if (isNaN(no2A[i])) continue; let s = 0, n = 0; for (const [dx, dy] of off) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue; const v = no2A[yy * nx + xx]; if (!isNaN(v)) { s += v; n++; } } o[i] = s / n; } return smCache[rc] = o; }
+const ZC = ['#e6194b', '#3b7dd8', '#2a9d8f', '#e08a1e', '#8a5ac8', '#b83280', '#6a8f00', '#00838f'];
+function screen() {
+  const rc = +$('#sm8').value, thr = +$('#th8').value, mc = +$('#mc8').value; $('#th8v').textContent = fmt(thr, 1); $('#mc8v').textContent = mc;
+  const sm = smooth(rc), lab = new Int32Array(N), comps = []; for (let i = 0; i < N; i++) { if (lab[i] || !(sm[i] >= thr) || !insideA[i]) continue; const id = comps.length + 1, q = [i], cells = []; lab[i] = id; while (q.length) { const j = q.pop(); cells.push(j); const x = j % nx, y = (j / nx) | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= nx || yy >= ny) continue; const k = yy * nx + xx; if (!lab[k] && sm[k] >= thr && insideA[k]) { lab[k] = id; q.push(k); } } } comps.push(cells); }
+  const keep = comps.filter(c => c.length >= mc).sort((a, b) => b.length - a.length), zid = new Int32Array(N); keep.forEach((c, k) => c.forEach(j => zid[j] = k + 1));
+  const {c, g, w, h} = setup('c-scr', ny / nx, 220), s = w / nx; g.fillStyle = css('--surface-2'); g.fillRect(0, 0, w, h); for (let i = 0; i < N; i++) { if (isNaN(no2A[i])) continue; const x = i % nx, y = (i / nx) | 0; g.fillStyle = zid[i] ? ZC[(zid[i] - 1) % ZC.length] : (insideA[i] ? 'rgba(130,140,150,.35)' : 'rgba(130,140,150,.15)'); g.fillRect(Math.floor(x * s), Math.floor(y * s), Math.ceil(s) + 1, Math.ceil(s) + 1); }
+  const ps = new Array(keep.length + 1).fill(0), ns = new Array(keep.length + 1).fill(0); SCH.forEach(q => { const z = zid[Math.floor(q.gy) * nx + Math.floor(q.gx)]; ps[z] += q.u || 0; ns[z]++; });
+  const tot = keep.reduce((a, c2) => a + c2.length, 0), pin = ps.slice(1).reduce((a, b) => a + b, 0);
+  $('#res8').innerHTML = `<b>${keep.length}</b> ${keep.length === 1 ? 'obszar' : (keep.length % 10 >= 2 && keep.length % 10 <= 4 && (keep.length < 10 || keep.length > 20)) ? 'obszary' : 'obszarów'}, razem <b>${fmt(tot * .01, 2)} km²</b> (${fmt(tot / insideCount * 100, 1)}% miasta)<br>placówek w obszarach: <b>${ns.slice(1).reduce((a, b) => a + b, 0)}</b>, uczniów: <b>${fmt(pin)}</b><table style="margin-top:6px">${keep.slice(0, 6).map((c2, k) => `<tr><td><span class="sw" style="background:${ZC[k % ZC.length]}"></span>obszar ${k + 1}</td><td class="n">${fmt(c2.length * .01, 2)} km²</td><td class="n">śr. ${fmt(c2.reduce((a, j) => a + no2A[j], 0) / c2.length, 1)}</td><td class="n">${fmt(ps[k + 1])} ucz.</td></tr>`).join('')}</table>` + (keep.length === 0 ? '<div class="warn">Przy tych ustawieniach nic nie spełnia kryterium. Obniż próg lub skróć wygładzenie.</div>' : '') + `<div class="how">${rc === 5 && thr === 20 && mc === 15 ? 'To ustawienia potoku (porównaj z raportem: 2 obszary, 4,8 km²).' : 'Ustawienia inne niż w potoku.'}</div>`;
+}
+const insideCount = (() => { let n = 0; for (let i = 0; i < N; i++) n += INS[i] ? 1 : 0; return n; })();
+['sm8', 'th8', 'mc8'].forEach(i => $('#' + i).addEventListener('input', screen)); $('#rst8').addEventListener('click', () => { $('#sm8').value = 5; $('#th8').value = 20; $('#mc8').value = 15; screen(); }); reg(screen);
+function drawSens() { const {g, w, h} = setup('c-sens', 0.5, 150), m = {l: 44, r: 8, t: 14, b: 28}, sh = [0, .1, .2, .3, .4, .5], v = sh.map(s => calc7(20, s).reduce((a, q) => a + (q.m >= 20 ? q.u : 0), 0)), ym = Math.ceil(Math.max(...v) / 5000) * 5000; axes(g, w, h, m, [0, 50], [0, ym / 1000], 'usunięty udział przyrostu od arterii, %', 'uczniowie ≥ 20, tys.', 5, 4); const bw = (w - m.l - m.r) / sh.length; v.forEach((x, i) => { const ht = (h - m.t - m.b) * x / ym; g.fillStyle = i ? css('--mid') : css('--hi'); g.fillRect(m.l + i * bw + 6, h - m.b - ht, bw - 12, ht); g.fillStyle = css('--ink'); g.font = '11px "IBM Plex Mono"'; g.textAlign = 'center'; g.fillText(fmt(x / 1000, 1), m.l + i * bw + bw / 2, h - m.b - ht - 4); }); }
+reg(drawSens);
+
+// ---- 9: errors by type
+function drawErr() { const {g, w, h} = setup('c-err', 0.5, 150), m = {l: 40, r: 8, t: 14, b: 30}, it = [['tło', CV['spatial_cv_tło']], ['komunikacyjna', CV['spatial_cv_komunikacyjna']], ['przemysłowa', CV['spatial_cv_przemysłowa']]], ym = 12; axes(g, w, h, m, [0, 3], [0, ym], '', 'RMSE, µg/m³', 3, 4); const bw = (w - m.l - m.r) / 3; it.forEach(([k, r], i) => { const ht = (h - m.t - m.b) * r.RMSE / ym; g.fillStyle = TC[k]; g.fillRect(m.l + i * bw + 14, h - m.b - ht, bw - 28, ht); g.fillStyle = css('--ink'); g.font = '11px "IBM Plex Mono"'; g.textAlign = 'center'; g.fillText(fmt(r.RMSE, 1), m.l + i * bw + bw / 2, h - m.b - ht - 4); g.fillText(`${k} (n=${r.n})`, m.l + i * bw + bw / 2, h - 8); }); }
+reg(drawErr);
+
+// ---- 10: answer
+const SS = D.stations.filter(s => LODZ.includes(s.c)), sens = S.sensitivity_art_share_removed;
+$('#ans').innerHTML = `<div class="two"><div><h3 style="margin-bottom:6px">Co wiemy z pomiarów</h3><ul style="margin:0;padding-left:18px"><li>W Łodzi 3 stacje z danymi 2024: ${SS.map(s => fmt(s.o, 1)).join(', ')} µg/m³. <b>Żadna nie zbliża się do obecnego limitu 40 µg/m³.</b></li><li>Tylko stacja komunikacyjna (al. Jana Pawła II) przekracza 20 µg/m³, czyli normę UE obowiązującą od 2030.</li><li>Warunek prawny SCT wynika wg źródeł wtórnych z przekroczenia poziomu dopuszczalnego stwierdzonego w ocenie GIOŚ. Tekstu ustawy nie sprawdzono.</li></ul>
+<h3 style="margin:14px 0 6px">Co szacuje model</h3><ul style="margin:0;padding-left:18px"><li>${S.n_zones} obszary ≥ 20 µg/m³ (wygładzone 500 m), razem ${fmt(S.zones_area_km2, 1)} km² z ${fmt(S.city_area_km2)} km², przy głównych osiach i w śródmieściu.</li><li>W nich ${S.schools_in_zones} placówek i ok. ${fmt(S.pupils_in_zones)} uczniów.</li><li>Uczniów w placówkach ze średnią modelu ≥ 20: ${fmt(S.pupils_mean100_ge_20)} z ${fmt(S.pupils_total)} (${fmt(S.pupils_mean100_ge_20 / S.pupils_total * 100, 0)}%). „Na pewno” powyżej 20 (dolna granica przedziału): tylko ${fmt(S['pupils_certain_ge_20 (lo>=20)'])}. „Możliwie” (górna granica): ${fmt(S['pupils_possible_ge_20 (hi>=20)'])}.</li><li>Scenariusz czułości (nie prognoza): −10/20/30% przyrostu od arterii daje ${fmt(sens['10%'].pupils_ge_20)} / ${fmt(sens['20%'].pupils_ge_20)} / ${fmt(sens['30%'].pupils_ge_20)} uczniów ≥ 20.</li></ul></div>
+<div><h3 style="margin-bottom:6px">Wniosek, jaki wolno wyciągnąć</h3><p style="margin:0 0 8px">Na podstawie tych danych <b>nie da się stwierdzić, że SCT w Łodzi „trzeba” wprowadzić</b>. Można wskazać dwa obszary (śródmieście i główne osie), przy których model sugeruje wartości zbliżone do 20 µg/m³ i gdzie warto zrobić pomiary i dokładniejszą analizę.</p><h3 style="margin:14px 0 6px">Czego nie wolno wyciągać</h3><ul style="margin:0;padding-left:18px"><li>Rankingu „najgorszych szkół”: przedziały są szerokie, a model niewalidowany lokalnie.</li><li>Oceny zdrowotnej: to narażenie modelowe średnie roczne.</li><li>Prognozy skutków SCT: scenariusz to eksperyment na modelu, bez danych o ruchu.</li></ul>
+<h3 style="margin:14px 0 6px">Co poprawi pewność (kolejne kroki)</h3><ol style="margin:0;padding-left:18px"><li>Benchmark z mapami EEA 1 km i JRC 100 m.</li><li>Natężenie ruchu (MATSim lub dane ZDiT) jako cecha.</li><li>Rurki pasywne w kilku miejscach: walidacja lokalna.</li><li>Sprawdzenie tekstu ustawy i warunków ponownego użycia danych SIO.</li></ol></div></div>`;
+</script>
+</body>
+</html>
