@@ -79,51 +79,68 @@
     <h2>Scenariusz czułości SCT</h2>
     <p class="hint">Usuwa wybrany udział przyrostu NO₂ od arterii w wybranym obszarze. To test czułości z założeniem, nie prognoza.</p>
     <label class="field">Obszar <select id="zone"></select></label>
-    <label class="field">Udział usunięty: <b id="sv">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
+    <label class="field">Udział usunięty: <b id="sv" aria-live="polite">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
   </section>
   <section>
     <h2>Klasa szkół względem <span id="lim">20</span> µg/m³</h2>
-    <label class="field">Próg (µg/m³) <select id="limsel"><option>10</option><option>15</option><option selected>20</option><option>30</option></select></label>
-    <table>
-      <tr><td><span class="sw" style="background:#2ca25f"></span>pewnie poniżej (górna granica &lt; próg)</td><td id="n-lo"></td></tr>
-      <tr><td><span class="sw" style="background:#fdae61"></span>niepewne (przedział obejmuje próg)</td><td id="n-un"></td></tr>
-      <tr><td><span class="sw" style="background:#d7191c"></span>pewnie powyżej (dolna granica ≥ próg)</td><td id="n-hi"></td></tr>
+    <label class="field">Próg <select id="limsel"><option value="10">10 µg/m³: wytyczna WHO 2021</option><option value="20" selected>20 µg/m³: norma UE od 2030 (dyr. 2024/2881)</option><option value="30">30 µg/m³: cel pośredni WHO</option></select></label>
+    <table aria-live="polite">
+      <tr><td><span class="sw" style="background:#c6dbef"></span>przedział 80% poniżej progu</td><td id="n-lo"></td></tr>
+      <tr><td><span class="sw" style="background:#6baed6"></span>przedział 80% obejmuje próg</td><td id="n-un"></td></tr>
+      <tr><td><span class="sw" style="background:#08519c"></span>przedział 80% powyżej progu</td><td id="n-hi"></td></tr>
     </table>
     <p class="hint">Uczniowie w placówkach, średnia modelu ≥ próg:</p>
-    <table>
+    <table aria-live="polite">
       <tr><td>bez scenariusza</td><td id="p-base"></td></tr>
       <tr><td>ze scenariuszem</td><td id="p-scn"></td></tr>
       <tr><td>możliwe (górna granica ≥ próg)</td><td id="p-poss"></td></tr>
     </table>
   </section>
   <section>
+    <h2>Metoda i ograniczenia</h2>
+    <details class="howto"><summary>Co pokazuje mapa i czego nie</summary><ul>
+      <li>Model Random Forest (land-use regression) uczony na stacjach GIOŚ w Polsce wyłącznie z cech OSM (drogi, zabudowa, użytkowanie terenu). Bez natężenia ruchu, wiatru i satelity.</li>
+      <li>Skala koloru jest przycięta do percentyli 2–98 siatki.</li>
+      <li>Klasy szkół to położenie przedziału 80% względem progu. Przedział jest stały w przestrzeni, więc przy ruchliwych ulicach niedoszacowuje niepewność.</li>
+      <li>Scenariusz usuwa udział przyrostu przypisanego arteriom w kontrfaktyku modelu (cechy arterii = 0). To test czułości, nie prognoza ruchu (brak MATSim). Klasa „obejmuje próg” względem 10 µg/m³ prawie się nie zmienia, bo przedział jest szeroki.</li>
+      <li>Sumy uczniów są zaniżone: <span id="ng"></span> placówek z wykazu SIO (ok. <span id="ngu"></span> uczniów) nie ma współrzędnych i nie jest na mapie, a <span id="nm"></span> szkół bez liczby uczniów liczy się jako 0.</li>
+      <li>Predyktory z migawki OSM z grudnia 2026 przy roku bazowym 2024. Brak walidacji lokalnej i porównania z mapami EEA 1 km oraz JRC 100 m.</li>
+      <li>Wielkość znacznika szkoły rośnie z liczbą uczniów.</li>
+    </ul></details>
+  </section>
+  <section>
+    <h2>Szkoły (alfabetycznie)</h2>
+    <details class="howto"><summary>Lista szkół, bez rankingu</summary><div id="tbl" style="max-height:240px;overflow:auto"></div></details>
+  </section>
+  <section>
     <h2>Jakość modelu</h2>
-    <div class="statline">stacje uczące: <span id="nst"></span><br>R² (CV blokowy): <span id="r2"></span><br>RMSE: <span id="rm"></span> µg/m³<br>przedział 80%: ±<span id="q"></span> µg/m³ (stały)</div>
+    <div class="statline">stacje uczące: <span id="nst"></span><br>wszystkie: R² <span id="r2"></span>, RMSE <span id="rm"></span> µg/m³ (<span id="prm"></span>% średniej)<br>stacje komunikacyjne (<span id="tn"></span>): R² <span id="tr2"></span>, RMSE <span id="trm"></span> µg/m³, błąd średni <span id="tb"></span><br>przedział 80%: ±<span id="q"></span> µg/m³ (stały), pokrycie na niewidzianych foldach <span id="cov"></span>%</div><p class="hint">Walidacja przestrzenna blokowa. Wyniki przy arteriach i dla progu 20 są najmniej wiarygodne: model jest tam najsłabszy (R² poniżej zera, średnio o ok. 2 µg/m³ niższy niż pomiar na stacjach komunikacyjnych, ale na pojedynczych stacjach błąd bywa w obie strony).</p>
   </section>
 </aside>
 <main>
   <div id="map"></div>
-  <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin-top:3px"><span id="vmin"></span><span id="vmax"></span></div></div>
+  <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin:3px 0 6px"><span id="vmin"></span><span id="vmax"></span></div><div class="t">Szkoły: przedział 80% względem progu</div><div><span class="sw" style="background:#c6dbef"></span>poniżej <span class="sw" style="background:#6baed6;border-width:2px"></span>obejmuje <span class="sw" style="background:#08519c;border-width:3px"></span>powyżej</div><div class="t" style="margin-top:4px">Stacje: etykieta = pomiar GIOŚ</div></div>
 </main>
 </div>
-<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane szkół: SIO 30.09.2024. © OpenStreetMap contributors.</footer>
+<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, warunki ponownego użycia do sprawdzenia), © OpenStreetMap contributors.</footer>
 <script src="vendor/leaflet.js"></script>
 <script>
 const D = /*DATA*/null;
 const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 $('yr').textContent = D.year; $('q').textContent = D.q; $('r2').textContent = D.cv.R2.toFixed(2); $('rm').textContent = D.cv.RMSE.toFixed(1);
-$('nst').textContent = D.cv.n; $('vmin').textContent = D.vmin; $('vmax').textContent = D.vmax;
+$('nst').textContent = D.cv.n; $('prm').textContent = Math.round(D.cv['%RMSE']); $('tn').textContent = D.cvt.n; $('tr2').textContent = D.cvt.R2.toFixed(2).replace('-','−'); $('trm').textContent = D.cvt.RMSE.toFixed(1); $('tb').textContent = D.cvt.bias.toFixed(1).replace('-','−'); $('cov').textContent = (D.cov * 100).toFixed(1).replace('.', ','); $('vmin').textContent = D.vmin; $('vmax').textContent = D.vmax;
 $('themeBtn').addEventListener('click', () => { const r = document.documentElement, d = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); r.setAttribute('data-theme', d ? 'light' : 'dark'); try { localStorage.setItem('mapyAnalizyTheme', d ? 'light' : 'dark'); } catch (e) {} });
 const map = L.map('map', {preferCanvas: true}).setView([51.76, 19.46], 12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
 const no2 = L.imageOverlay(D.png, D.bounds, {opacity: .75}).addTo(map);
 const zones = L.geoJSON(D.zones, {style: {color: '#111', weight: 2, fill: false, dashArray: '5 3'},
-  onEachFeature: (f, l) => l.bindPopup(`<b>Obszar kandydacki ${f.properties.zone_id}</b><br>${f.properties.area_km2} km², NO₂ model: śr. ${f.properties.no2_mean}, maks. ${f.properties.no2_max} µg/m³<br>przyrost od arterii (model): śr. ${f.properties.art_inc_mean} µg/m³<br>szkoły: ${f.properties.n_schools}, uczniowie: ${f.properties.pupils}<br><span class="muted">Kryterium: ${D.basis}, próg ${D.thr.toFixed ? D.thr.toFixed(1) : D.thr}. Screening, nie rekomendacja.</span>`)}).addTo(map);
+  onEachFeature: (f, l) => l.bindPopup(`<b>Obszar kandydacki ${f.properties.zone_id}</b><br>${f.properties.area_km2} km², NO₂ model: śr. ${f.properties.no2_mean}, maks. ${f.properties.no2_max} µg/m³<br>przyrost od arterii (model): śr. ${f.properties.art_inc_mean} µg/m³<br>szkoły: ${f.properties.n_schools}, uczniowie: ${f.properties.pupils}<br><span class="muted">Kryterium: ${D.basis.startsWith('absolute') ? 'wygładzone (500 m) modelowane NO₂ ≥ ' + D.thr + ' µg/m³' : 'górny decyl miasta (model nie sięga 20 µg/m³)'}. Screening, nie rekomendacja.</span>`)}).addTo(map);
 const schL = L.layerGroup().addTo(map), stL = L.layerGroup().addTo(map);
-D.stations.forEach(s => L.marker([s.lat, s.lon], {icon: L.divIcon({className: '', html: `<div style="background:#2b8cbe;color:#fff;border:1px solid #000;border-radius:4px;padding:0 4px;font-size:11px;white-space:nowrap">${s.v}</div>`, iconSize: null})})
-  .bindPopup(`<b>${s.n}</b><br>stacja GIOŚ (${s.t})<br>pomiar: <b>${s.v}</b> µg/m³ (średnia roczna ${D.year}, pokrycie ${s.cov}%)`).addTo(stL));
+D.stations.forEach(s => L.marker([s.lat, s.lon], {icon: L.divIcon({className: '', html: `<div style="background:#08519c;color:#fff;border:1px solid #000;border-radius:4px;padding:0 4px;font-size:11px;white-space:nowrap">${s.v}</div>`, iconSize: null})})
+  .bindPopup(`<b>${esc(s.n)}</b><br>stacja GIOŚ (${esc(s.t)})<br>pomiar: <b>${s.v}</b> µg/m³ (średnia roczna ${D.year}, pokrycie ${s.cov}%)`).addTo(stL));
 const sel = $('zone'); sel.innerHTML = '<option value="-1">wszystkie obszary</option><option value="0">żaden (bez scenariusza)</option>' + D.zones.features.map(f => `<option value="${f.properties.zone_id}">obszar ${f.properties.zone_id} (${f.properties.area_km2} km²)</option>`).join('');
-const cls = (s, lim) => s.hi < lim ? 0 : (s.lo >= lim ? 2 : 1), COL = ['#2ca25f', '#fdae61', '#d7191c'];
+const cls = (s, lim) => s.hi < lim ? 0 : (s.lo >= lim ? 2 : 1), COL = ['#c6dbef', '#6baed6', '#08519c'], WT = [1, 2, 3];
 const fmt = n => n.toLocaleString('pl-PL');
 function upd() {
   const share = +$('share').value / 100, zsel = +sel.value, lim = +$('limsel').value; $('sv').textContent = Math.round(share * 100) + '%'; $('lim').textContent = lim;
@@ -131,12 +148,14 @@ function upd() {
   D.schools.forEach(s => {
     const inz = zsel === -1 ? s.z > 0 : (zsel > 0 && s.z === zsel), d = inz ? share * s.a : 0, v = {m: s.m - d, lo: s.lo - d, hi: s.hi - d};
     const c = cls(v, lim); cnt[c]++; const u = s.u || 0; if (s.m >= lim) pb += u; if (v.m >= lim) ps += u; if (v.hi >= lim) pp += u;
-    L.circleMarker([s.lat, s.lon], {radius: 3 + Math.sqrt(u) / 6, color: '#222', weight: 1, fillColor: COL[c], fillOpacity: .9})
-      .bindPopup(`<b>${s.n}</b><br>${s.t}<br>uczniowie: ${s.u == null ? 'brak danych' : s.u}<br>model, średnia w promieniu 100 m od budynku: <b>${v.m.toFixed(1)}</b> µg/m³<br>przedział 80%: ${Math.max(v.lo, 0).toFixed(1)} do ${v.hi.toFixed(1)}<br>maks. w komórkach: ${s.mx.toFixed(1)}${d > 0 ? `<br><i>po scenariuszu: −${d.toFixed(2)} µg/m³</i>` : ''}<br><span class="muted">Model szacuje; niewalidowany lokalnie.</span>`).addTo(schL);
+    L.circleMarker([s.lat, s.lon], {radius: 3 + Math.sqrt(u) / 6, color: '#222', weight: WT[c], fillColor: COL[c], fillOpacity: .9})
+      .bindPopup(`<b>${esc(s.n)}</b><br>${esc(s.t)}<br>uczniowie: ${s.u == null ? 'brak danych' : s.u}<br>model, średnia w promieniu 100 m od budynku: <b>${v.m.toFixed(1)}</b> µg/m³<br>przedział 80%: ${Math.max(v.lo, 0).toFixed(1)} do ${v.hi.toFixed(1)}<br>maks. w komórkach: ${s.mx.toFixed(1)}${d > 0 ? `<br><i>po scenariuszu: −${d.toFixed(2)} µg/m³</i>` : ''}<br><span class="muted">Model szacuje; niewalidowany lokalnie.</span>`).addTo(schL);
   });
   $('n-lo').textContent = cnt[0]; $('n-un').textContent = cnt[1]; $('n-hi').textContent = cnt[2];
   $('p-base').textContent = fmt(pb); $('p-scn').textContent = fmt(ps); $('p-poss').textContent = fmt(pp);
 }
+$('ng').textContent = D.ng.n; $('ngu').textContent = fmt(D.ng.u); $('nm').textContent = D.ng.miss;
+$('tbl').innerHTML = '<table>' + D.schools.slice().sort((a, b) => a.n.localeCompare(b.n, 'pl')).map(s => `<tr><td>${esc(s.n)}</td><td>${s.u == null ? '–' : s.u}</td></tr>`).join('') + '</table>';
 ['share', 'zone', 'limsel'].forEach(i => $(i).addEventListener('input', upd)); upd();
 const tog = (id, layer) => $(id).addEventListener('change', e => e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
 tog('l-no2', no2); tog('l-zones', zones); tog('l-sch', schL); tog('l-st', stL);

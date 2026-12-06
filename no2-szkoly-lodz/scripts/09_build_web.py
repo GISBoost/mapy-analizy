@@ -44,8 +44,11 @@ for r in Z.itertuples():
 for s_, (_, r) in zip(sch, S.iterrows()): s_["z"] = zone_of.get(r["RSPO"], 0)
 stn = st[st.ok & (st.lat.between(51.6, 51.95)) & (st.lon.between(19.2, 19.75))]
 stations = [{"n": r.name, "t": r.station_type, "v": round(r.no2_mean, 1), "cov": round(100 * r.coverage), "lat": r.lat, "lon": r.lon} for r in stn.itertuples()]
+ng = pd.read_csv("data/processed/schools_lodz_not_geocoded.csv")
 payload = {"year": year, "q": cv["interval_halfwidth_80"], "cv": cv["spatial_cv_all"], "vmin": round(float(vmin), 1), "vmax": round(float(vmax), 1),
-           "bounds": [[la_, lo_], [hi_la, hi_lo]], "png": png, "schools": sch, "stations": stations, "zones": json.loads(Zs.to_json()), "basis": sct["basis"], "thr": sct["threshold"]}
+           "bounds": [[la_, lo_], [hi_la, hi_lo]], "png": png, "schools": sch, "stations": stations, "zones": json.loads(Zs.to_json()), "basis": sct["basis"], "thr": sct["threshold"],
+           "cvt": cv["spatial_cv_komunikacyjna"], "cov": cv["interval_coverage_heldout_80"],
+           "ng": {"n": len(ng), "u": int(ng.ucz_ogolem.fillna(0).sum()), "miss": sct["pupils_missing"]}}
 tpl = pathlib.Path("scripts/web_template.html").read_text(encoding="utf-8")
 (W / "index.html").write_text(tpl.replace("/*DATA*/null", json.dumps(payload, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8")
 print("web/index.html", round((W / "index.html").stat().st_size / 1e6, 2), "MB; szkół:", len(sch), "stref:", len(Zs), "stacji:", len(stations))

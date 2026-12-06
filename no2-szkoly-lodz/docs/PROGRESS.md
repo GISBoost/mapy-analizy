@@ -14,3 +14,5 @@ Stan 2026-12-06: prototyp działa end-to-end (skrypty 01–09). Wyniki: `outputs
 1. Decyzje Michała (SPEC §9): budżet na rurki, kontakt z UMŁ/ZDiT, zakres szkół, prawa do nazw.
 2. Benchmark EEA/JRC, predyktory regionalne, MATSim jako predyktor ruchu (poprawi stacje komunikacyjne: dziś R²<0).
 3. Przegląd prawny warunków SCT w tekście ustawy.
+
+- 2026-12-06: review of draft map (PASS Z UWAGAMI) applied: neutral class palette and wording, model quality incl. traffic stations, thresholds 10/20/30 with sources (15 removed), method/limits box with data gaps, a11y (aria-live, legend, alphabetical school list), HTML escaping. Open before publication: school-name rights (SPEC 9.6), passive tubes (9.1), SIO reuse terms, law text.
