@@ -63,6 +63,8 @@ td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:now
 .tag{display:inline-block;font-size:.68rem;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:4px}
 .t-hi{background:#d6eedd;color:#1c5b32}.t-mid{background:#ffe9b8;color:#7a5200}.t-lo{background:#f8d4d4;color:#8a1c1c}
 @media(prefers-color-scheme:dark){.t-hi{background:#1c3a28;color:#9fe0b4}.t-mid{background:#3d3010;color:#f0c46a}.t-lo{background:#431a1a;color:#f0a0a0}}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;align-items:start}
+.glos details{background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:.88rem}.glos summary{cursor:pointer;font-weight:600;font-size:.9rem}.glos details[open] summary{margin-bottom:6px}
 footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color:var(--ink-muted)}
 </style>
 </head>
@@ -88,7 +90,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color
   <div class="grid2">
     <div class="card"><div class="ctl"><span>Koloruj stacje:</span><div class="seg" id="s1"><button data-v="no2" class="on">średnią roczną NO₂</button><button data-v="type">typem stacji</button></div></div>
       <canvas id="c-pl" aria-label="Mapa stacji GIOŚ w Polsce"></canvas>
-      <p class="how"><b>Jak czytać:</b> każdy punkt to jedna stacja GIOŚ z danymi za 2024 (pokrycie ≥ 75%), położenie w układzie PL‑1992. Kolor: średnia roczna NO₂ (jasny = mało, ciemnoczerwony = dużo) albo typ stacji. Obwódka oznacza trzy stacje w Łodzi. Najedź na punkt, żeby zobaczyć szczegóły. Źródło: GIOŚ, skrypt <span class="mono">03b</span>.</p></div>
+      <p class="how"><b>Jak czytać:</b> każdy punkt to jedna stacja GIOŚ z danymi za 2024 (pokrycie ≥ 75%), położenie w układzie PL‑1992. Kolor: średnia roczna NO₂ (jasny = mało, ciemnoczerwony = dużo) albo typ stacji. Obwódka oznacza trzy stacje w Łodzi. Najedź na punkt, żeby zobaczyć szczegóły. Tło: uproszczony obrys Polski i sąsiadów (Natural Earth 110 m, domena publiczna) z kilkoma miastami dla orientacji. To mapa wektorowa, bo strona nie może wczytywać kafelków mapy. Źródło stacji: GIOŚ, skrypt <span class="mono">03b</span>.</p></div>
     <div>
       <div class="eli"><b class="t">Prosto mówiąc</b>Wiemy, ile NO₂ jest w 130 punktach w Polsce, a w Łodzi tylko w trzech. Szkół i przedszkoli mamy w mieście kilkaset. Nie da się postawić czujnika przy każdej z nich, więc uczymy komputer, jak <b>otoczenie punktu</b> (drogi, zabudowa) przekłada się na zmierzone stężenie, i pytamy go o miejsca bez pomiaru.</div>
       <div class="card" style="margin-top:10px"><b>Łódź ma 3 stacje z danymi 2024:</b>
@@ -146,7 +148,35 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:.78rem;color
         <p class="how">Udział w redukcji błędu w prawdziwym modelu (10 najważniejszych z 42). Razem cechy związane z arteriami to <b id="impsum"></b> tej ważności: model uczy się głównie „jak blisko jest ruchliwa droga”.</p></div>
     </div>
   </div>
-  <div class="eli"><b class="t">Skąd ta metoda</b>Land‑use regression (LUR) to standardowa rodzina modeli do mapowania zanieczyszczeń z cech otoczenia (przegląd: Hoek i in. 2008, Atmospheric Environment). Zamiast klasycznej regresji liniowej użyliśmy lasu losowego (Breiman 2001), który wyłapuje zależności nieliniowe bez ręcznego dobierania cech. Walidacja blokowa wg zaleceń dla danych przestrzennych (Roberts i in. 2017, Ecography). Cytowania podaję z pamięci, do sprawdzenia przed publikacją.</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">Czym jest Random Forest (las losowy)?</h3>
+    <div class="two"><div>
+      <p style="margin:0 0 8px"><b>Drzewo decyzyjne</b> to ciąg pytań „tak/nie”, który dzieli stacje na coraz bardziej podobne grupy. Na końcu każdej gałęzi (liść) zapisana jest średnia NO₂ stacji, które tam trafiły. Żeby przewidzieć wartość dla nowego miejsca, przepuszczamy jego cechy przez pytania i odczytujemy liść.</p>
+      <p style="margin:0 0 8px"><b>Las</b> to wiele takich drzew (u nas 400), z których każde uczy się na innej losowej próbie stacji (losowanie ze zwracaniem) i przy każdym podziale widzi tylko losową połowę cech. Drzewa się więc różnią, a ich <b>średnia</b> jest stabilniejsza i mniej dopasowana do szumu niż pojedyncze drzewo. Dokładnie to pokazuje zabawka powyżej.</p>
+      <p style="margin:0"><b>Nasze ustawienia:</b> 400 drzew, co najmniej 2 stacje w liściu, 50% cech do wyboru przy każdym podziale (parametry: <span class="mono">n_estimators</span>, <span class="mono">min_samples_leaf</span>, <span class="mono">max_features</span> w scikit‑learn, skrypt <span class="mono">06</span>).</p></div>
+    <div><svg viewBox="0 0 330 205" width="100%" role="img" aria-label="Ilustracja drzewa decyzyjnego" style="font:11px 'IBM Plex Sans',sans-serif">
+      <g stroke="var(--ink-muted)" stroke-width="1.4" fill="none"><path d="M165 34 L85 78 M165 34 L245 78 M85 108 L45 150 M85 108 L125 150 M245 108 L205 150 M245 108 L285 150"/></g>
+      <g fill="var(--surface-2)" stroke="var(--ink-muted)"><rect x="95" y="8" width="140" height="26" rx="8"/><rect x="10" y="78" width="150" height="30" rx="8"/><rect x="170" y="78" width="150" height="30" rx="8"/></g>
+      <g fill="var(--ink)" text-anchor="middle"><text x="165" y="25">arterie w 100 m &gt; 0 m?</text><text x="85" y="97">zabudowa 300 m &gt; 30%?</text><text x="245" y="97">odległość do arterii &lt; 40 m?</text></g>
+      <g fill="var(--ink-muted)" text-anchor="middle" font-size="10"><text x="110" y="52">nie</text><text x="222" y="52">tak</text></g>
+      <g fill="var(--lo)" stroke="var(--ink-muted)"><rect x="12" y="150" width="66" height="34" rx="8"/><rect x="92" y="150" width="66" height="34" rx="8"/><rect x="172" y="150" width="66" height="34" rx="8"/><rect x="252" y="150" width="66" height="34" rx="8"/></g>
+      <g fill="var(--ink)" text-anchor="middle" font-weight="600"><text x="45" y="171">9</text><text x="125" y="171">13</text><text x="205" y="171">19</text><text x="285" y="171">26</text></g>
+      <text x="165" y="200" text-anchor="middle" fill="var(--ink-muted)" font-size="10">ILUSTRACJA: pytania i wartości przykładowe (µg/m³ w liściach)</text>
+    </svg><p class="how"><b>Jak czytać:</b> idziemy od góry, odpowiadając na pytania o cechy otoczenia miejsca. Liczba w liściu to średnie NO₂ stacji, które tam trafiły. To uproszczony rysunek zasady, nie prawdziwe drzewo z modelu.</p></div></div>
+    <div class="two" style="margin-top:10px"><div><b>Dlaczego akurat las losowy</b><ul style="margin:6px 0 0;padding-left:18px;font-size:.9rem"><li>działa z niewielką próbą (130 stacji) i wieloma cechami naraz,</li><li>wyłapuje zależności nieliniowe i interakcje bez ręcznego dobierania wzoru,</li><li>nie wymaga skalowania cech,</li><li>daje ważność cech i pozwala policzyć przedział niepewności z walidacji.</li></ul></div>
+    <div><b>Jego słabe strony</b><ul style="margin:6px 0 0;padding-left:18px;font-size:.9rem"><li><b>nie ekstrapoluje</b>: nie przewidzi wartości spoza zakresu, który widział (to jedna z przyczyn zaniżania przy najbardziej ruchliwych ulicach),</li><li>ważność cech to korelacja w danych, nie dowód przyczyny,</li><li>uśrednianie wygładza skrajne wartości, więc „ogon” rozkładu jest niedoszacowany.</li></ul></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">Inne modele i metody użyte w projekcie, po kolei</h3>
+    <div class="glos">
+      <details><summary>LUR (land‑use regression)</summary>To nie algorytm, tylko podejście: stężenie zanieczyszczenia opisujemy jako funkcję otoczenia punktu (drogi, zabudowa, użytkowanie terenu). W klasycznej wersji jest to regresja liniowa, my użyliśmy lasu losowego jako „silnika” (podejście LUR + RF, jak w opracowaniach JRC dla Europy). Przegląd: Hoek i in. 2008, Atmospheric Environment; Breiman 2001 dla lasu losowego.</details>
+      <details><summary>Model bazowy „zawsze średnia”</summary>Punkt odniesienia: zawsze przewidujemy średnią NO₂ ze wszystkich stacji (u nas ok. 14 µg/m³). Z definicji ma R² = 0 i RMSE 7,4 µg/m³. Nasz model musi go pokonać, żeby w ogóle coś wnosił: pokonuje, ale umiarkowanie (RMSE 5,4).</details>
+      <details><summary>Walidacja blokowa (spatial block cross‑validation)</summary>Stacje dzielimy na kwadraty po 60 km, a kwadraty losowo na 5 grup. Uczymy model na 4 grupach i testujemy na piątej, tak 5 razy, i powtarzamy z 5 różnymi losowaniami. Dzięki temu test dotyczy miejsc oddalonych od uczących, czyli przypomina sytuację „predykcja tam, gdzie nie mamy stacji” (zalecenia: Roberts i in. 2017, Ecography).</details>
+      <details><summary>Przedział niepewności 80%</summary>Bierzemy błędy (model minus pomiar) ze stacji pominiętych w walidacji i szukamy takiej wartości, która obejmuje 80% błędów co do modułu: wyszło ±5,1 µg/m³. Ten sam pas dodajemy wokół każdej predykcji. To proste i uczciwe, ale <b>stała szerokość</b>: nie wie, że przy arteriach błąd jest większy. Na niewidzianych foldach pas obejmuje 78,5% pomiarów (nominalnie 80%).</details>
+      <details><summary>Kontrfaktyk „bez arterii”</summary>Ten sam las odpytujemy drugi raz, ale z cechami arterii ustawionymi na zero (brak dróg głównych i drugorzędnych w otoczeniu, odległość do nich = maksymalna 1000 m; przyrost jest obcięty od dołu do zera). Różnica „model minus bez arterii” to przyrost NO₂, który model przypisuje arteriom. To eksperyment na modelu: nie mierzy wpływu ruchu i nie zna aut, tylko geometrię dróg.</details>
+      <details><summary>Wygładzanie i obszary spójne (screening SCT)</summary>Zwykła obróbka obrazu, nie uczenie maszynowe. Mapę wygładzamy średnią z koła o promieniu 500 m, zaznaczamy komórki ≥ próg, sklejamy sąsiadujące (8 sąsiadów) w obszary i odrzucamy obszary mniejsze niż 15 komórek. Parametry można przestawiać w kroku 8.</details>
+      <details><summary>Dopasowanie adresów szkół do mapy</summary>Wykaz SIO nie ma współrzędnych. Szkoły lokalizujemy, dopasowując ulicę (ostatni istotny człon nazwy) i numer domu do adresów w OSM, z pierwszeństwem dla obrysu budynku. To dopasowanie tekstowe, nie model: 820 z 855 placówek dostało pozycję, a 74% szkół leży w 100 m od obiektu oznaczonego w OSM jako szkoła.</details>
+      <details><summary>Czego świadomie nie użyliśmy</summary>Kriging ze stacji (z kilku punktów nie interpoluje się miasta), XGBoost (rozważany w specyfikacji, ale bez porównania modeli w tym prototypie), Sentinel‑5P, ERA5/CAMS i natężenie ruchu z MATSim (wymagają dostępu lub nie istnieją jeszcze w projekcie). To lista pomysłów na poprawę pewności.</details>
+    </div></div>
+  <div class="eli"><b class="t">Skąd ta metoda</b>Land‑use regression (LUR) to standardowa rodzina modeli do mapowania zanieczyszczeń z cech otoczenia (przegląd: Hoek i in. 2008, Atmospheric Environment). Las losowy (Breiman 2001) wyłapuje zależności nieliniowe bez ręcznego dobierania cech. Walidacja blokowa wg zaleceń dla danych przestrzennych (Roberts i in. 2017, Ecography). Cytowania podaję z pamięci, do sprawdzenia przed publikacją.</div>
   <div class="out"><div><b>Model</b>Random Forest, 400 drzew, min. 2 próbki w liściu, 50% cech na podział</div><div><b>Uczony na</b>130 stacjach GIOŚ w całej Polsce (nie tylko w Łodzi), bo trzy łódzkie to za mało</div><div><b>Czego nie widzi</b>natężenia ruchu, wiatru, satelity, odległości od centrum (wykluczona celowo)</div></div>
 </section>
 
@@ -265,10 +295,18 @@ const ST = D.stations, LODZ = ['LdLodzCzerni', 'LdLodzGdansk', 'LdLodzJanPaw'];
 $('#t-lodz').innerHTML = '<tr><th>Stacja</th><th>Typ</th><th class="n">NO₂ 2024</th></tr>' + LODZ.map(c => { const s = ST.find(x => x.c === c); return `<tr><td>${esc(s.n)}</td><td>${esc(s.t)}</td><td class="n">${fmt(s.o, 1)}</td></tr>`; }).join('');
 let m1 = 'no2';
 seg('#s1', v => { m1 = v; drawPL(); });
+const BM = D.basemap;
+function drawBase(g, P, labels) { // vector basemap: neighbours, Poland, cities (Natural Earth 110m, coarse)
+  const ring = r => { g.beginPath(); for (let i = 0; i + 1 < r.length; i += 2) { const [x, y] = P(r[i], r[i + 1]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
+  g.lineJoin = 'round'; BM.nbr.forEach(r => { ring(r); g.fillStyle = css('--border'); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; g.strokeStyle = css('--ink-muted'); g.lineWidth = .6; g.stroke(); });
+  BM.pl.forEach(r => { ring(r); g.fillStyle = css('--surface'); g.fill(); g.strokeStyle = css('--ink-muted'); g.lineWidth = 1.4; g.stroke(); });
+  if (labels) { g.font = '11px "IBM Plex Sans",sans-serif'; g.textAlign = 'left'; BM.cities.forEach(([n, x, y]) => { const [px, py] = P(x, y); g.beginPath(); g.rect(px - 2, py - 2, 4, 4); g.fillStyle = css('--ink-muted'); g.fill(); g.fillStyle = css('--ink-muted'); g.fillText(n, px + 5, py + 3); }); }
+}
+function polBounds() { const xs = BM.pl.flatMap(r => r.filter((_, i) => i % 2 === 0)), ys = BM.pl.flatMap(r => r.filter((_, i) => i % 2 === 1)); return [Math.min(...xs) - 20, Math.max(...xs) + 20, Math.min(...ys) - 20, Math.max(...ys) + 20]; }
 function drawPL() {
-  const {c, g, w, h} = setup('c-pl', 0.9, 260); const xs = ST.map(s => s.x), ys = ST.map(s => s.y), x0 = Math.min(...xs) - 12, x1 = Math.max(...xs) + 12, y0 = Math.min(...ys) - 12, y1 = Math.max(...ys) + 12;
+  const {c, g, w, h} = setup('c-pl', 0.9, 260); const [x0, x1, y0, y1] = polBounds();
   const sc = Math.min((w - 16) / (x1 - x0), (h - 16) / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
-  const P = s => [ox + (s.x - x0) * sc, h - oy - (s.y - y0) * sc]; c._pts = ST.map(P);
+  const PP = (x, y) => [ox + (x - x0) * sc, h - oy - (y - y0) * sc], P = s => PP(s.x, s.y); g.fillStyle = css('--surface-2'); g.fillRect(0, 0, w, h); drawBase(g, PP, true); c._pts = ST.map(P);
   ST.forEach((s, i) => { const [x, y] = c._pts[i]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fillStyle = m1 === 'no2' ? rgb(ramp((s.o - 5) / 25)) : TC[s.t]; g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1; g.stroke(); });
   LODZ.forEach(cd => { const i = ST.findIndex(s => s.c === cd), [x, y] = c._pts[i]; g.beginPath(); g.arc(x, y, 9, 0, 7); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.stroke(); });
   const [lx, ly] = c._pts[ST.findIndex(s => s.c === LODZ[0])]; g.fillStyle = css('--ink'); g.font = '600 13px Archivo,sans-serif'; g.textAlign = 'left'; g.fillText('Łódź (3 stacje)', lx + 14, ly - 8);
@@ -359,8 +397,8 @@ $('#c-val').addEventListener('mouseleave', hideTip);
 const hsh = n => { n = Math.imul(n ^ n >>> 16, 0x45d9f3b); n = Math.imul(n ^ n >>> 16, 0x45d9f3b); return (n ^ n >>> 16) >>> 0; };
 const FC = ['#3b7dd8', '#e08a1e', '#b83280', '#2a9d8f', '#8a5ac8'];
 function drawFold(id, block) {
-  const {g, w, h} = setup(id, 0.85, 200), xs = ST.map(s => s.x), ys = ST.map(s => s.y), x0 = Math.min(...xs) - 10, x1 = Math.max(...xs) + 10, y0 = Math.min(...ys) - 10, y1 = Math.max(...ys) + 10, sc = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
-  const P = (x, y) => [ox + (x - x0) * sc, h - oy - (y - y0) * sc];
+  const {g, w, h} = setup(id, 0.85, 200), [x0, x1, y0, y1] = polBounds(), sc = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const P = (x, y) => [ox + (x - x0) * sc, h - oy - (y - y0) * sc]; g.fillStyle = css('--surface-2'); g.fillRect(0, 0, w, h); drawBase(g, P, false);
   if (block) { g.strokeStyle = css('--border'); g.lineWidth = 1; for (let x = Math.floor(x0 / 60) * 60; x <= x1; x += 60) { const [a, b] = P(x, y0), [c2, d] = P(x, y1); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d); g.stroke(); } for (let y = Math.floor(y0 / 60) * 60; y <= y1; y += 60) { const [a, b] = P(x0, y), [c2, d] = P(x1, y); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d); g.stroke(); } }
   ST.forEach((s, i) => { const f = block ? hsh(Math.floor(s.x / 60) * 1000 + Math.floor(s.y / 60) + 7) % 5 : hsh(i + 3) % 5, [x, y] = P(s.x, s.y); g.beginPath(); g.arc(x, y, 3.8, 0, 7); g.fillStyle = FC[f]; g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.stroke(); });
 }

@@ -11,7 +11,7 @@ out["sct"] = sct
 # stations
 oof = pd.read_parquet(P / "cv_oof.parquet"); st = pd.read_parquet(P / f"no2_stations_{year}.parquet"); sp = pd.read_parquet(P / "stations_predictors_2024.parquet")
 sp["arterial_len_100"] = sp.road_major_len_100 + sp.road_secondary_len_100; sp["arterial_len_300"] = sp.road_major_len_300 + sp.road_secondary_len_300
-sp["dist_arterial"] = np.minimum(sp[["dist_road_major", "dist_road_secondary"]].min(axis=1), 1000)
+sp["dist_arterial"] = sp[["dist_road_major", "dist_road_secondary"]].min(axis=1).fillna(1000).clip(upper=1000)   # as model.features: no arterial within the query radius = cap
 d = oof.merge(st[["station_code", "name", "city", "lat", "lon", "coverage"]], on="station_code").merge(sp[["station_code", "arterial_len_100", "arterial_len_300", "dist_arterial", "bldg_share_300"]], on="station_code")
 X0, Y0 = d.x.min(), d.y.min()
 out["stations"] = [{"c": r.station_code, "n": r.name, "city": r.city, "t": r.station_type, "o": round(r.obs, 2), "ps": round(r.pred_spatial_cv, 2), "pr": round(r.pred_random_cv, 2),
@@ -70,5 +70,14 @@ for code in loc:
     v = pd.to_numeric(body[code], errors="coerce").where(lambda s: s >= 0); df = pd.DataFrame({"t": body.time, "v": v}); df = df[df.t.dt.year == year]
     prof[code] = {"month": [round(x, 1) for x in df.groupby(df.t.dt.month).v.mean()], "hour": [round(x, 1) for x in df.groupby(df.t.dt.hour).v.mean()], "valid": int(df.v.notna().sum()), "hours": int(len(df))}
 out["profiles"] = prof
-pathlib.Path("data/interim/explainer.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+# basemap for the Poland station plot: Natural Earth 110m countries (public domain; fixture shipped with pyogrio), reprojected to EPSG:2180, km
+import pyogrio, glob
+ne = gpd.read_file(glob.glob(str(pathlib.Path(pyogrio.__file__).parent / "tests/fixtures/naturalearth_lowres/*.shp"))[0]).to_crs(2180)
+clip = box(0, 0, 1100000, 1000000); ne["geometry"] = ne.geometry.intersection(clip); ne = ne[~ne.geometry.is_empty & (ne.continent.isin(["Europe"]) | (ne.name == "Russia"))]
+def rings(g): return [[round(v / 1000, 1) for xy in p.exterior.coords for v in xy] for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+cities = {"Warszawa": (21.01, 52.23), "Kraków": (19.94, 50.06), "Gdańsk": (18.65, 54.35), "Wrocław": (17.04, 51.11), "Poznań": (16.93, 52.41), "Łódź": (19.46, 51.76), "Katowice": (19.02, 50.26), "Szczecin": (14.55, 53.43), "Lublin": (22.57, 51.25), "Białystok": (23.17, 53.13)}
+cx = gpd.GeoSeries(gpd.points_from_xy([c[0] for c in cities.values()], [c[1] for c in cities.values()], crs=4326)).to_crs(2180)
+out["basemap"] = {"pl": rings(ne[ne.iso_a3 == "POL"].geometry.iloc[0]), "nbr": [r for g in ne[ne.iso_a3 != "POL"].geometry for r in rings(g)],
+                  "cities": [[n, round(p.x / 1000, 1), round(p.y / 1000, 1)] for n, p in zip(cities, cx)]}
+pathlib.Path("data/interim/explainer.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 print(round(pathlib.Path("data/interim/explainer.json").stat().st_size / 1e3), "KB", out["counts"], {k: len(v) for k, v in out["roads_art"].items()}, len(out["schools"]), len(zs))
