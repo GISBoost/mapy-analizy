@@ -5,57 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>NO₂ przy łódzkich szkołach (wersja robocza)</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
+<script>try{const v=localStorage.getItem('mapyAnalizyTheme'); if(v==='dark'||v==='light') document.documentElement.setAttribute('data-theme',v)}catch(e){}</script>
+<link rel="stylesheet" href="https://gisboost.github.io/assets/gisboost-1.css">
 <style>
-  html,body{height:100%;margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#1d1d1f}
-  #map{position:absolute;inset:0}
-  .panel{position:absolute;z-index:1000;background:#fffffff2;border-radius:8px;box-shadow:0 2px 12px #0003;padding:10px 12px}
-  #ctl{top:10px;right:10px;width:310px;max-height:calc(100% - 20px);overflow:auto}
-  #warn{bottom:10px;left:10px;max-width:430px;font-size:12px;background:#fff7e0}
-  #leg{bottom:10px;right:10px;font-size:12px}
-  h1{font-size:15px;margin:0 0 6px} h2{font-size:13px;margin:10px 0 4px}
-  label{display:block;margin:2px 0} select,input[type=range]{width:100%}
-  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #0006}
-  .bar{height:10px;border-radius:3px;background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026)}
-  table{border-collapse:collapse;width:100%;font-size:12px} td{padding:1px 3px} td+td{text-align:right}
-  .muted{color:#666;font-size:12px}
+  :root{--bg:#eef1f5;--surface:#fff;--surface-2:#e3e8ee;--ink:#1b2430;--ink-muted:#5c6b7a;--border:#d2d9e1;--chrome:#33465c;--chrome-ink:#f3f6fa;--accent:#2c5c94;--shadow:0 8px 24px rgba(27,36,48,.14)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--surface:#171c24;--surface-2:#1e2530;--ink:#e7ecf2;--ink-muted:#8ca0b3;--border:#2a3240;--chrome:#0d1117;--chrome-ink:#e7ecf2;--accent:#5588c8;--shadow:0 8px 28px rgba(0,0,0,.5)}}
+  :root[data-theme="dark"]{--bg:#10141a;--surface:#171c24;--surface-2:#1e2530;--ink:#e7ecf2;--ink-muted:#8ca0b3;--border:#2a3240;--chrome:#0d1117;--chrome-ink:#e7ecf2;--accent:#5588c8;--shadow:0 8px 28px rgba(0,0,0,.5)}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  .topbar .tools{display:flex;align-items:center;gap:4px;margin-left:-14px}
+  .app{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+  aside{background:var(--surface);border-right:1px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+  aside h2{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 8px}
+  .intro{font-size:.84rem;color:var(--ink-muted);margin:0;line-height:1.45}
+  .hint{font-size:.74rem;color:var(--ink-muted);margin:4px 0 8px;line-height:1.4}
+  .field{display:flex;flex-direction:column;gap:4px;font-size:.84rem;margin:8px 0}
+  select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);width:100%}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .toggle{display:flex;align-items:center;gap:9px;font-size:.84rem;cursor:pointer;margin:6px 0}
+  .toggle input{accent-color:var(--accent);width:15px;height:15px;flex:none}
+  select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0006}
+  table{border-collapse:collapse;width:100%;font-size:.8rem} td{padding:3px 4px;border-bottom:1px solid var(--border);vertical-align:top} td+td{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .muted{color:var(--ink-muted);font-size:.78rem}
+  .statline{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-muted);background:var(--surface-2);border-radius:8px;padding:10px 12px;line-height:1.5}
+  main{position:relative;min-width:0;min-height:0}
+  #map{width:100%;height:100%;background:var(--surface-2)}
+  .leaflet-container{font-family:inherit}
+  #leg{position:absolute;right:12px;bottom:12px;z-index:1000;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:8px 12px;font-size:.72rem;font-family:"IBM Plex Mono",monospace}
+  #leg .t{font-family:"IBM Plex Sans",sans-serif;font-size:.74rem;margin-bottom:4px}
+  .bar{height:12px;border-radius:6px;border:1px solid var(--border);background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026)}
+  footer.note{flex:none;padding:8px 16px;font-size:.74rem;color:var(--ink-muted);background:var(--surface);border-top:1px solid var(--border);line-height:1.5}
+  footer.note b{color:var(--ink)}
+  .leaflet-popup-content{font-size:.82rem;line-height:1.4}
+  @media (max-width:800px){
+    body{height:auto;overflow:auto}
+    .app{grid-template-columns:1fr}
+    aside{border-right:none;border-bottom:1px solid var(--border)}
+    main{order:-1;position:sticky;top:0;z-index:600;border-bottom:1px solid var(--border)}
+    #map{height:45vh}
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}}
+  :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}
 </style>
 </head>
 <body>
-<div id="map"></div>
-<div id="ctl" class="panel">
-  <h1>NO₂ przy szkołach w Łodzi <span class="muted">wersja robocza</span></h1>
-  <div class="muted">Średnia roczna NO₂, rok <span id="yr"></span>. Model szacuje, nie mierzy.</div>
-  <h2>Warstwy</h2>
-  <label><input type="checkbox" id="l-no2" checked> modelowane NO₂ (siatka 100 m)</label>
-  <input type="range" id="op" min="0" max="100" value="75" aria-label="Przezroczystość warstwy NO2">
-  <label><input type="checkbox" id="l-zones" checked> obszary kandydackie (screening)</label>
-  <label><input type="checkbox" id="l-sch" checked> szkoły i przedszkola</label>
-  <label><input type="checkbox" id="l-st" checked> stacje GIOŚ (pomiar)</label>
-  <h2>Scenariusz czułości SCT</h2>
-  <div class="muted">Usuwa wybrany udział przyrostu NO₂ od arterii w wybranym obszarze. To test czułości z założeniem, nie prognoza.</div>
-  <label>Obszar: <select id="zone"></select></label>
-  <label>Udział usunięty: <b id="sv">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
-  <h2>Klasa szkół względem <span id="lim">20</span> µg/m³</h2>
-  <label>Próg: <select id="limsel"><option>10</option><option>15</option><option selected>20</option><option>30</option></select> µg/m³</label>
-  <table>
-    <tr><td><span class="sw" style="background:#2ca25f"></span>pewnie poniżej (górna granica &lt; próg)</td><td id="n-lo"></td></tr>
-    <tr><td><span class="sw" style="background:#fdae61"></span>niepewne (przedział obejmuje próg)</td><td id="n-un"></td></tr>
-    <tr><td><span class="sw" style="background:#d7191c"></span>pewnie powyżej (dolna granica ≥ próg)</td><td id="n-hi"></td></tr>
-    <tr><td colspan="2" class="muted">Uczniowie w placówkach, średnia modelu ≥ próg:</td></tr>
-    <tr><td>bez scenariusza</td><td id="p-base"></td></tr>
-    <tr><td>ze scenariuszem</td><td id="p-scn"></td></tr>
-    <tr><td>możliwe (górna granica ≥ próg)</td><td id="p-poss"></td></tr>
-  </table>
+<div class="topbar">
+  <span class="brand"><a class="mark" href="https://gisboost.github.io/">GISBoost</a> <a class="sub" href="https://gisboost.github.io/mapy-analizy/">/ analizy mapowe</a></span>
+  <nav class="topnav">
+    <a class="topnav-link" href="../">Analizy</a>
+    <a class="topnav-link" href="./" aria-current="page">NO₂ przy szkołach (wersja robocza)</a>
+  </nav>
+  <div class="tools"><button class="topnav-link lang" id="themeBtn" type="button" aria-label="Przełącz motyw jasny/ciemny">Motyw</button></div>
 </div>
-<div id="warn" class="panel"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na <span id="nst"></span> stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). Walidacja blokowa: R²=<span id="r2"></span>, RMSE=<span id="rm"></span> µg/m³. Przedział 80%: ±<span id="q"></span> µg/m³ (stały, z reszt walidacji). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane szkół: SIO 30.09.2024.</div>
-<div id="leg" class="panel"><div class="bar" style="width:200px"></div><div style="display:flex;justify-content:space-between;width:200px"><span id="vmin"></span><span>µg/m³</span><span id="vmax"></span></div></div>
+<div class="app">
+<aside>
+  <p class="intro">Średnia roczna NO₂ w roku <span id="yr"></span> wokół łódzkich szkół i przedszkoli. <b>Model szacuje, nie mierzy.</b></p>
+  <section>
+    <h2>Warstwy</h2>
+    <label class="toggle"><input type="checkbox" id="l-no2" checked> modelowane NO₂ (siatka 100 m)</label>
+    <input type="range" id="op" min="0" max="100" value="75" aria-label="Przezroczystość warstwy NO2">
+    <label class="toggle"><input type="checkbox" id="l-zones" checked> obszary kandydackie (screening)</label>
+    <label class="toggle"><input type="checkbox" id="l-sch" checked> szkoły i przedszkola</label>
+    <label class="toggle"><input type="checkbox" id="l-st" checked> stacje GIOŚ (pomiar)</label>
+  </section>
+  <section>
+    <h2>Scenariusz czułości SCT</h2>
+    <p class="hint">Usuwa wybrany udział przyrostu NO₂ od arterii w wybranym obszarze. To test czułości z założeniem, nie prognoza.</p>
+    <label class="field">Obszar <select id="zone"></select></label>
+    <label class="field">Udział usunięty: <b id="sv">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
+  </section>
+  <section>
+    <h2>Klasa szkół względem <span id="lim">20</span> µg/m³</h2>
+    <label class="field">Próg (µg/m³) <select id="limsel"><option>10</option><option>15</option><option selected>20</option><option>30</option></select></label>
+    <table>
+      <tr><td><span class="sw" style="background:#2ca25f"></span>pewnie poniżej (górna granica &lt; próg)</td><td id="n-lo"></td></tr>
+      <tr><td><span class="sw" style="background:#fdae61"></span>niepewne (przedział obejmuje próg)</td><td id="n-un"></td></tr>
+      <tr><td><span class="sw" style="background:#d7191c"></span>pewnie powyżej (dolna granica ≥ próg)</td><td id="n-hi"></td></tr>
+    </table>
+    <p class="hint">Uczniowie w placówkach, średnia modelu ≥ próg:</p>
+    <table>
+      <tr><td>bez scenariusza</td><td id="p-base"></td></tr>
+      <tr><td>ze scenariuszem</td><td id="p-scn"></td></tr>
+      <tr><td>możliwe (górna granica ≥ próg)</td><td id="p-poss"></td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>Jakość modelu</h2>
+    <div class="statline">stacje uczące: <span id="nst"></span><br>R² (CV blokowy): <span id="r2"></span><br>RMSE: <span id="rm"></span> µg/m³<br>przedział 80%: ±<span id="q"></span> µg/m³ (stały)</div>
+  </section>
+</aside>
+<main>
+  <div id="map"></div>
+  <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin-top:3px"><span id="vmin"></span><span id="vmax"></span></div></div>
+</main>
+</div>
+<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane szkół: SIO 30.09.2024. © OpenStreetMap contributors.</footer>
 <script src="vendor/leaflet.js"></script>
 <script>
 const D = /*DATA*/null;
 const $ = id => document.getElementById(id);
 $('yr').textContent = D.year; $('q').textContent = D.q; $('r2').textContent = D.cv.R2.toFixed(2); $('rm').textContent = D.cv.RMSE.toFixed(1);
 $('nst').textContent = D.cv.n; $('vmin').textContent = D.vmin; $('vmax').textContent = D.vmax;
+$('themeBtn').addEventListener('click', () => { const r = document.documentElement, d = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); r.setAttribute('data-theme', d ? 'light' : 'dark'); try { localStorage.setItem('mapyAnalizyTheme', d ? 'light' : 'dark'); } catch (e) {} });
 const map = L.map('map', {preferCanvas: true}).setView([51.76, 19.46], 12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
 const no2 = L.imageOverlay(D.png, D.bounds, {opacity: .75}).addTo(map);
