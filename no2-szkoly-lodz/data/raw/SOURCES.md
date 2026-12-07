@@ -17,6 +17,9 @@ Surowe pliki leżą w `data/raw/` i nie są w gicie (`.gitignore`). Tu: URL, dat
 | Ludność NSP 2021 w rejonach i obwodach spisowych (GUS) | lokalnie: `easy\easy-OTP\docs\gis\ludnosc_nsp_2021.xlsx` (wcześniejsze pobranie Michała) | 2026-12-07 (użycie) | dane publiczne GUS | Kolumna „Ogółem”. Obwody na granicy gmin są w 2 wierszach, sumowane. |
 | Granice obwodów spisowych NSP 2021 (GUS, BREC) | lokalnie: archiwum `G:\ARCHIWUM_easy_2026-10-01_zwolnienie-miejsca-na-C\easy-OTP_docs_gis_SU_BREC_2021_OBW.7z` → `SU_BREC_2021_OBW.shp` (189 569 obwodów, EPSG:2180) | 2026-12-07 (użycie) | dane publiczne GUS | Rozpakowane do katalogu tymczasowego, poza repo. Ludność w poligonach 38 034 014 (NSP: 38 036 118). |
 
+| Geokodowanie uzupełniające szkół | Nominatim (nominatim.openstreetmap.org), wyszukiwanie strukturalne ulica + numer + kod, 1 zapytanie/s, cache `data/interim/nominatim_cache.json` | 2026-12-07 | ODbL © OpenStreetMap contributors | Tylko 35 placówek niedopasowanych w 04; przyjęte 23 z zgodnym numerem domu (skrypt 04b). |
+| GDDKiA GPR 2025 (wykazy punktów DK/DW, SDRR) | lokalnie: `MATSim\matsim-kutno\data\raw\g5\gpr2025\` (pobranie do projektu Kutno) | 2026-12-07 (sprawdzenie) | dane publiczne GDDKiA | NIE użyte: w Łodzi 4 punkty (S14, A1, DW488), 17 z 19 stacji komunikacyjnych > 1,6 km od odcinka DK z GPR. |
+
 Nie użyto: TomTom (SPEC 6.6), Sentinel-5P / ERA5 / CAMS (wymagają konta, decyzja: później), MATSim (brak).
 
 ## Ekstrakty wojewódzkie Geofabrik (pobrane 2026-12-06, ODbL, https://download.geofabrik.de/europe/poland/<woj>-latest.osm.pbf)

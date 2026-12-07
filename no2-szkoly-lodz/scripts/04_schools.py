@@ -40,6 +40,15 @@ d["geometry"] = [g.centroid if g is not None else None for g in d.geom_src]
 
 keep = ["RSPO", "Nazwa placówki", "Typ podmiotu", "category", "Czy szkoła", "Publiczność", "ucz_ogolem", "Ulica", "Numer domu", "Kod pocztowy",
         "Miejscowość", "match_kind", "match_how"]
+d[d.geometry.isna()][keep].to_csv("data/processed/schools_lodz_osm_unmatched.csv", index=False, encoding="utf-8")   # input of 04b
+# fallback: Nominatim house-number hits from 04b (point only, no building footprint)
+NOM = pathlib.Path("data/processed/schools_nominatim.csv")
+if NOM.exists():
+    from shapely.geometry import Point
+    nom = pd.read_csv(NOM, dtype={"RSPO": str}).set_index("RSPO")
+    for i in d.index[d.geometry.isna() & d.RSPO.astype(str).isin(nom.index)]:
+        n = nom.loc[str(d.at[i, "RSPO"])]
+        d.at[i, "geometry"] = Point(n.x, n.y); d.at[i, "match_kind"] = "nominatim"; d.at[i, "match_how"] = n.how
 ok = gpd.GeoDataFrame(d[d.geometry.notna()][keep + ["geometry"]], geometry="geometry", crs=2180)
 ok.to_file("data/processed/schools_lodz.gpkg", layer="schools", driver="GPKG")
 fp = gpd.GeoDataFrame(d[d.footprint.notna()][["RSPO"]].assign(geometry=d.footprint[d.footprint.notna()]), geometry="geometry", crs=2180)

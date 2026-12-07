@@ -18,6 +18,7 @@ Kolejność skryptów (wszystko przez `py -X utf8`; skrypty 04 i 03b czytają xl
 | `02_osm_predictors.py` | drogi, zabudowa, landuse w buforach 25–1000 m | `data/processed/predictors.parquet` |
 | `03_stations.py`, `03b_stations_annual.py` | stacje GIOŚ (metadane) + średnie roczne NO₂ z archiwum godzinowego | `data/processed/no2_stations_2024.parquet` |
 | `04_schools.py` | wykaz SIO 2024, geokodowanie adresów przez OSM | `data/processed/schools_lodz.gpkg` |
+| `04b_geocode_nominatim.py` | placówki niedopasowane w 04 → Nominatim (tylko trafienia z numerem domu); potem ponownie 04 | `schools_nominatim.csv` |
 | `05_station_predictors.py` | te same predyktory dla stacji w całej PL (ekstrakty Geofabrik, równolegle, wznawialne) | `data/processed/stations_predictors_2024.parquet` |
 | `06_model.py` | RF, blokowy spatial CV, przedział 80%, kontrfaktyk „bez arterii”, narażenie szkół | `no2_grid_pred.parquet`, `schools_exposure.*`, `model_cv.json` |
 | `07_sct_screening.py` | obszary kandydackie + scenariusz czułości | `sct_zones.gpkg`, `sct_summary.json` |

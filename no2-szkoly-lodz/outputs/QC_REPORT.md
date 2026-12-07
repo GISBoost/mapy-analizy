@@ -9,7 +9,7 @@ Wygenerowano `scripts/08_qc_report.py`. Wersja robocza, wyniki modelowe, nie pom
 - Stacje NO2 2024: 134 (pokrycie ≥ 75%: 130); typy: {'tło': 108, 'komunikacyjna': 19, 'przemysłowa': 3}; obszar: {'miejski': 99, 'pozamiejski': 20, 'podmiejski': 11}
 - Stacje w Łodzi: Łódź, ul. Czernika (tło, 11.3 µg/m³, kod PL0096A); Łódź, ul. Gdańska (tło, 17.1 µg/m³, kod PL0543A); Łódź, al. Jana Pawła II (komunikacyjna, 23.3 µg/m³, kod PL0635A)
 - Stacje z predyktorami: 130
-- Placówki SIO w Łodzi: 855, zgeokodowane: 820 (96%), bez współrzędnych: 35
+- Placówki SIO w Łodzi: 855, zgeokodowane: 843 (99%), bez współrzędnych: 12
 
 ## 2. Kontrole predyktorów siatki
 
@@ -55,22 +55,22 @@ Predykcja siatki Łodzi: min 6.06, mediana 11.33, max 30.07 µg/m³.
 
 ## 5. Narażenie szkół i strefy kandydackie
 
-- Szkoły i przedszkola z narażeniem: 571, uczniów łącznie 112733 (bez liczby uczniów: 23 szkół)
-- Uczniowie w placówkach ze średnią modelu (bufor 100 m) ≥ 10 µg/m³: 112656; ≥ 15: 62661; ≥ 20: 16779
-- Z uwzględnieniem przedziału 80%: pewnie ≥ 20 (dolna granica): 248; możliwe ≥ 20 (górna granica): 47128
+- Szkoły i przedszkola z narażeniem: 587, uczniów łącznie 114703 (bez liczby uczniów: 23 szkół)
+- Uczniowie w placówkach ze średnią modelu (bufor 100 m) ≥ 10 µg/m³: 114626; ≥ 15: 64267; ≥ 20: 16794
+- Z uwzględnieniem przedziału 80%: pewnie ≥ 20 (dolna granica): 248; możliwe ≥ 20 (górna granica): 47898
 - Strefy kandydackie: 2, razem 4.09 km² z 292.7 km²; podstawa progu: `absolute_20` (20.0 µg/m³). Szkoły w strefach: 64, uczniowie: 14988
 
 Scenariusz czułości (usunięcie udziału przyrostu NO2 od arterii w strefach; NIE prognoza):
 
 | udział usunięty | uczniowie ≥ 20 | uczniowie ≥ 15 | śr. spadek w strefach |
 |---|---|---|---|
-| 10% | 14444 | 62661 | 0.696 µg/m³ |
-| 20% | 13232 | 62661 | 1.392 µg/m³ |
-| 30% | 11225 | 62661 | 2.088 µg/m³ |
+| 10% | 14459 | 64267 | 0.696 µg/m³ |
+| 20% | 13247 | 64267 | 1.392 µg/m³ |
+| 30% | 11240 | 64267 | 2.088 µg/m³ |
 
 ## 6. Problemy i ostrzeżenia
 
-- 35 placówek SIO bez współrzędnych (lista: data/processed/schools_lodz_not_geocoded.csv); uczniowie w nich: 2502
+- 12 placówek SIO bez współrzędnych (lista: data/processed/schools_lodz_not_geocoded.csv); uczniowie w nich: 532
 - 23 szkół bez liczby uczniów w SIO (liczone jako 0)
 
 ## 7. Rysunki
