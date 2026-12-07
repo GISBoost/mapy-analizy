@@ -6,6 +6,7 @@ cfg = yaml.safe_load(open("config.yaml", encoding="utf-8")); year = cfg["year"]
 P = pathlib.Path("data/processed"); out = {}
 cv = json.load(open(P / "model_cv.json", encoding="utf-8")); sct = json.load(open(P / "sct_summary.json", encoding="utf-8"))
 out["cv_v1"] = {k: v for k, v in json.load(open(P / "model_cv_v1_osm.json", encoding="utf-8")).items() if k.startswith(("spatial_cv", "random_cv", "interval")) }
+out["cv_v2"] = {k: v for k, v in json.load(open(P / "model_cv_v2_osm_s5p.json", encoding="utf-8")).items() if k.startswith(("spatial_cv", "random_cv", "interval")) }
 out["sct_v1"] = {k: v for k, v in json.load(open(P / "sct_summary_v1_osm.json", encoding="utf-8")).items() if not isinstance(v, (dict, list))}
 out["cv"] = {k: cv[k] for k in ["n", "spatial_cv_all", "random_cv_all (diagnostyka, zawyża)", "baseline_mean_all", "spatial_cv_tło", "spatial_cv_komunikacyjna",
              "spatial_cv_przemysłowa", "interval_halfwidth_80", "interval_coverage_heldout_80", "top_features", "block_km", "k", "seeds"]}
