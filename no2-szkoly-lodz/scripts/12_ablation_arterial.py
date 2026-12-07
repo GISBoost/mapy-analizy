@@ -6,9 +6,10 @@ from lodzno2 import model as M
 sp = pd.read_parquet("data/processed/stations_predictors_2024.parquet"); st = pd.read_parquet("data/processed/no2_stations_2024.parquet")
 d = sp.merge(st[["station_code", "no2_mean", "ok", "station_type"]], on="station_code"); d = d[d.ok].reset_index(drop=True)
 X = M.features(d); y = d.no2_mean.to_numpy(); X = X.drop(columns=["no2_mean", "ok", "station_type"], errors="ignore")
+X["s5p_no2_umol"] = pd.read_parquet("data/processed/s5p_stations.parquet").set_index("station_code").s5p_no2_umol.loc[d.station_code].to_numpy()   # method v2
 print("features:", X.shape[1])
 art = [c for c in X if c.startswith(("road_major", "road_secondary", "road_arterial", "dist_road_major", "dist_road_secondary", "dist_road_arterial"))]
-sets = {"wszystkie 42": list(X.columns), "bez arterii (bez major/secondary/arterial i odleglosci do nich)": [c for c in X if c not in art],
+sets = {"wszystkie": list(X.columns), "bez arterii (bez major/secondary/arterial i odleglosci do nich)": [c for c in X if c not in art],
         "tylko odleglosc do arterii + reszta bez dlugosci arterii": [c for c in X if c not in art or c == "dist_road_arterial"],
         "tylko dlugosci arterii + reszta bez odleglosci": [c for c in X if c not in art or c.startswith("road_arterial_len")]}
 for name, cols in sets.items():

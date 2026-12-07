@@ -5,6 +5,8 @@ from shapely.geometry import box
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8")); year = cfg["year"]
 P = pathlib.Path("data/processed"); out = {}
 cv = json.load(open(P / "model_cv.json", encoding="utf-8")); sct = json.load(open(P / "sct_summary.json", encoding="utf-8"))
+out["cv_v1"] = {k: v for k, v in json.load(open(P / "model_cv_v1_osm.json", encoding="utf-8")).items() if k.startswith(("spatial_cv", "random_cv", "interval")) }
+out["sct_v1"] = {k: v for k, v in json.load(open(P / "sct_summary_v1_osm.json", encoding="utf-8")).items() if not isinstance(v, (dict, list))}
 out["cv"] = {k: cv[k] for k in ["n", "spatial_cv_all", "random_cv_all (diagnostyka, zawyża)", "baseline_mean_all", "spatial_cv_tło", "spatial_cv_komunikacyjna",
              "spatial_cv_przemysłowa", "interval_halfwidth_80", "interval_coverage_heldout_80", "top_features", "block_km", "k", "seeds"]}
 out["sct"] = sct
@@ -12,10 +14,10 @@ out["sct"] = sct
 oof = pd.read_parquet(P / "cv_oof.parquet"); st = pd.read_parquet(P / f"no2_stations_{year}.parquet"); sp = pd.read_parquet(P / "stations_predictors_2024.parquet")
 sp["arterial_len_100"] = sp.road_major_len_100 + sp.road_secondary_len_100; sp["arterial_len_300"] = sp.road_major_len_300 + sp.road_secondary_len_300
 sp["dist_arterial"] = sp[["dist_road_major", "dist_road_secondary"]].min(axis=1).fillna(1000).clip(upper=1000)   # as model.features: no arterial within the query radius = cap
-d = oof.merge(st[["station_code", "name", "city", "lat", "lon", "coverage"]], on="station_code").merge(sp[["station_code", "arterial_len_100", "arterial_len_300", "dist_arterial", "bldg_share_300"]], on="station_code")
+d = oof.merge(st[["station_code", "name", "city", "lat", "lon", "coverage"]], on="station_code").merge(pd.read_parquet(P / "s5p_stations.parquet"), on="station_code").merge(sp[["station_code", "arterial_len_100", "arterial_len_300", "dist_arterial", "bldg_share_300"]], on="station_code")
 X0, Y0 = d.x.min(), d.y.min()
 out["stations"] = [{"c": r.station_code, "n": r.name, "city": r.city, "t": r.station_type, "o": round(r.obs, 2), "ps": round(r.pred_spatial_cv, 2), "pr": round(r.pred_random_cv, 2),
-                    "x": round(r.x / 1000, 1), "y": round(r.y / 1000, 1), "a100": round(r.arterial_len_100, 1), "a300": round(r.arterial_len_300, 1), "da": round(r.dist_arterial, 1), "b300": round(r.bldg_share_300, 3)} for r in d.itertuples()]
+                    "x": round(r.x / 1000, 1), "y": round(r.y / 1000, 1), "a100": round(r.arterial_len_100, 1), "a300": round(r.arterial_len_300, 1), "da": round(r.dist_arterial, 1), "b300": round(r.bldg_share_300, 3), "s5p": round(r.s5p_no2_umol, 1)} for r in d.itertuples()]
 st_n = len(pd.read_csv("data/raw/gios_stations_meta.csv")); out["counts"] = {"meta": st_n, "archive": int(len(st)), "ok": int(st.ok.sum())}
 # grid layers (uint8, 255 = no data)
 G = pd.read_parquet(P / "no2_grid_pred.parquet")
@@ -79,5 +81,15 @@ cities = {"Warszawa": (21.01, 52.23), "Kraków": (19.94, 50.06), "Gdańsk": (18.
 cx = gpd.GeoSeries(gpd.points_from_xy([c[0] for c in cities.values()], [c[1] for c in cities.values()], crs=4326)).to_crs(2180)
 out["basemap"] = {"pl": rings(ne[ne.iso_a3 == "POL"].geometry.iloc[0]), "nbr": [r for g in ne[ne.iso_a3 != "POL"].geometry for r in rings(g)],
                   "cities": [[n, round(p.x / 1000, 1), round(p.y / 1000, 1)] for n, p in zip(cities, cx)]}
+# Sentinel-5P annual mean resampled to a 4 km grid in EPSG:2180 (km) for the Poland map background
+from pyproj import Transformer
+from scipy.ndimage import map_coordinates
+S5 = np.load(P / "s5p_mean_2024.npy"); BB = (14.0, 48.9, 24.3, 54.95); CELL = 4
+gx0, gx1, gy0, gy1 = 140, 900, 120, 800
+xs = np.arange(gx0, gx1, CELL) + CELL / 2; ys = np.arange(gy1, gy0, -CELL) - CELL / 2; XX, YY = np.meshgrid(xs * 1000, ys * 1000)
+lo, la = Transformer.from_crs(2180, 4326, always_xy=True).transform(XX.ravel(), YY.ravel())
+col = (lo - BB[0]) / ((BB[2] - BB[0]) / S5.shape[1]) - .5; row = (BB[3] - la) / ((BB[3] - BB[1]) / S5.shape[0]) - .5
+v = map_coordinates(S5, [row, col], order=1, mode="nearest").reshape(XX.shape)
+out["s5p_grid"] = {"x0": gx0, "y1": gy1, "cell": CELL, "nx": len(xs), "ny": len(ys), "vmax": 80, "data": base64.b64encode(np.clip(np.round(v / 80 * 254), 0, 254).astype(np.uint8).tobytes()).decode()}
 pathlib.Path("data/interim/explainer.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 print(round(pathlib.Path("data/interim/explainer.json").stat().st_size / 1e3), "KB", out["counts"], {k: len(v) for k, v in out["roads_art"].items()}, len(out["schools"]), len(zs))

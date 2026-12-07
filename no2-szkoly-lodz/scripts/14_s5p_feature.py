@@ -11,6 +11,7 @@ s = n = 0
 for f in fs:
     a = tifffile.imread(f); m = (a[..., 1] > 0) & np.isfinite(a[..., 0]); s = s + np.where(m, a[..., 0], 0); n = n + m
 mean = np.where(n >= MIN_DAYS, s / np.maximum(n, 1), np.nan) * 1e6   # mol/m2 -> umol/m2
+np.save("data/processed/s5p_mean_2024.npy", mean)   # annual mean grid (BBOX, north-up), used by 10_export_explainer.py
 print(f"{len(fs)} days; valid days/pixel min {int(n.min())} median {int(np.median(n))}; pixels with < {MIN_DAYS} days: {int((n < MIN_DAYS).sum())}")
 
 
