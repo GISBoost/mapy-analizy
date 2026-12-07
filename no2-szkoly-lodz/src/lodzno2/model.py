@@ -48,6 +48,23 @@ def cv_predict(X, y, folds, seed=0):
     return oof
 
 
+def residual_correction(xy_t, xy_s, res_s, h=60_000.0, shrink=0.5):
+    """Method v3: Gaussian-kernel mean of source-station residuals (pred - obs) at target points; subtract it from the RF prediction.
+    `shrink` (pseudo-weight of a zero residual) pulls the correction towards 0 where source stations are few or far."""
+    xy_t, xy_s = np.asarray(xy_t, float), np.asarray(xy_s, float)
+    w = np.exp(-((xy_t[:, None, 0] - xy_s[None, :, 0]) ** 2 + (xy_t[:, None, 1] - xy_s[None, :, 1]) ** 2) / h ** 2)
+    return (w * np.asarray(res_s, float)).sum(1) / (w.sum(1) + shrink)
+
+
+def cv_correct(oof, y, xy, folds, src_mask, **kw):
+    """Honest CV of the correction: stations of fold k are corrected only with residuals of source stations from other folds."""
+    out = np.asarray(oof, float).copy(); res = out - y
+    for f in np.unique(folds):
+        te = folds == f; s = src_mask & ~te
+        out[te] -= residual_correction(xy[te], xy[s], res[s], **kw)
+    return out
+
+
 def interval_halfwidth(abs_res, level=0.8):
     return float(np.quantile(abs_res, level))
 
