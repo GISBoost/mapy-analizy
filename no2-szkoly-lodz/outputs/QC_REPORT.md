@@ -68,10 +68,17 @@ Scenariusz czułości (usunięcie udziału przyrostu NO2 od arterii w strefach; 
 | 20% | 13247 | 64267 | 1.392 µg/m³ |
 | 30% | 11240 | 64267 | 2.088 µg/m³ |
 
+## 5a. Sygnał ruchu: liczenia 24 h z mapy hałasu Łodzi (walidacja, nie pomiar NO2)
+
+- 30 punktów PD (maj–czerwiec 2022), najbliższa komórka siatki (≤ 60 m). Przyrost od arterii a liczba pojazdów na dobę: Spearman ρ = 0.49 (p = 0.005); ciężarowe: ρ = 0.28 (p = 0.136).
+- Ulice < 12 tys. poj./dobę (n = 10, średnio 8796): przyrost 5.2 µg/m³; > 25 tys. (n = 8, średnio 33945): 10.7 µg/m³. Ruch ok. 4×, przyrost 2.1×.
+- Rozrzut w obie strony: część cichych ulic dostaje przyrost jak arterie, część ulic z 15–21 tys. poj./dobę prawie zero. Model widzi geometrię dróg OSM, nie natężenie. Rysunek: `outputs/fig5_traffic_check.png`.
+
 ## 6. Problemy i ostrzeżenia
 
 - 12 placówek SIO bez współrzędnych (lista: data/processed/schools_lodz_not_geocoded.csv); uczniowie w nich: 532
 - 23 szkół bez liczby uczniów w SIO (liczone jako 0)
+- Przyrost od arterii słabo związany z natężeniem ruchu (ρ = 0.49, n = 30 liczeń 24 h): ciche ulice mogą być przeszacowane, ruchliwe niedoszacowane
 
 ## 7. Rysunki
 
@@ -79,3 +86,4 @@ Scenariusz czułości (usunięcie udziału przyrostu NO2 od arterii w strefach; 
 - `outputs/fig2_stations_pl.png`
 - `outputs/fig3_cv_scatter.png`
 - `outputs/fig4_no2_map.png`
+- `outputs/fig5_traffic_check.png`

@@ -108,5 +108,13 @@ L += ["", f"Przedział 80%: ±{cv['interval_halfwidth_80']} µg/m³ (kwantyl |re
       f"- Strefy kandydackie: {sct['n_zones']}, razem {sct['zones_area_km2']} km² z {sct['city_area_km2']} km²; podstawa progu: `{sct['basis']}` ({sct['threshold']} µg/m³). Szkoły w strefach: {sct['schools_in_zones']}, uczniowie: {sct['pupils_in_zones']}", "",
       "Scenariusz czułości (usunięcie udziału przyrostu NO2 od arterii w strefach; NIE prognoza):", "", "| udział usunięty | uczniowie ≥ 20 | uczniowie ≥ 15 | śr. spadek w strefach |", "|---|---|---|---|"]
 L += [f"| {k} | {v['pupils_ge_20']} | {v['pupils_ge_15']} | {v['mean_drop_in_zones']} µg/m³ |" for k, v in sct["sensitivity_art_share_removed"].items()]
-L += ["", "## 6. Problemy i ostrzeżenia", ""] + ([f"- {p}" for p in problems] or ["- brak wykrytych"]) + ["", "## 7. Rysunki", ""] + [f"- `outputs/{f}`" for f in ("fig1_grid_predictors.png", "fig2_stations_pl.png", "fig3_cv_scatter.png", "fig4_no2_map.png")]
+tc_path = pathlib.Path("data/processed/traffic_check.json")
+if tc_path.exists():  # written by scripts/19_traffic_check.py
+    tc = json.load(open(tc_path, encoding="utf-8")); s = tc["spearman_veh_24h_art_inc"]; lo_, hi_ = tc["bins"]["lt_12k"], tc["bins"]["gt_25k"]
+    L += ["", "## 5a. Sygnał ruchu: liczenia 24 h z mapy hałasu Łodzi (walidacja, nie pomiar NO2)", "",
+          f"- {tc['n']} punktów PD (maj–czerwiec 2022), najbliższa komórka siatki (≤ {tc['d_cell_max_m']} m). Przyrost od arterii a liczba pojazdów na dobę: Spearman ρ = {s['rho']:.2f} (p = {s['p']}); ciężarowe: ρ = {tc['spearman_heavy_24h_art_inc']['rho']:.2f} (p = {tc['spearman_heavy_24h_art_inc']['p']}).",
+          f"- Ulice < 12 tys. poj./dobę (n = {lo_['n']}, średnio {lo_['veh_24h_mean']}): przyrost {lo_['art_inc_mean']} µg/m³; > 25 tys. (n = {hi_['n']}, średnio {hi_['veh_24h_mean']}): {hi_['art_inc_mean']} µg/m³. Ruch ok. {hi_['veh_24h_mean']/lo_['veh_24h_mean']:.0f}×, przyrost {hi_['art_inc_mean']/lo_['art_inc_mean']:.1f}×.",
+          "- Rozrzut w obie strony: część cichych ulic dostaje przyrost jak arterie, część ulic z 15–21 tys. poj./dobę prawie zero. Model widzi geometrię dróg OSM, nie natężenie. Rysunek: `outputs/fig5_traffic_check.png`."]
+    if s["rho"] < 0.6: problems.append(f"Przyrost od arterii słabo związany z natężeniem ruchu (ρ = {s['rho']:.2f}, n = {tc['n']} liczeń 24 h): ciche ulice mogą być przeszacowane, ruchliwe niedoszacowane")
+L += ["", "## 6. Problemy i ostrzeżenia", ""] + ([f"- {p}" for p in problems] or ["- brak wykrytych"]) + ["", "## 7. Rysunki", ""] + [f"- `outputs/{f}`" for f in ("fig1_grid_predictors.png", "fig2_stations_pl.png", "fig3_cv_scatter.png", "fig4_no2_map.png") + (("fig5_traffic_check.png",) if tc_path.exists() else ())]
 (OUT / "QC_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8"); print("\n".join(L))

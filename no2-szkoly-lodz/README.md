@@ -29,6 +29,7 @@ Kolejność skryptów (wszystko przez `py -X utf8`; skrypty 04 i 03b czytają xl
 | `16_feature_set_check.py` | pełny zestaw cech vs sama odległość do arterii | konsola |
 | `17_census_population.py` | ludność NSP 2021 z obwodów jako cecha (test, nieprzyjęta) | `pop_*.parquet`, `pop_cv_compare.json` |
 | `18_lodz_bias_check.py` | diagnoza przeszacowania w Łodzi (liczona na wynikach v2) | `lodz_bias_check.json` |
+| `19_traffic_check.py` | walidacja: przyrost od arterii a liczenia ruchu 24 h z mapy hałasu Łodzi (PDF ręcznie, wymaga `pdftotext`); uruchom po 06, przed 08 | `traffic_check.json`, `fig5_traffic_check.png` |
 
 Surowe dane (poza gitem) i ich źródła: `data/raw/SOURCES.md`. Ekstrakty wojewódzkie Geofabrik (`data/raw/osm_woj/`, ok. 2 GB) trzeba pobrać ręcznie; listę i sumy kontrolne zapisano w `SOURCES.md`.
 
@@ -46,6 +47,6 @@ Surowe dane (poza gitem) i ich źródła: `data/raw/SOURCES.md`. Ekstrakty wojew
 - Próba treningowa to kilkadziesiąt stacji tła i mało komunikacyjnych; w Łodzi są tylko 3 stacje z danymi za 2024.
 - Migawka OSM z 2026-12-05 przy roku bazowym 2024; SIO ze stanu 30.09.2024.
 - Brak walidacji lokalnej (rurki pasywne) i brak porównania z mapami EEA 1 km i JRC 100 m.
-- Model nie zna natężenia ruchu: każda arteria dostaje podobny przyrost, a obszar ≥ 20 µg/m³ to głównie pasy 100 m wzdłuż arterii. GIOŚ (ocena dodatkowa AAQD 2024) wskazuje przekroczenie 20 µg/m³ tylko na 0,8 km² przy al. Jana Pawła II; nasz model nadal daje ok. 15,8 km² (różna rozdzielczość, ale to sygnał przeszacowania). Korekta v3 nie jest testowana wewnątrz Łodzi (3 stacje w jednym bloku CV) i wg CV pogarsza dopasowanie stacji łódzkich.
+- Model nie zna natężenia ruchu (sprawdzone na 30 liczeniach 24 h z mapy hałasu Łodzi: przyrost od arterii a ruch ρ = 0,49; ciche ulice bywają przeszacowane, część ruchliwych niedoszacowana): każda arteria dostaje podobny przyrost, a obszar ≥ 20 µg/m³ to głównie pasy 100 m wzdłuż arterii. GIOŚ (ocena dodatkowa AAQD 2024) wskazuje przekroczenie 20 µg/m³ tylko na 0,8 km² przy al. Jana Pawła II; nasz model nadal daje ok. 15,8 km² (różna rozdzielczość, ale to sygnał przeszacowania). Korekta v3 nie jest testowana wewnątrz Łodzi (3 stacje w jednym bloku CV) i wg CV pogarsza dopasowanie stacji łódzkich.
 - Przedział niepewności jest stały w przestrzeni (homoskedastyczny), więc nie odzwierciedla lokalnie większej niepewności przy arteriach.
 - **Prawo (sprawdzone w tekście 2026-12-06):** SCT w mieście >100 tys. mieszkańców jest obowiązkowa, gdy ocena GIOŚ (art. 89 ust. 1 POŚ) wykaże przekroczenie średniorocznego poziomu dopuszczalnego NO₂, czyli **40 µg/m³** (art. 39 ust. 3a ustawy o elektromobilności z Dz.U. 2024 poz. 1853 i rozporządzenie MŚ, Dz.U. 2012 poz. 1031). Znieść można po 3 latach bez przekroczeń (ust. 3b). **Nasz próg 20 µg/m³** (norma UE od 2030, dyrektywa 2024/2881) jest dodatkowy i informacyjny, nie prawny. Wyzwalaczem jest ocena GIOŚ, nie ten model. Nie sprawdzono rocznej oceny GIOŚ dla Łodzi ani zmian rozporządzenia po 2012 r.
