@@ -19,6 +19,7 @@ Surowe pliki leżą w `data/raw/` i nie są w gicie (`.gitignore`). Tu: URL, dat
 
 | Geokodowanie uzupełniające szkół | Nominatim (nominatim.openstreetmap.org), wyszukiwanie strukturalne ulica + numer + kod, 1 zapytanie/s, cache `data/interim/nominatim_cache.json` | 2026-12-07 | ODbL © OpenStreetMap contributors | Tylko 35 placówek niedopasowanych w 04; przyjęte 23 z zgodnym numerem domu (skrypt 04b). |
 | GDDKiA GPR 2025 (wykazy punktów DK/DW, SDRR) | lokalnie: `MATSim\matsim-kutno\data\raw\g5\gpr2025\` (pobranie do projektu Kutno) | 2026-12-07 (sprawdzenie) | dane publiczne GDDKiA | NIE użyte: w Łodzi 4 punkty (S14, A1, DW488), 17 z 19 stacji komunikacyjnych > 1,6 km od odcinka DK z GPR. |
+| Strategiczna mapa hałasu Łodzi 2022–2027 (Lemitor dla UMŁ) | https://bip.uml.lodz.pl/files/bip/public/BIP_TW_23/WOSR_mapaakust_2022-2027__20230901.pdf → `ruch_lodz/` (2 158 854 B, zapisany ręcznie przez Michała: BIP blokuje skrypty) | 2026-12-07 | dokument publiczny UMŁ | sha256 `754410db59f451f07da0c582d7cad5cdb41a7c7185b4ac51ec5e6afcced06987`. Tab. 3 (s. 14–15): 79 ulic, jedna wartość poj./dobę na ulicę (17–71 tys.). Tab. 17–18 (s. 34–35): 30 punktów PD z liczeniem 24 h (05–06.2022, kat. 1–4b, dzień/noc), współrzędne PL-2000 strefa 6 (EPSG:2177, kolejność N, E). Użyte tylko do walidacji (spike). |
 
 Nie użyto: TomTom (SPEC 6.6), Sentinel-5P / ERA5 / CAMS (wymagają konta, decyzja: później), MATSim (brak).
 
