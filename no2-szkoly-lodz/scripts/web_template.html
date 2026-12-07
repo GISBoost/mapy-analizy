@@ -99,7 +99,7 @@
   <section>
     <h2>Metoda i ograniczenia</h2>
     <details class="howto"><summary>Co pokazuje mapa i czego nie</summary><ul>
-      <li>Model Random Forest (land-use regression) uczony na stacjach GIOŚ w Polsce wyłącznie z cech OSM (drogi, zabudowa, użytkowanie terenu). Bez natężenia ruchu, wiatru i satelity.</li>
+      <li>Model Random Forest (land-use regression) uczony na stacjach GIOŚ w Polsce z cech OSM (drogi, zabudowa, użytkowanie terenu) i tła regionalnego z satelity Sentinel‑5P (piksel ok. 3,5 km). Bez natężenia ruchu i wiatru.</li>
       <li>Skala koloru jest przycięta do percentyli 2–98 siatki.</li>
       <li>Klasy szkół to położenie przedziału 80% względem progu. Przedział jest stały w przestrzeni, więc przy ruchliwych ulicach niedoszacowuje niepewność.</li>
       <li>Scenariusz usuwa udział przyrostu przypisanego arteriom w kontrfaktyku modelu (cechy arterii = 0). To test czułości, nie prognoza ruchu (brak MATSim). Klasa „obejmuje próg” względem 10 µg/m³ prawie się nie zmienia, bo przedział jest szeroki.</li>
@@ -122,7 +122,7 @@
   <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin:3px 0 6px"><span id="vmin"></span><span id="vmax"></span></div><div class="t">Szkoły: przedział 80% względem progu</div><div><span class="sw" style="background:#c6dbef"></span>poniżej <span class="sw" style="background:#6baed6;border-width:2px"></span>obejmuje <span class="sw" style="background:#08519c;border-width:3px"></span>powyżej</div><div class="t" style="margin-top:4px">Stacje: etykieta = pomiar GIOŚ</div></div>
 </main>
 </div>
-<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, tylko z predyktorów OSM (bez satelity, wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, warunki ponownego użycia do sprawdzenia), © OpenStreetMap contributors.</footer>
+<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, z predyktorów OSM i tła Sentinel‑5P (bez wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, warunki ponownego użycia do sprawdzenia), © OpenStreetMap contributors.</footer>
 <script src="vendor/leaflet.js"></script>
 <script>
 const D = /*DATA*/null;

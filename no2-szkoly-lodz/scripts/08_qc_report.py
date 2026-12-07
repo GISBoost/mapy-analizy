@@ -56,7 +56,7 @@ gg = gpd.GeoDataFrame(gp.merge(grid[["cell_id", "geometry"]], on="cell_id"), geo
 gg.plot(column="no2", ax=ax, cmap="YlOrRd", lw=0, legend=True, legend_kwds={"label": "modelowane NO2, średnia roczna [µg/m³]", "shrink": 0.6})
 Z.boundary.plot(ax=ax, color="#1a1a1a", lw=1.2); bnd.boundary.plot(ax=ax, color="#555", lw=.6)
 ax.scatter(sl.x, sl.y, c="#2b8cbe", s=90, marker="^", edgecolor="k", zorder=5); ax.set_axis_off()
-ax.set_title(f"Modelowane NO2 {year} (RF, tylko OSM) i kandydackie strefy ({sct['basis']})")
+ax.set_title(f"Modelowane NO2 {year} (RF, OSM + tło Sentinel-5P) i kandydackie strefy ({sct['basis']})")
 save(fig, "fig4_no2_map.png", f"kolor = średnia roczna NO2 modelu w komórce 100 m, przedział 80% ma ±{cv['interval_halfwidth_80']} µg/m³ (stała szerokość z reszt CV). Czarne kontury: obszary kandydackie (wygładzone 500 m, próg {sct['threshold']} µg/m³). Trójkąty: stacje GIOŚ w Łodzi.")
 
 # --- korelacje (Spearman) predyktorów ze średnią NO2 na stacjach

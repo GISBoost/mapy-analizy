@@ -23,12 +23,14 @@ Kolejność skryptów (wszystko przez `py -X utf8`; skrypty 04 i 03b czytają xl
 | `07_sct_screening.py` | obszary kandydackie + scenariusz czułości | `sct_zones.gpkg`, `sct_summary.json` |
 | `08_qc_report.py` | raport QC i mapy PNG | `outputs/` |
 | `09_build_web.py` | samodzielna mapa Leaflet | `web/index.html` |
+| `13_fetch_s5p_no2.py`, `14_s5p_feature.py` | Sentinel‑5P NO₂ 2024 (Sentinel Hub Process API, dane logowania w `.env`) → cecha tła; uruchom przed 06 | `data/raw/s5p_no2/`, `s5p_stations/grid.parquet` |
+| `15_validate_s5p.py` | porównanie CV z S5P i bez | `s5p_cv_compare.json` |
 
 Surowe dane (poza gitem) i ich źródła: `data/raw/SOURCES.md`. Ekstrakty wojewódzkie Geofabrik (`data/raw/osm_woj/`, ok. 2 GB) trzeba pobrać ręcznie; listę i sumy kontrolne zapisano w `SOURCES.md`.
 
 ## Metoda w skrócie
 
-- **Cel modelu:** średnia roczna NO₂ ze stacji GIOŚ (2024, pokrycie ≥ 75%). **Predyktory:** tylko OSM (długości dróg major/secondary/minor/arterial, odległości do dróg, udział zabudowy, udziały landuse), liczone tak samo dla stacji i siatki.
+- **Cel modelu:** średnia roczna NO₂ ze stacji GIOŚ (2024, pokrycie ≥ 75%). **Predyktory (metoda v2):** OSM (długości dróg major/secondary/minor/arterial, odległości do dróg, udział zabudowy, udziały landuse), liczone tak samo dla stacji i siatki, plus tło regionalne Sentinel‑5P (średnia roczna kolumny troposferycznej NO₂ 2024, piksel ok. 3,5 km). CV blokowa: R² 0,59, RMSE 4,75 µg/m³ (34%); bez S5P (v1) R² 0,47.
 - **Model:** Random Forest, walidacja przestrzenna blokowa (bloki 60 km, 5 foldów × 5 powtórzeń). Losowy CV podany tylko jako diagnostyka zawyżenia.
 - **Niepewność:** przedział 80% = kwantyl bezwzględnych reszt CV blokowej (stała szerokość), z kontrolą pokrycia na foldach niewidzianych.
 - **Narażenie szkoły:** średnia i maksimum w buforze 50 m i 100 m od obrysu budynku (z OSM, gdy adres dopasowano do budynku), liczba uczniów z SIO.
@@ -36,7 +38,7 @@ Surowe dane (poza gitem) i ich źródła: `data/raw/SOURCES.md`. Ekstrakty wojew
 
 ## Limitacje (ważne)
 
-- Brak predyktorów regionalnych i ruchu (Sentinel‑5P, ERA5/CAMS, MATSim, GUS): model widzi tylko geometrię OSM. Klasa `major` z OSM nie obejmuje centralnych arterii Łodzi (to `secondary`).
+- Brak ruchu i meteorologii (MATSim, ERA5/CAMS) oraz ludności GUS. Sentinel‑5P daje tylko tło regionalne (piksel ok. 3,5 km), nie zmienność uliczną; to kolumna, nie stężenie przy ziemi. Stacje komunikacyjne dalej mają R² < 0. Klasa `major` z OSM nie obejmuje centralnych arterii Łodzi (to `secondary`).
 - Próba treningowa to kilkadziesiąt stacji tła i mało komunikacyjnych; w Łodzi są tylko 3 stacje z danymi za 2024.
 - Migawka OSM z 2026-12-05 przy roku bazowym 2024; SIO ze stanu 30.09.2024.
 - Brak walidacji lokalnej (rurki pasywne) i brak porównania z mapami EEA 1 km i JRC 100 m.

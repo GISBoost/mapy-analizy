@@ -11,10 +11,12 @@ st = pd.read_parquet(f"data/processed/no2_stations_{year}.parquet")
 P = pd.read_parquet(f"data/processed/stations_predictors_{year}.parquet")
 d = st.merge(P.drop(columns=["x", "y"]), on="station_code")
 X = M.features(P.drop(columns=["x", "y"])).set_axis(P.station_code.to_numpy().astype(str)).loc[d.station_code.astype(str)]
+# regional background: Sentinel-5P annual mean tropospheric NO2 (scripts 13-14); method v2 (v1 = OSM only, see SPEC §10)
+X["s5p_no2_umol"] = pd.read_parquet("data/processed/s5p_stations.parquet").set_index("station_code").s5p_no2_umol.loc[d.station_code].to_numpy()
 y = d.no2_mean.to_numpy(); Xv = X.to_numpy()
 print(f"stacje w modelu: {len(d)}; cech: {X.shape[1]}; typy: {d.station_type.value_counts().to_dict()}")
 
-out = {"n": len(d), "seeds": len(SEEDS), "k": K, "block_km": 60, "level": LEVEL}
+out = {"method": "v2_osm_s5p", "n": len(d), "seeds": len(SEEDS), "k": K, "block_km": 60, "level": LEVEL}
 oof_sp, oof_rnd = [], []
 for s in SEEDS:
     f = M.block_folds(d.x, d.y, K, 60_000, s)
@@ -45,6 +47,8 @@ rf = M.new_rf(0, 600).fit(Xv, y)
 imp = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False); out["top_features"] = imp.head(10).round(3).to_dict()
 
 G = pd.read_parquet("data/processed/predictors.parquet")
+G = G.merge(pd.read_parquet("data/processed/s5p_grid.parquet"), on="cell_id", how="left", validate="1:1")
+assert G.s5p_no2_umol.notna().all()
 XG = M.features(G)[X.columns]
 pred = rf.predict(XG.to_numpy())
 tree_sd = np.std(np.stack([t.predict(XG.to_numpy()) for t in rf.estimators_]), axis=0)

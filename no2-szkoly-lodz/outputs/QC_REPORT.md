@@ -40,32 +40,32 @@ Stacje w modelu: 130, Random Forest, CV blokowa (bloki 60 km, 5 foldów × 5 pow
 
 | zestaw | n | RMSE | MAE | R² | %RMSE | bias |
 |---|---|---|---|---|---|---|
-| spatial_cv_all | 130 | 5.42 | 3.57 | 0.47 | 39% | -0.01 |
-| random_cv_all (diagnostyka, zawyża) | 130 | 5.36 | 3.53 | 0.48 | 38% | -0.01 |
+| spatial_cv_all | 130 | 4.75 | 2.98 | 0.59 | 34% | -0.15 |
+| random_cv_all (diagnostyka, zawyża) | 130 | 4.64 | 2.91 | 0.61 | 33% | -0.08 |
 | baseline_mean_all | 130 | 7.44 | 5.22 | 0.00 | 53% | +0.00 |
-| spatial_cv_tło | 108 | 3.83 | 2.86 | 0.25 | 33% | +0.38 |
-| spatial_cv_komunikacyjna | 19 | 10.76 | 7.79 | -0.48 | 41% | -2.00 |
-| spatial_cv_przemysłowa | 3 | 3.38 | 2.43 | 0.10 | 21% | -1.38 |
+| spatial_cv_tło | 108 | 3.20 | 2.30 | 0.48 | 27% | +0.28 |
+| spatial_cv_komunikacyjna | 19 | 9.77 | 7.07 | -0.22 | 37% | -2.46 |
+| spatial_cv_przemysłowa | 3 | 2.11 | 1.61 | 0.65 | 13% | -0.97 |
 
-Przedział 80%: ±5.1 µg/m³ (kwantyl |reszt| z CV blokowej); pokrycie na foldach niewidzianych: 78%.
-Najważniejsze cechy (RF): road_arterial_len_100 (0.159), dist_road_arterial (0.144), road_arterial_len_50 (0.067), road_minor_len_1000 (0.05), road_arterial_len_300 (0.046), road_arterial_len_25 (0.04)
+Przedział 80%: ±3.9 µg/m³ (kwantyl |reszt| z CV blokowej); pokrycie na foldach niewidzianych: 79%.
+Najważniejsze cechy (RF): road_arterial_len_100 (0.154), dist_road_arterial (0.141), s5p_no2_umol (0.13), road_arterial_len_50 (0.065), road_minor_len_1000 (0.047), road_arterial_len_300 (0.037)
 
-Predykcja siatki Łodzi: min 4.61, mediana 11.05, max 32.92 µg/m³.
+Predykcja siatki Łodzi: min 6.75, mediana 11.99, max 30.77 µg/m³.
 
 ## 5. Narażenie szkół i strefy kandydackie
 
 - Szkoły i przedszkola z narażeniem: 571, uczniów łącznie 112733 (bez liczby uczniów: 23 szkół)
-- Uczniowie w placówkach ze średnią modelu (bufor 100 m) ≥ 10 µg/m³: 112465; ≥ 15: 66936; ≥ 20: 19434
-- Z uwzględnieniem przedziału 80%: pewnie ≥ 20 (dolna granica): 231; możliwe ≥ 20 (górna granica): 68532
-- Strefy kandydackie: 2, razem 4.8 km² z 292.7 km²; podstawa progu: `absolute_20` (20.0 µg/m³). Szkoły w strefach: 77, uczniowie: 17037
+- Uczniowie w placówkach ze średnią modelu (bufor 100 m) ≥ 10 µg/m³: 112715; ≥ 15: 72454; ≥ 20: 24363
+- Z uwzględnieniem przedziału 80%: pewnie ≥ 20 (dolna granica): 5370; możliwe ≥ 20 (górna granica): 57474
+- Strefy kandydackie: 1, razem 7.02 km² z 292.7 km²; podstawa progu: `absolute_20` (20.0 µg/m³). Szkoły w strefach: 100, uczniowie: 20699
 
 Scenariusz czułości (usunięcie udziału przyrostu NO2 od arterii w strefach; NIE prognoza):
 
 | udział usunięty | uczniowie ≥ 20 | uczniowie ≥ 15 | śr. spadek w strefach |
 |---|---|---|---|
-| 10% | 16704 | 66936 | 0.872 µg/m³ |
-| 20% | 14266 | 66936 | 1.745 µg/m³ |
-| 30% | 12797 | 66936 | 2.617 µg/m³ |
+| 10% | 21671 | 72454 | 0.66 µg/m³ |
+| 20% | 17395 | 72454 | 1.32 µg/m³ |
+| 30% | 15281 | 72454 | 1.98 µg/m³ |
 
 ## 6. Problemy i ostrzeżenia
 
