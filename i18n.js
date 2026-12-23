@@ -20,6 +20,10 @@ const STRINGS = {
       'Interaktywne mapy z analiz przestrzennych <a href="https://gisboost.github.io/">GISBoost</a> — ' +
       "dostępność transportowa i pokrewne tematy. Każda analiza to osobny folder tego repo " +
       "i osobna podstrona; kod i metoda liczenia danych są opisane w README każdego folderu.",
+    kwEyebrow: "Nowość · grudzień 2026",
+    kwDesc: "Twój rok w łódzkiej komunikacji. Wybierz linię, przystanek i godzinę, a zobaczysz, jak naprawdę jeździł Twój kurs. Albo zobacz wyniki całej Łodzi: ponad 20 mln przyjazdów z 124 dni nagrań.",
+    kwGo: "Sprawdź swój kurs →",
+    kwCity: "Zobacz całą Łódź →",
     eyebrowAnalyses: "Dostępne analizy",
     card1Title: "Dojazd na uczelnię",
     card1Desc:
@@ -116,6 +120,10 @@ const STRINGS = {
       'Interactive maps from <a href="https://gisboost.github.io/">GISBoost</a>\'s spatial analyses — ' +
       "transit accessibility and related topics. Each analysis is its own folder in this repo " +
       "and its own page; the code and the data methodology are described in that folder's README.",
+    kwEyebrow: "New · December 2026",
+    kwDesc: "Your year on Łódź public transport. Pick a line, stop and time to see how your trip really ran, or see the whole city: over 20 million arrivals from 124 days of recordings. In Polish.",
+    kwGo: "Check your trip →",
+    kwCity: "See all of Łódź →",
     eyebrowAnalyses: "Available analyses",
     card1Title: "Getting to university",
     card1Desc:

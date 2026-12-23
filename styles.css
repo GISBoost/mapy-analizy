@@ -37,3 +37,22 @@ footer.note {
   color: var(--ink-muted); border-top: 1px solid var(--border);
 }
 footer.note a { color: var(--ink-muted); }
+
+/* Krańcówka Wrapped promo at the top of the catalogue, in the app's own colours */
+.kw { background: #BA2F28; color: #EFE8D8; overflow: hidden; }
+.kw-in { max-width: 900px; margin: 0 auto; padding: 28px 28px 30px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: center; }
+.kw-eye { margin: 0 0 10px; font: 600 12px/1 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.85; }
+.kw h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
+.kw h2 span { color: #EAB141; }
+.kw p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+.kw-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.kw-btn { display: inline-block; padding: 12px 18px; border-radius: 12px; background: #EFE8D8; color: #1E1D26; font-weight: 700; text-decoration: none; min-height: 44px; }
+.kw-btn.kw-dark { background: #1E1D26; color: #EFE8D8; }
+.kw-btn:hover { filter: brightness(1.06); }
+.kw-btn:focus-visible { outline: 2px solid #EAB141; outline-offset: 2px; }
+.kw-loop { width: 100%; fill: none; stroke-width: 22; margin-right: -28px; }
+@media (max-width: 640px) {
+  .kw-in { grid-template-columns: 1fr; padding: 22px 20px 24px; }
+  .kw-loop { order: -1; width: calc(100% + 40px); margin: -4px -20px 4px -20px; max-height: 120px; }
+  .kw h2 { font-size: 1.7rem; }
+}
