@@ -56,3 +56,21 @@ footer.note a { color: var(--ink-muted); }
   .kw-loop { order: -1; width: calc(100% + 40px); margin: -4px -20px 4px -20px; max-height: 120px; }
   .kw h2 { font-size: 1.7rem; }
 }
+
+/* Card thumbnails (full-bleed inside the shared .card padding) and the tag filter */
+.card-fig { margin: -20px -20px 14px; }
+.card-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--border); }
+.card-fig figcaption { padding: 7px 20px 0; font-size: 0.72rem; line-height: 1.4; color: var(--ink-muted); }
+.cards[hidden], .card[hidden], .eyebrow[hidden] { display: none; }
+.card .tag { cursor: pointer; }
+.card .tag:hover { color: var(--ink); text-decoration: underline; }
+.tagbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 24px; }
+.tagbar-label { font-size: 0.8rem; color: var(--ink-muted); margin-right: 4px; }
+.tagbar button.tag { border: 1px solid var(--border); cursor: pointer; padding: 5px 10px; min-height: 28px; }
+@media (max-width: 640px) {
+  .tagbar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .tagbar > * { flex: none; }
+}
+.tagbar button.tag:hover { border-color: var(--accent); }
+.tagbar button.tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tagbar button.tag[aria-pressed="true"], .card .tag.tag--on { background: var(--accent); border-color: var(--accent); color: #fff; }
