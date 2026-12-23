@@ -8,3 +8,7 @@ outputs/*.png
 .venv/
 docs/explainer/
 .env
+
+# local working notes, not published
+SPEC.md
+docs/PROGRESS.md
