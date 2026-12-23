@@ -1,4 +1,4 @@
-"""Buduje web/index.html: samodzielna mapa (Leaflet z unpkg, dane i raster osadzone). Wersja ROBOCZA - nie publikować bez przeglądu (SPEC 7)."""
+"""Buduje index.html (strona mapy na GitHub Pages): samodzielna mapa (Leaflet z unpkg, dane i raster osadzone). Prototyp badawczy, publikowany (SPEC 10)."""
 import sys, io, json, base64, yaml, pathlib, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, geopandas as gpd
 import matplotlib; matplotlib.use("Agg")
@@ -7,7 +7,7 @@ from PIL import Image
 import pyproj
 
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8")); year = cfg["year"]
-W = pathlib.Path("web"); W.mkdir(exist_ok=True)
+W = pathlib.Path(".")
 G = pd.read_parquet("data/processed/no2_grid_pred.parquet"); cv = json.load(open("data/processed/model_cv.json", encoding="utf-8"))
 sct = json.load(open("data/processed/sct_summary.json", encoding="utf-8"))
 S = gpd.read_file("data/processed/schools_exposure.gpkg"); Z = gpd.read_file("data/processed/sct_zones.gpkg")
@@ -51,4 +51,4 @@ payload = {"year": year, "q": cv["interval_halfwidth_80"], "cv": cv["spatial_cv_
            "ng": {"n": len(ng), "u": int(ng.ucz_ogolem.fillna(0).sum()), "miss": sct["pupils_missing"]}}
 tpl = pathlib.Path("scripts/web_template.html").read_text(encoding="utf-8")
 (W / "index.html").write_text(tpl.replace("/*DATA*/null", json.dumps(payload, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8")
-print("web/index.html", round((W / "index.html").stat().st_size / 1e6, 2), "MB; szkół:", len(sch), "stref:", len(Zs), "stacji:", len(stations))
+print("index.html", round((W / "index.html").stat().st_size / 1e6, 2), "MB; szkół:", len(sch), "stref:", len(Zs), "stacji:", len(stations))

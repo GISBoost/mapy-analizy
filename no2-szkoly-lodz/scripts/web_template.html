@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>NO₂ przy łódzkich szkołach (wersja robocza)</title>
+<meta name="description" content="Modelowane stężenie NO₂ przy szkołach i przedszkolach w Łodzi, z przedziałem niepewności. Prototyp badawczy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NO₂ przy łódzkich szkołach: mapa">
+<meta property="og:description" content="Modelowane stężenie NO₂ przy szkołach i przedszkolach w Łodzi, z przedziałem niepewności. Prototyp badawczy.">
+<meta property="og:url" content="https://gisboost.github.io/mapy-analizy/no2-szkoly-lodz/">
+<meta property="og:image" content="https://gisboost.github.io/mapy-analizy/thumbs/no2-szkoly-lodz.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://gisboostgithub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>NO₂ przy łódzkich szkołach: mapa — GISBoost</title>
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +67,8 @@
   <span class="brand"><a class="mark" href="https://gisboost.github.io/">GISBoost</a> <a class="sub" href="https://gisboost.github.io/mapy-analizy/">/ analizy mapowe</a></span>
   <nav class="topnav">
     <a class="topnav-link" href="../">Analizy</a>
-    <a class="topnav-link" href="./" aria-current="page">NO₂ przy szkołach (wersja robocza)</a>
+    <a class="topnav-link" href="./" aria-current="page">NO₂ przy szkołach</a>
+    <a class="topnav-link" href="../badanie-no2-szkoly-lodz/">Raport</a>
   </nav>
   <div class="tools"><button class="topnav-link lang" id="themeBtn" type="button" aria-label="Przełącz motyw jasny/ciemny">Motyw</button></div>
 </div>
@@ -82,7 +90,7 @@
     <label class="field">Udział usunięty: <b id="sv" aria-live="polite">0%</b><input type="range" id="share" min="0" max="50" value="0" step="5" aria-label="Udział usuniętego przyrostu"></label>
   </section>
   <section>
-    <h2>Klasa szkół względem <span id="lim">20</span> µg/m³</h2>
+    <h2>Klasa szkół względem <span id="lim">20</span> <span style="text-transform:none">µg/m³</span></h2>
     <label class="field">Próg <select id="limsel"><option value="10">10 µg/m³: wytyczna WHO 2021</option><option value="20" selected>20 µg/m³: norma UE od 2030 (dyr. 2024/2881)</option><option value="30">30 µg/m³: cel pośredni WHO</option></select></label>
     <table aria-live="polite">
       <tr><td><span class="sw" style="background:#c6dbef"></span>przedział 80% poniżej progu</td><td id="n-lo"></td></tr>
@@ -122,7 +130,7 @@
   <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin:3px 0 6px"><span id="vmin"></span><span id="vmax"></span></div><div class="t">Szkoły: przedział 80% względem progu</div><div><span class="sw" style="background:#c6dbef"></span>poniżej <span class="sw" style="background:#6baed6;border-width:2px"></span>obejmuje <span class="sw" style="background:#08519c;border-width:3px"></span>powyżej</div><div class="t" style="margin-top:4px">Stacje: etykieta = pomiar GIOŚ</div></div>
 </main>
 </div>
-<footer class="note"><b>Wersja robocza, nie do publikacji.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, z predyktorów OSM i tła Sentinel‑5P (bez wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, warunki ponownego użycia do sprawdzenia), © OpenStreetMap contributors.</footer>
+<footer class="note"><b>Prototyp badawczy: model szacuje, nie mierzy.</b> <a href="../badanie-no2-szkoly-lodz/">Jak powstała ta mapa (raport)</a>. Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, z predyktorów OSM i tła Sentinel‑5P (bez wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, CC BY 4.0), © OpenStreetMap contributors.</footer>
 <script src="vendor/leaflet.js"></script>
 <script>
 const D = /*DATA*/null;

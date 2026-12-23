@@ -23,7 +23,7 @@ Kolejność skryptów (wszystko przez `py -X utf8`; skrypty 04 i 03b czytają xl
 | `06_model.py` | RF, blokowy spatial CV, przedział 80%, kontrfaktyk „bez arterii”, narażenie szkół | `no2_grid_pred.parquet`, `schools_exposure.*`, `model_cv.json` |
 | `07_sct_screening.py` | obszary kandydackie + scenariusz czułości | `sct_zones.gpkg`, `sct_summary.json` |
 | `08_qc_report.py` | raport QC i mapy PNG | `outputs/` |
-| `09_build_web.py` | samodzielna mapa Leaflet | `web/index.html` |
+| `09_build_web.py` | samodzielna mapa Leaflet | `index.html` (mapa: https://gisboost.github.io/mapy-analizy/no2-szkoly-lodz/) |
 | `13_fetch_s5p_no2.py`, `14_s5p_feature.py` | Sentinel‑5P NO₂ 2024 (Sentinel Hub Process API, dane logowania w `.env`) → cecha tła; uruchom przed 06 | `data/raw/s5p_no2/`, `s5p_stations/grid.parquet` |
 | `15_validate_s5p.py` | porównanie CV z S5P i bez | `s5p_cv_compare.json` |
 | `16_feature_set_check.py` | pełny zestaw cech vs sama odległość do arterii | konsola |
