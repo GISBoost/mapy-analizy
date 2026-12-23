@@ -1,6 +1,6 @@
 # lodz-no2: NO₂ przy łódzkich szkołach (prototyp)
 
-Status (2026-12-06): krok 1 uruchomiony na prawdziwych danych; dodany model LUR/Random Forest, screening stref SCT i robocza mapa. **Wersja robocza, niewalidowana lokalnie, nie do publikacji.** Nadrzędny dokument: `SPEC.md`. Wyniki liczbowe: `outputs/QC_REPORT.md`. Błędy i pułapki: `docs/ERRORS.md`.
+Status (2026-12-06): krok 1 uruchomiony na prawdziwych danych; dodany model LUR/Random Forest, screening stref SCT i robocza mapa. **Prototyp badawczy, niewalidowany lokalnie.** Wyniki liczbowe: `outputs/QC_REPORT.md`. Błędy i pułapki: `docs/ERRORS.md`.
 
 ## Uruchomienie (Windows, `py`)
 

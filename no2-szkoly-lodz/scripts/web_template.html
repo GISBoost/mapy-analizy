@@ -13,53 +13,86 @@
 <script data-goatcounter="https://gisboostgithub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <title>NO₂ przy łódzkich szkołach: mapa — GISBoost</title>
 <link rel="icon" href="../favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<script>try{const v=localStorage.getItem('mapyAnalizyTheme'); if(v==='dark'||v==='light') document.documentElement.setAttribute('data-theme',v)}catch(e){}</script>
+<style>:root{--paper:#fff;--ink:#16241c;--line:#d7e2dc}</style>
+<script>try{const v=localStorage.getItem('mapyAnalizyTheme'); document.documentElement.setAttribute('data-theme', v==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="stylesheet" href="https://gisboost.github.io/assets/gisboost-1.css">
 <style>
-  :root{--bg:#eef1f5;--surface:#fff;--surface-2:#e3e8ee;--ink:#1b2430;--ink-muted:#5c6b7a;--border:#d2d9e1;--chrome:#33465c;--chrome-ink:#f3f6fa;--accent:#2c5c94;--shadow:0 8px 24px rgba(27,36,48,.14)}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--surface:#171c24;--surface-2:#1e2530;--ink:#e7ecf2;--ink-muted:#8ca0b3;--border:#2a3240;--chrome:#0d1117;--chrome-ink:#e7ecf2;--accent:#5588c8;--shadow:0 8px 28px rgba(0,0,0,.5)}}
-  :root[data-theme="dark"]{--bg:#10141a;--surface:#171c24;--surface-2:#1e2530;--ink:#e7ecf2;--ink-muted:#8ca0b3;--border:#2a3240;--chrome:#0d1117;--chrome-ink:#e7ecf2;--accent:#5588c8;--shadow:0 8px 28px rgba(0,0,0,.5)}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-  .topbar .tools{display:flex;align-items:center;gap:4px;margin-left:-14px}
-  .app{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
-  aside{background:var(--surface);border-right:1px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
-  aside h2{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 8px}
-  .intro{font-size:.84rem;color:var(--ink-muted);margin:0;line-height:1.45}
-  .hint{font-size:.74rem;color:var(--ink-muted);margin:4px 0 8px;line-height:1.4}
-  .field{display:flex;flex-direction:column;gap:4px;font-size:.84rem;margin:8px 0}
-  select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);width:100%}
-  input[type=range]{width:100%;accent-color:var(--accent)}
-  .toggle{display:flex;align-items:center;gap:9px;font-size:.84rem;cursor:pointer;margin:6px 0}
-  .toggle input{accent-color:var(--accent);width:15px;height:15px;flex:none}
-  select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0006}
-  table{border-collapse:collapse;width:100%;font-size:.8rem} td{padding:3px 4px;border-bottom:1px solid var(--border);vertical-align:top} td+td{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .muted{color:var(--ink-muted);font-size:.78rem}
-  .statline{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-muted);background:var(--surface-2);border-radius:8px;padding:10px 12px;line-height:1.5}
-  main{position:relative;min-width:0;min-height:0}
-  #map{width:100%;height:100%;background:var(--surface-2)}
-  .leaflet-container{font-family:inherit}
-  #leg{position:absolute;right:12px;bottom:12px;z-index:1000;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:8px 12px;font-size:.72rem;font-family:"IBM Plex Mono",monospace}
-  #leg .t{font-family:"IBM Plex Sans",sans-serif;font-size:.74rem;margin-bottom:4px}
-  .bar{height:12px;border-radius:6px;border:1px solid var(--border);background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026)}
-  footer.note{flex:none;padding:8px 16px;font-size:.74rem;color:var(--ink-muted);background:var(--surface);border-top:1px solid var(--border);line-height:1.5}
-  footer.note b{color:var(--ink)}
-  .leaflet-popup-content{font-size:.82rem;line-height:1.4}
-  @media (max-width:800px){
-    body{height:auto;overflow:auto}
-    .app{grid-template-columns:1fr}
-    aside{border-right:none;border-bottom:1px solid var(--border)}
-    main{order:-1;position:sticky;top:0;z-index:600;border-bottom:1px solid var(--border)}
-    #map{height:45vh}
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}}
-  :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}
+/* Look and feel as lodz-dostepnosc-godzinowa and remonty-lodz: full-screen map, floating glass islands, dark first. */
+:root{--glass:rgba(44,44,46,.74);--glass-line:rgba(255,255,255,.14);--fill:rgba(118,118,128,.28);--fill-active:#636366;--accent:#0a84ff;--accent-soft:rgba(10,132,255,.22);
+  --ink:#f2f2f7;--ink-2:rgba(235,235,245,.72);--shadow:0 10px 30px rgba(0,0,0,.35);--link:#7eb6ff;--mapbg:#121418;--panel-w:340px}
+:root[data-theme="light"]{--glass:rgba(255,255,255,.84);--glass-line:rgba(0,0,0,.1);--fill:rgba(118,118,128,.16);--fill-active:#fff;--accent-soft:rgba(10,132,255,.16);
+  --ink:#1c1c1e;--ink-2:rgba(60,60,67,.78);--shadow:0 10px 30px rgba(0,0,0,.16);--link:#0a64c8;--mapbg:#e8eaee}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{background:var(--mapbg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:clip}
+#map{position:absolute;inset:0;background:var(--mapbg)}
+.leaflet-container{font-family:inherit}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}
+.glass{background:var(--glass);border:.5px solid var(--glass-line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0}
+.ib{all:unset;box-sizing:border-box;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill);cursor:pointer;flex:none}
+.ib:hover{background:var(--fill-active)}
+.ib:focus-visible{outline:2px solid var(--accent)}
+
+#panel{position:absolute;left:12px;top:12px;z-index:1100;width:var(--panel-w);max-height:calc(100% - 24px);overflow-y:auto;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:16px;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s}
+body.panel-closed #panel{transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .38s,opacity .25s,visibility 0s .38s}
+#panelToggle{position:absolute;left:12px;top:12px;z-index:1050;display:none}
+body.panel-closed #panelToggle{display:grid}
+.hd{display:flex;align-items:center;gap:8px}
+h1{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.01em;flex:1}
+.lead{margin:-8px 0 0;font-size:.86rem;line-height:1.4;color:var(--ink-2)} .lead b{color:var(--ink)}
+#panel h2{margin:0 0 8px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.replink{display:block;padding:9px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.toggle{position:relative;display:flex;align-items:center;padding:7px 12px;min-height:34px;border-radius:17px;font-size:.8rem;font-weight:600;background:var(--fill);border:1px solid transparent;color:var(--ink-2);cursor:pointer}
+.toggle:has(:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.hint,.muted{font-size:.75rem;line-height:1.4;color:var(--ink-2)} .hint{margin:4px 0 8px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.82rem;color:var(--ink-2);margin:8px 0}
+select{font:inherit;font-size:.82rem;padding:7px 10px;border-radius:10px;border:1px solid var(--glass-line);background:var(--fill);color:var(--ink);width:100%}
+option{background:#2c2c2e;color:#f2f2f7} :root[data-theme="light"] option{background:#fff;color:#1c1c1e}
+input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0006}
+table{border-collapse:separate;border-spacing:0 3px;width:100%;font-size:.79rem}
+td{padding:6px 9px;background:var(--fill);color:var(--ink-2);vertical-align:top}
+td:first-child{border-radius:8px 0 0 8px} td:last-child{border-radius:0 8px 8px 0}
+td+td{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+details summary{cursor:pointer;font-size:.82rem;font-weight:600} details ul{margin:8px 0 0;padding-left:16px;font-size:.77rem;line-height:1.45;color:var(--ink-2)} details li{margin-bottom:5px}
+.statline{font-size:.77rem;line-height:1.55;color:var(--ink-2);background:var(--fill);border-radius:12px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.note{margin:0;font-size:.7rem;line-height:1.45;color:var(--ink-2)} .note a{color:var(--link)} .note b{color:var(--ink)}
+
+#leg{position:absolute;right:12px;bottom:26px;z-index:1000;border-radius:16px;padding:10px 14px;font-size:.72rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+#leg .t{color:var(--ink);font-weight:600;margin-bottom:5px}
+#leg .sw{margin:0 3px 0 0}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026)}
+#zoom{position:absolute;right:12px;top:12px;z-index:1000;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;width:40px}
+#zoom button{all:unset;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+#zoom button:hover{background:var(--fill)} #zoom button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#zoom hr{margin:0;border:0;height:.5px;background:var(--glass-line)}
+.leaflet-control-attribution{background:var(--glass)!important;color:var(--ink-2)} .leaflet-control-attribution a{color:var(--link)!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--shadow)}
+.leaflet-popup-content-wrapper{border-radius:16px} .leaflet-popup-content{font-size:.82rem;line-height:1.45}
+#grab{display:none}
+
+/* phone: one bottom sheet, collapsed to title + layer chips */
+@media (max-width:760px){
+  .topbar{flex-wrap:nowrap;padding:8px 12px;gap:8px} .topbar .brand .sub,.topbar .topnav-link[aria-current]{display:none}
+  #panel,body.panel-closed #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:34%;transform:none;opacity:1;visibility:visible;border-radius:24px 24px 0 0;border-bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom));gap:12px}
+  body.sheet-open #panel{max-height:78%}
+  #grab{display:grid;place-items:center;all:unset;box-sizing:border-box;position:sticky;top:0;width:100%;min-height:28px;cursor:pointer;flex:none}
+  #grab i{display:block;width:38px;height:5px;margin:11px auto;border-radius:3px;background:var(--ink-2);opacity:.5}
+  #panelToggle,body.panel-closed #panelToggle,#panelHide,#zoom{display:none}
+  .lead{margin-top:-4px}
+  #leg{left:8px;right:auto;top:8px;bottom:auto;padding:7px 10px;font-size:.66rem;max-width:calc(100% - 16px)}
+  #leg .schleg{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -69,19 +102,26 @@
     <a class="topnav-link" href="../">Analizy</a>
     <a class="topnav-link" href="./" aria-current="page">NO₂ przy szkołach</a>
     <a class="topnav-link" href="../badanie-no2-szkoly-lodz/">Raport</a>
+    <button class="topnav-link lang" id="themeBtn" type="button" aria-label="Przełącz motyw jasny/ciemny">Motyw</button>
   </nav>
-  <div class="tools"><button class="topnav-link lang" id="themeBtn" type="button" aria-label="Przełącz motyw jasny/ciemny">Motyw</button></div>
 </div>
-<div class="app">
-<aside>
-  <p class="intro">Średnia roczna NO₂ w roku <span id="yr"></span> wokół łódzkich szkół i przedszkoli. <b>Model szacuje, nie mierzy.</b></p>
+<div id="stage">
+<div id="map" aria-label="Mapa modelowanego NO₂ i łódzkich szkół"></div>
+<button id="panelToggle" class="glass fab" type="button" aria-label="Pokaż panel"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+<aside id="panel" class="glass">
+  <button id="grab" type="button" aria-expanded="false" aria-label="Rozwiń lub zwiń panel"><i></i></button>
+  <div class="hd"><h1>NO₂ przy szkołach w Łodzi</h1><button id="panelHide" class="ib" type="button" aria-label="Zwiń panel"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <p class="lead">Średnia roczna NO₂ w roku <span id="yr"></span> wokół łódzkich szkół i przedszkoli. <b>Model szacuje, nie mierzy.</b></p>
+  <a class="replink" href="../badanie-no2-szkoly-lodz/">Raport: dane, metoda, ograniczenia →</a>
   <section>
     <h2>Warstwy</h2>
-    <label class="toggle"><input type="checkbox" id="l-no2" checked> modelowane NO₂ (siatka 100 m)</label>
+    <div class="chips">
+      <label class="toggle"><input type="checkbox" id="l-no2" checked> modelowane NO₂ (siatka 100 m)</label>
+      <label class="toggle"><input type="checkbox" id="l-zones" checked> obszary kandydackie (screening)</label>
+      <label class="toggle"><input type="checkbox" id="l-sch" checked> szkoły i przedszkola</label>
+      <label class="toggle"><input type="checkbox" id="l-st" checked> stacje GIOŚ (pomiar)</label>
+    </div>
     <input type="range" id="op" min="0" max="100" value="75" aria-label="Przezroczystość warstwy NO2">
-    <label class="toggle"><input type="checkbox" id="l-zones" checked> obszary kandydackie (screening)</label>
-    <label class="toggle"><input type="checkbox" id="l-sch" checked> szkoły i przedszkola</label>
-    <label class="toggle"><input type="checkbox" id="l-st" checked> stacje GIOŚ (pomiar)</label>
   </section>
   <section>
     <h2>Scenariusz czułości SCT</h2>
@@ -124,13 +164,14 @@
     <h2>Jakość modelu</h2>
     <div class="statline">stacje uczące: <span id="nst"></span><br>wszystkie: R² <span id="r2"></span>, RMSE <span id="rm"></span> µg/m³ (<span id="prm"></span>% średniej)<br>stacje komunikacyjne (<span id="tn"></span>): R² <span id="tr2"></span>, RMSE <span id="trm"></span> µg/m³, błąd średni <span id="tb"></span><br>przedział 80%: ±<span id="q"></span> µg/m³ (stały), pokrycie na niewidzianych foldach <span id="cov"></span>%</div><p class="hint">Walidacja przestrzenna blokowa. Wyniki przy arteriach i dla progu 20 są najmniej wiarygodne: model jest tam najsłabszy (R² poniżej zera, średnio o ok. 2 µg/m³ niższy niż pomiar na stacjach komunikacyjnych, ale na pojedynczych stacjach błąd bywa w obie strony).</p>
   </section>
+  <p class="note"><b>Prototyp badawczy: model szacuje, nie mierzy.</b> Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, z predyktorów OSM i tła Sentinel‑5P (bez wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, CC BY 4.0), © OpenStreetMap contributors.</p>
 </aside>
-<main>
-  <div id="map"></div>
-  <div id="leg"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin:3px 0 6px"><span id="vmin"></span><span id="vmax"></span></div><div class="t">Szkoły: przedział 80% względem progu</div><div><span class="sw" style="background:#c6dbef"></span>poniżej <span class="sw" style="background:#6baed6;border-width:2px"></span>obejmuje <span class="sw" style="background:#08519c;border-width:3px"></span>powyżej</div><div class="t" style="margin-top:4px">Stacje: etykieta = pomiar GIOŚ</div></div>
-</main>
+<div id="zoom" class="glass">
+  <button type="button" id="zIn" aria-label="Przybliż"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><hr>
+  <button type="button" id="zOut" aria-label="Oddal"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 </div>
-<footer class="note"><b>Prototyp badawczy: model szacuje, nie mierzy.</b> <a href="../badanie-no2-szkoly-lodz/">Jak powstała ta mapa (raport)</a>. Model LUR/Random Forest uczony na stacjach GIOŚ w Polsce, z predyktorów OSM i tła Sentinel‑5P (bez wiatru i natężenia ruchu). <b>Nie walidowano lokalnie</b> (brak pomiarów rurkami). To narażenie modelowe, nie ocena zdrowotna. Dane: pomiary NO₂ GIOŚ (powietrze.gios.gov.pl), wykaz szkół SIO/MEN stan 30.09.2024 (dane.gov.pl, CC BY 4.0), © OpenStreetMap contributors.</footer>
+<div id="leg" class="glass"><div class="t">Modelowane NO₂, µg/m³</div><div class="bar"></div><div style="display:flex;justify-content:space-between;margin:3px 0 6px"><span id="vmin"></span><span id="vmax"></span></div><div class="schleg"><div class="t">Szkoły: przedział 80% względem progu</div><div><span class="sw" style="background:#c6dbef"></span>poniżej <span class="sw" style="background:#6baed6;border-width:2px"></span>obejmuje <span class="sw" style="background:#08519c;border-width:3px"></span>powyżej</div><div class="t" style="margin-top:4px">Stacje: etykieta = pomiar GIOŚ</div></div></div>
+</div>
 <script src="vendor/leaflet.js"></script>
 <script>
 const D = /*DATA*/null;
@@ -138,8 +179,8 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 $('yr').textContent = D.year; $('q').textContent = D.q; $('r2').textContent = D.cv.R2.toFixed(2); $('rm').textContent = D.cv.RMSE.toFixed(1);
 $('nst').textContent = D.cv.n; $('prm').textContent = Math.round(D.cv['%RMSE']); $('tn').textContent = D.cvt.n; $('tr2').textContent = D.cvt.R2.toFixed(2).replace('-','−'); $('trm').textContent = D.cvt.RMSE.toFixed(1); $('tb').textContent = D.cvt.bias.toFixed(1).replace('-','−'); $('cov').textContent = (D.cov * 100).toFixed(1).replace('.', ','); $('vmin').textContent = D.vmin; $('vmax').textContent = D.vmax;
-$('themeBtn').addEventListener('click', () => { const r = document.documentElement, d = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); r.setAttribute('data-theme', d ? 'light' : 'dark'); try { localStorage.setItem('mapyAnalizyTheme', d ? 'light' : 'dark'); } catch (e) {} });
-const map = L.map('map', {preferCanvas: true}).setView([51.76, 19.46], 12);
+const map = L.map('map', {preferCanvas: true, zoomControl: false}).setView([51.76, 19.46], 12);
+if (innerWidth > 760) map.panBy([-170, 0], {animate: false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
 const no2 = L.imageOverlay(D.png, D.bounds, {opacity: .75}).addTo(map);
 const zones = L.geoJSON(D.zones, {style: {color: '#111', weight: 2, fill: false, dashArray: '5 3'},
@@ -168,6 +209,17 @@ $('tbl').innerHTML = '<table>' + D.schools.slice().sort((a, b) => a.n.localeComp
 const tog = (id, layer) => $(id).addEventListener('change', e => e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
 tog('l-no2', no2); tog('l-zones', zones); tog('l-sch', schL); tog('l-st', stL);
 $('op').addEventListener('input', e => no2.setOpacity(e.target.value / 100));
+// popups must not open under the floating panel (left on desktop, bottom sheet on phones)
+if (innerWidth > 760) L.Popup.prototype.options.autoPanPaddingTopLeft = L.point(370, 10);
+else L.Popup.prototype.options.autoPanPaddingBottomRight = L.point(10, innerHeight * .34);
+const dark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+const zoneInk = () => zones.setStyle({color: dark() ? '#fff' : '#111'});
+$('themeBtn').addEventListener('click', () => { const v = dark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', v); zoneInk(); try { localStorage.setItem('mapyAnalizyTheme', v); } catch (e) {} });
+zoneInk();
+$('zIn').addEventListener('click', () => map.zoomIn()); $('zOut').addEventListener('click', () => map.zoomOut());
+$('panelHide').addEventListener('click', () => document.body.classList.add('panel-closed'));
+$('panelToggle').addEventListener('click', () => document.body.classList.remove('panel-closed'));
+$('grab').addEventListener('click', e => e.currentTarget.setAttribute('aria-expanded', document.body.classList.toggle('sheet-open')));
 </script>
 </body>
 </html>
